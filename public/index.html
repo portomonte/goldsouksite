@@ -709,9 +709,12 @@ x.restore()};
 const deer=(dx,dy,s,leg)=>{x.beginPath();x.ellipse(dx,dy,9*s,4*s,0,0,6.28);x.fill();x.beginPath();x.moveTo(dx-8*s,dy-1*s);x.lineTo(dx-13*s,dy-8*s);x.lineTo(dx-16*s,dy-8*s);x.lineTo(dx-11*s,dy-1*s);x.fill();
 x.lineWidth=1.4*s;x.beginPath();x.moveTo(dx-13*s,dy-8*s);x.lineTo(dx-13*s,dy-13*s);x.moveTo(dx-13*s,dy-11*s);x.lineTo(dx-10*s,dy-14*s);x.moveTo(dx-14*s,dy-9*s);x.lineTo(dx-17*s,dy-13*s);x.stroke();
 const a=Math.sin(leg)*5*s;x.beginPath();x.moveTo(dx-6*s,dy+2*s);x.lineTo(dx-6*s-a,dy+9*s);x.moveTo(dx-3*s,dy+2*s);x.lineTo(dx-3*s+a,dy+9*s);x.moveTo(dx+5*s,dy+2*s);x.lineTo(dx+5*s+a,dy+9*s);x.moveTo(dx+8*s,dy+2*s);x.lineTo(dx+8*s-a,dy+9*s);x.stroke()};
-const sleigh=t=>{const P=26000,u=(t%P)/P;if(u>.42)return;const k=u/.42,m=W<700,s=m?1.1:1.9,X=W+60-k*(W+520),Y=H*(m?.16:.2)+Math.sin(k*9)*10-k*H*.06;
+let AC=null,lastJ=-1;const unlock=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}};['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,unlock,{once:true,passive:true}));
+const bell=(when,f)=>{const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.76;o.connect(g);o2.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(.045,when+.004);g.gain.exponentialRampToValueAtTime(.0005,when+.35);o.start(when);o2.start(when);o.stop(when+.4);o2.stop(when+.4)};
+const jingle=()=>{if(!AC||AC.state!=='running'||document.hidden)return;const t0=AC.currentTime+.05;for(let i=0;i<14;i++){const tt=t0+i*.16+Math.random()*.04;bell(tt,2600+Math.random()*900);bell(tt+.03,3300+Math.random()*700)}};
+const sleigh=t=>{const P=60000,u=(t%P)/P,cyc=Math.floor(t/P);if(u>.2)return;if(cyc!==lastJ&&u<.05){lastJ=cyc;jingle()}const k=u/.2,m=W<700,s=m?1.1:1.9,X=W+60-k*(W+520),Y=H*(m?.16:.2)+Math.sin(k*9)*10-k*H*.06;
 x.save();x.globalAlpha=.9;x.fillStyle='#0B0A0A';x.strokeStyle='#0B0A0A';x.lineCap='round';
-for(let i=0;i<4;i++)deer(X+i*30*s,Y+Math.sin(t/180+i)*2*s,s,t/120+i);
+for(let i=0;i<4;i++){deer(X+i*30*s,Y-5*s+Math.sin(t/180+i)*2*s,s,t/120+i);deer(X+i*30*s+6*s,Y+5*s+Math.sin(t/180+i+1)*2*s,s,t/120+i+1.5)}
 x.lineWidth=1*s;x.beginPath();x.moveTo(X+105*s,Y);x.lineTo(X+132*s,Y+4*s);x.stroke();
 const sx=X+140*s,sy=Y+4*s;x.beginPath();x.moveTo(sx,sy-6*s);x.lineTo(sx+30*s,sy-6*s);x.quadraticCurveTo(sx+40*s,sy-6*s,sx+40*s,sy-18*s);x.lineTo(sx+44*s,sy-18*s);x.lineTo(sx+44*s,sy+4*s);x.lineTo(sx+4*s,sy+4*s);x.closePath();x.fill();
 x.strokeStyle='#B89A62';x.lineWidth=1.6*s;x.beginPath();x.moveTo(sx-6*s,sy+9*s);x.quadraticCurveTo(sx-9*s,sy+4*s,sx-3*s,sy+4*s);x.moveTo(sx-6*s,sy+9*s);x.lineTo(sx+46*s,sy+9*s);x.stroke();
