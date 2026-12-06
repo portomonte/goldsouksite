@@ -32,11 +32,12 @@
       }
       g.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 6; g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * R * .16, Math.sin(a) * R * .16); } g.closePath(); g.fill(); return cv;
     });
-    const SZ = [{ r: 2, v: .35, a: .6, w: .24 }, { r: 3, v: .45, a: .7, w: .22 }, { r: 4.2, v: .6, a: .8, w: .2 }, { r: 5.6, v: .78, a: .88, w: .15 }, { r: 7.4, v: 1, a: .92, w: .11 }, { r: 9.6, v: 1.25, a: .95, w: .08 }];
+    // light touch: smaller, softer flakes, so reading is never interrupted
+    const SZ = [{ r: 1.8, v: .3, a: .5, w: .3 }, { r: 2.6, v: .4, a: .58, w: .27 }, { r: 3.6, v: .5, a: .65, w: .2 }, { r: 4.6, v: .62, a: .7, w: .13 }, { r: 5.8, v: .75, a: .72, w: .07 }, { r: 7, v: .9, a: .75, w: .03 }];
     const mk = y0 => { let u = Math.random(), i = 0; while (i < SZ.length - 1 && u > SZ[i].w) { u -= SZ[i].w; i++; } const z = SZ[i];
       return { x: Math.random() * W, y: y0 ?? Math.random() * H, r: z.r * (.85 + Math.random() * .3), v: z.v * (.85 + Math.random() * .3), a: z.a, spr: SPR[(Math.random() * SPR.length) | 0], rot: Math.random() * 6.28, spin: (Math.random() - .5) * .02, ph: Math.random() * 6.28, sw: .4 + Math.random() * .9, depth: i < 2 ? 0 : i < 4 ? 1 : 2 }; };
     // half the density of the home carousel (which uses one flake per 5,200 px², up to 170)
-    const size = () => { W = innerWidth; H = innerHeight; c.width = W * D; c.height = H * D; x.setTransform(D, 0, 0, D, 0, 0); fl = Array.from({ length: Math.round(Math.min(85, W * H / 10400)) }, () => mk()); };
+    const size = () => { W = innerWidth; H = innerHeight; c.width = W * D; c.height = H * D; x.setTransform(D, 0, 0, D, 0, 0); fl = Array.from({ length: Math.round(Math.min(55, W * H / 16000)) }, () => mk()); };
 
     // Santa's sleigh: a ten-frame galloping loop with Rudolph in front; his nose glows
     const GAL = new Image(); GAL.decoding = 'async'; GAL.src = '/images/santa-gallop-10.webp'; const GC = 2, GR = 5, GN = 10;
