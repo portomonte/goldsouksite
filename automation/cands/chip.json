@@ -1,0 +1,82 @@
+[
+{
+"title": "File:ChipScaleClock2 HR.jpg",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/ChipScaleClock2_HR.jpg/960px-ChipScaleClock2_HR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"lic": "Public domain",
+"artist": "NIST",
+"desc": "Chip-Scale Atomic Clock Unveiled by NIST. Original caption: \"The physics package of the NIST chip-scale atomic clock includes (from the bottom) a laser, a lens, an optical attenuator to reduce the las",
+"page": "https://commons.wikimedia.org/wiki/File:ChipScaleClock2_HR.jpg",
+"w": 1465,
+"h": 1449
+},
+{
+"title": "File:CCDchips.jpg",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/CCDchips.jpg/960px-CCDchips.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"lic": "CC BY-SA 3.0",
+"artist": "Ulfbastel",
+"desc": "chip-on-board mounted CCD Chips of a scanner sensor. They are closed to each other to get an uninterrupted line scan. In the upper region one can see the bond wires and the contacting islands, both ma",
+"page": "https://commons.wikimedia.org/wiki/File:CCDchips.jpg",
+"w": 1068,
+"h": 317
+},
+{
+"title": "File:Bond out - APA APA102C - John McMaster.png",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Bond_out_-_APA_APA102C_-_John_McMaster.png/960px-Bond_out_-_APA_APA102C_-_John_McMaster.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"lic": "CC BY 4.0",
+"artist": "John McMaster",
+"desc": "LED product from APA with circuits. The website provides further reading on this topic. https://cpldcpu.wordpress.com/2014/08/27/apa102/",
+"page": "https://commons.wikimedia.org/wiki/File:Bond_out_-_APA_APA102C_-_John_McMaster.png",
+"w": 1550,
+"h": 1332
+},
+{
+"title": "File:Hi-res X-Ray of Raspberry Pi Pico.jpg",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Hi-res_X-Ray_of_Raspberry_Pi_Pico.jpg/960px-Hi-res_X-Ray_of_Raspberry_Pi_Pico.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"lic": "CC BY-SA 2.0",
+"artist": "Ultrapurple",
+"desc": "High resolution X-Ray of the Raspberry Pi Pico microcontroller, launched on 21 January 2021. \nAt the top is a view of the whole board, which is roughly 51m (2\") long. Below that is an even higher reso",
+"page": "https://commons.wikimedia.org/wiki/File:Hi-res_X-Ray_of_Raspberry_Pi_Pico.jpg",
+"w": 2340,
+"h": 2368
+},
+{
+"title": "File:Hi-res X-Ray of Raspberry Pi Pico (50862597256).jpg",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Hi-res_X-Ray_of_Raspberry_Pi_Pico_%2850862597256%29.jpg/960px-Hi-res_X-Ray_of_Raspberry_Pi_Pico_%2850862597256%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"lic": "CC BY-SA 2.0",
+"artist": "Giles Read from Bedford, UK",
+"desc": "High resolution X-Ray of the Raspberry Pi Pico microcontroller, launched on 21 January 2021. \nAt the top is a view of the whole board, which is roughly 51m (2\") long. Below that is an even higher reso",
+"page": "https://commons.wikimedia.org/wiki/File:Hi-res_X-Ray_of_Raspberry_Pi_Pico_(50862597256).jpg",
+"w": 2242,
+"h": 2280
+},
+{
+"title": "File:WS2813B.jpg",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/WS2813B.jpg/960px-WS2813B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"artist": "Ashkananisi7",
+"desc": "WS2813B is an intelligent control LED light source that the control circuit and RGB chip are integrated in a package of SMD 5050 with gold Wire bonding details.",
+"page": "https://commons.wikimedia.org/wiki/File:WS2813B.jpg",
+"w": 2277,
+"h": 2277
+},
+{
+"title": "File:Sprague ED-112- Close up appearance..jpg",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Sprague_ED-112-_Close_up_appearance..jpg/960px-Sprague_ED-112-_Close_up_appearance..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"artist": "WizzleLabs",
+"desc": "In this photo; you can get a better look at the internal construction of the ED-112. You can just about see the gold bond wire to the LED chip. You'll also notice tgat unlike modern 3mm and 5mm LEDs;",
+"page": "https://commons.wikimedia.org/wiki/File:Sprague_ED-112-_Close_up_appearance..jpg",
+"w": 3000,
+"h": 4000
+},
+{
+"title": "File:Decap0 - APA APA102C - John McMaster.jpg",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Decap0_-_APA_APA102C_-_John_McMaster.jpg/960px-Decap0_-_APA_APA102C_-_John_McMaster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"lic": "CC BY 4.0",
+"artist": "John McMaster",
+"desc": "LED product from APA with circuits. The website provides further reading on this topic. https://cpldcpu.wordpress.com/2014/08/27/apa102/",
+"page": "https://commons.wikimedia.org/wiki/File:Decap0_-_APA_APA102C_-_John_McMaster.jpg",
+"w": 4624,
+"h": 3472
+}
+]
