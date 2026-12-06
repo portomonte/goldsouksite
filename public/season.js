@@ -44,9 +44,13 @@
     const P = 60000, t0 = performance.now() - 52000; // first pass about 8 s after the snow starts
     const sleigh = t => {
       if (!(GAL.complete && GAL.naturalWidth)) return;
-      const u = ((t - t0) % P) / P; if (u > .2) return; const k = u / .2, m = W < 700;
+      const n = Math.floor((t - t0) / P), u = ((t - t0) % P) / P; if (u > .2) return; const k = u / .2, m = W < 700;
       const fw = GAL.naturalWidth / GC, fh = GAL.naturalHeight / GR, w = Math.min(W * (m ? .9 : .45), 820), h = w * fh / fw;
-      const X = W + 20 - k * (W + w + 40), Y = H * (m ? .34 : .22) - Math.sin(k * Math.PI) * H * .05 + Math.sin(t / 520) * 4;
+      // each pass flies at a different height (a third of the way up, two thirds up, then half way)
+      // and alternates direction: right to left, then left to right
+      const lvl = [2 / 3, 1 / 3, 1 / 2][((n % 3) + 3) % 3], ltr = ((n % 2) + 2) % 2 === 1;
+      const X = ltr ? -w - 20 + k * (W + w + 40) : W + 20 - k * (W + w + 40), Y = H * lvl - h / 2 - Math.sin(k * Math.PI) * H * .04 + Math.sin(t / 520) * 4;
+      if (ltr) { x.save(); x.translate(2 * X + w, 0); x.scale(-1, 1); }
       x.save(); x.globalAlpha = Math.min(1, k * 14, (1 - k) * 14);
       for (let j = 0; j < 14; j++) { const tx = X + w * .97 + j * 13 + Math.sin(t / 90 + j * 7) * 4, ty = Y + h * .62 + j * 1.6 + Math.sin(t / 230 + j) * 3;
         x.fillStyle = `rgba(255,244,214,${(.75 - j * .05) * x.globalAlpha})`; x.beginPath(); x.arc(tx, ty, Math.max(.4, 2.2 - j * .14), 0, 6.28); x.fill(); }
@@ -54,6 +58,7 @@
       const nx = X + w * .0142, ny = Y + h * .286, pu = .55 + .45 * Math.max(Math.sin(t / 180), Math.sin(t / 180 + 2.1) * .6), rr = Math.max(5, w * .014) * (1.4 + pu * 1.6);
       const ng = x.createRadialGradient(nx, ny, 0, nx, ny, rr); ng.addColorStop(0, `rgba(255,235,225,${.95 * pu})`); ng.addColorStop(.22, `rgba(255,40,30,${.9 * pu})`); ng.addColorStop(1, 'rgba(255,0,0,0)');
       x.globalCompositeOperation = 'lighter'; x.fillStyle = ng; x.beginPath(); x.arc(nx, ny, rr, 0, 6.28); x.fill(); x.restore();
+      if (ltr) x.restore();
     };
 
     let last = 0;
