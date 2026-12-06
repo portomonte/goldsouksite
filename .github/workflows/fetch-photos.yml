@@ -1,0 +1,16 @@
+name: Fetch photos
+on:
+  push:
+    paths: ['automation/photo_picks.json', 'automation/fetch_photos.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && python3 automation/fetch_photos.py
+      - run: |
+          git config user.name "GoldSouk"; git config user.email "info@goldsouk.com"
+          git add public/images && git commit -m "Photos fetched" && git pull --rebase && git push
