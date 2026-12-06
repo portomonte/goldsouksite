@@ -113,7 +113,7 @@ def build(job):
         ls_ = textwrap.wrap(s, wrap); lh = int(size * 1.28); y0 = int(1920 * 0.72 - lh * len(ls_) / 2)
         for j, ln in enumerate(ls_):
             tf = os.path.join(tmp, f't{k}_{j}.txt'); open(tf, 'w').write(ln)
-            draw.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:shadowcolor=0x0B0A0A@0.6:shadowx=0:shadowy=3:x=(w-text_w)/2:y={y0 + j * lh}:alpha='{fi}':enable='between(t,{t:.2f},{t+dur:.2f})'")
+            draw.append(f"drawtext=fontfile={FONT}:textfile={tf}:expansion=none:fontsize={size}:fontcolor=white:shadowcolor=0x0B0A0A@0.6:shadowx=0:shadowy=3:x=(w-text_w)/2:y={y0 + j * lh}:alpha='{fi}':enable='between(t,{t:.2f},{t+dur:.2f})'")
         t += dur
     from PIL import Image as _I, ImageDraw as _D
     gpath = os.path.join(tmp, 'grad.png'); gi = _I.new('RGBA', (1080, 1920), (0, 0, 0, 0)); gd = _D.Draw(gi)
