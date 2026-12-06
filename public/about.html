@@ -53,4 +53,5 @@ document.querySelectorAll('form.sub').forEach(f=>f.addEventListener('submit',asy
 try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value,website:f.website.value,source:location.pathname})});const j=await r.json();
 m.textContent=j.ok?'Thank you. You are on the list for the Gold Souk letter.':(j.error||'Please check the address and try again.');if(j.ok)f.reset()}catch(_){m.textContent='Something went wrong. Please try again in a moment.'}b.disabled=false}));
 </script>
+<script src="/season.js" defer></script>
 </body></html>

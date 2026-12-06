@@ -54,4 +54,5 @@ const a=d.price/OZ*3.6725;document.getElementById('live').innerHTML=K.map(([k,f]
 document.getElementById('livenote').innerHTML=`Spot gold US$${d.price.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(d.updatedAt).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} Dubai time, from <a href="https://gold-api.com">gold-api.com</a>. Dirham at its fixed peg of 3.6725. See the full <a href="/gold-rate-dubai">Dubai gold rate</a>.`;}
 catch(e){document.getElementById('livenote').innerHTML='Live prices are unavailable just now. See the <a href="/gold-rate-dubai">Dubai gold rate</a>.'}})();
 </script>
+<script src="/season.js" defer></script>
 </body></html>

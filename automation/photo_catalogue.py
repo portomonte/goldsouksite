@@ -16,7 +16,7 @@ def sheet(items, name, W=300, H=200, cols=5):
         im = im.copy(); im.thumbnail((W, H)); s.paste(im, ((i % cols) * W, (i // cols) * (H + 16)))
         d.text(((i % cols) * W + 3, (i // cols) * (H + 16) + H + 2), label, fill='black', font=font)
     s.save(os.path.join(out, name + '.jpg'), quality=80)
-index = {}
+index = json.load(open(os.path.join(out, 'index.json'))) if os.path.exists(os.path.join(out, 'index.json')) else {}
 html = open(os.path.join(ROOT, 'public', 'index.html')).read()
 cur = []
 for u in sorted(set(re.findall(r"https://images\.pexels\.com/photos/\d+/[^\"' )`]+", html))):

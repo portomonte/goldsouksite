@@ -74,4 +74,5 @@ const pref=['INR','PHP','GBP','EUR','USD','CNY','AUD','CAD','SGD','HKD','CHF','J
 sel.innerHTML=pref.filter(c=>rates[c]).map(c=>`<option>${c}</option>`).join('');sel.addEventListener('change',show);show();
 }catch(e){if(!spot)$('when').innerHTML='Live prices are unavailable just now. Please try again in a moment.'}};let prevBig='';const go=async()=>{const sel=document.getElementById('cur'),keep=sel&&sel.value;await RUN();if(keep&&sel.querySelector(`option[value=${keep}]`)){sel.value=keep;sel.dispatchEvent(new Event('change'))}const b=document.getElementById('big');if(prevBig&&prevBig!==b.textContent){b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}prevBig=b.textContent};go();setInterval(()=>{if(!document.hidden)go()},20000);
 </script>
+<script src="/season.js" defer></script>
 </body></html>

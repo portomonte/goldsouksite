@@ -78,6 +78,7 @@ def page(path, title, desc, body, current='', ld=None, extra_head='', scripts=''
 {letter() if with_letter else ''}
 <footer class="g">© {datetime.date.today().year} goldsouk.com · An independent guide. We do not sell gold, jewellery or watches.<br><a href="/about">About</a><a href="/about#privacy">Privacy</a><a href="mailto:info@goldsouk.com">info@goldsouk.com</a><a href="https://www.instagram.com/goldsouk.official/">Instagram</a><a href="https://www.tiktok.com/@goldsouk.official">TikTok</a><a href="https://www.youtube.com/@goldsouk.official">YouTube</a><a href="https://x.com/_GoldSouk">X</a></footer>
 {SUBJS}{scripts}
+<script src="/season.js" defer></script>
 </body></html>"""
 
 
