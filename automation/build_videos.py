@@ -25,20 +25,20 @@ def run(cmd):
     if p.returncode:
         print(p.stderr[-3000:]); raise SystemExit('ffmpeg failed')
 
-BAD = {'beer','drink','liquid','abstract','background','particles','particle','glitter','star','stars','christmas','bokeh','light','lights','wine','juice','honey','oil','sun','sunset','fire','animation','loop','3d','render','text','logo','money','coin cryptocurrency','bitcoin','crypto','woman','man','girl','person','people','face'}
+BAD = {'beer','drink','wine','juice','honey','oil','liquid','bitcoin','crypto','cryptocurrency','christmas','cartoon','animation','3d','render'}
 def clips(query, n, tmp, anyof=None):
     anyof = [a.lower() for a in (anyof or query.split())]
     hits = []
     for qq, page in [(query, 1), (query, 2), ('gold bullion', 1), ('gold ingot', 1), ('gold jewellery', 1), ('gold bar', 1)]:
         q = urllib.parse.urlencode({'key': KEY, 'q': qq, 'per_page': 100, 'page': page, 'safesearch': 'true', 'order': 'popular', 'video_type': 'film'})
         try: hits += json.loads(get('https://pixabay.com/api/videos/?' + q)).get('hits', [])
-        except Exception as e: print('search', e); break
+        except Exception as e: print('search', e)
     def ok(h):
         tags = {t.strip().lower() for t in h.get('tags', '').split(',')}
         words = set(' '.join(tags).split())
         return h.get('type', 'film') == 'film' and h.get('duration', 0) >= 5 and 'gold' in words and any(a in words for a in anyof) and not (words & BAD)
     seen = set(); hits = [h for h in hits if ok(h) and not (h['id'] in seen or seen.add(h['id']))]
-    print(query, 'usable clips', len(hits))
+    print(query, 'usable clips', len(hits), [h.get('tags') for h in hits[:8]])
     random.shuffle(hits)
     out = []
     for h in hits:
@@ -78,7 +78,7 @@ def build(job):
     body = HOOK + LINE * len(lines)
     total = body + END
     n = max(3, int(body / CUT + 0.999))
-    cs = clips(job['query'], n, tmp, job.get('any')) or clips('gold bars', n, tmp, ['bar','bars','bullion','ingot'])
+    cs = clips(job['query'], n, tmp, job.get('any')) or clips('gold', n, tmp, ['gold'])
     if not cs: raise SystemExit('no footage')
     while len(cs) < n: cs += cs
     cs = cs[:n]
