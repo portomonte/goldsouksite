@@ -20,6 +20,9 @@
 .season-winter .band figcaption{padding-bottom:calc(clamp(24px,4vw,48px) + 18px)}
 .gs-xmas{position:relative;height:clamp(64px,8vw,96px);background:#fff;overflow:hidden}
 .gs-xmas svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+@keyframes gsl{0%,100%{opacity:.35}50%{opacity:1}}.gsl{animation:gsl 1.4s ease-in-out infinite;filter:drop-shadow(0 0 2px currentColor)}
+@keyframes gsw{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(22deg)}}@keyframes gsw2{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-24deg)}}@keyframes gsn{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.gsl-l{animation:gsw 1.3s ease-in-out infinite}.gsl-r{animation:gsw2 1.1s ease-in-out infinite}.gsh{animation:gsn 2.2s ease-in-out infinite}
 #gs-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}`;
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -28,12 +31,15 @@
     if (foot) {
       const tree = (x, h) => { const w = h * .62; let s = `<rect x="${x - h * .04}" y="${100 - h * .14}" width="${h * .08}" height="${h * .14}" fill="#0B0A0A"/>`;
         for (let i = 0; i < 3; i++) { const y0 = 100 - h * .12 - i * h * .26, ww = w * (1 - i * .24); s += `<path d="M${x - ww / 2} ${y0}L${x} ${y0 - h * .42}L${x + ww / 2} ${y0}Z" fill="#0B0A0A"/><path d="M${x - ww / 2} ${y0}Q${x - ww * .25} ${y0 - h * .06} ${x} ${y0 - h * .02}Q${x + ww * .25} ${y0 - h * .07} ${x + ww / 2} ${y0}Z" fill="#fff"/>`; }
+        const LC = ['#3b7bff', '#e3263b', '#ffffff', '#e8c779']; for (let i = 0; i < 3; i++) { const y0 = 100 - h * .12 - i * h * .26, ww = w * (1 - i * .24), hh = h * .42; for (let j = 0; j < 5 - i; j++) { const f = (j + .5) / (5 - i); s += `<circle class="gsl" style="animation-delay:-${((i * 7 + j * 3) % 10) / 10 * 1.6}s;animation-duration:${1.1 + ((i + j) % 4) * .35}s" cx="${x - ww / 2 * .82 + f * ww * .82}" cy="${y0 - hh * .18 - Math.abs(f - .5) * hh * .28 - ((j % 2) ? hh * .18 : 0)}" r="${Math.max(1.4, h * .03)}" fill="${LC[(i * 7 + j * 3 + x) % 4]}"/>`; } }
         const ty = 100 - h * .12 - 2 * h * .26 - h * .42; s += `<path d="M${x} ${ty - 6}l1.8 3.8 4.2.6-3 2.9.7 4.1-3.7-2-3.7 2 .7-4.1-3-2.9 4.2-.6z" fill="#B89A62"/>`; return s; };
-      const man = (x, h) => { const r1 = h * .27, r2 = h * .2, r3 = h * .15, b = 100; const hy = b - 2 * r1 - 2 * r2 - r3 + 6;
-        return `<g filter="url(#gsSh)"><circle cx="${x}" cy="${b - r1}" r="${r1}" fill="#fff"/><circle cx="${x}" cy="${b - 2 * r1 - r2 + 3}" r="${r2}" fill="#fff"/><circle cx="${x}" cy="${hy}" r="${r3}" fill="#fff"/></g>
-<rect x="${x - r3 * .95}" y="${hy - r3 - 1.5}" width="${r3 * 1.9}" height="2" fill="#0B0A0A"/><rect x="${x - r3 * .6}" y="${hy - r3 - r3 * 1.1}" width="${r3 * 1.2}" height="${r3 * 1.1}" fill="#0B0A0A"/>
-<circle cx="${x - r3 * .35}" cy="${hy - r3 * .15}" r="1.1" fill="#0B0A0A"/><circle cx="${x + r3 * .35}" cy="${hy - r3 * .15}" r="1.1" fill="#0B0A0A"/>
-<rect x="${x - r2 * .85}" y="${b - 2 * r1 - r2 * .7 + 3}" width="${r2 * 1.7}" height="${h * .05}" fill="#B89A62"/>`; };
+      const man = (x, h) => { const r1 = h * .27, r2 = h * .2, r3 = h * .15, b = 100; const hy = b - 2 * r1 - 2 * r2 - r3 + 6, ay = b - 2 * r1 - r2 + 3;
+        return `<g filter="url(#gsSh)"><circle cx="${x}" cy="${b - r1}" r="${r1}" fill="#fff"/><circle cx="${x}" cy="${ay}" r="${r2}" fill="#fff"/></g>
+<g class="gsa gsl-l" style="transform-origin:${x - r2 * .85}px ${ay}px"><path d="M${x - r2 * .85} ${ay}L${x - r2 * 2} ${ay - r2 * .5}M${x - r2 * 1.7} ${ay - r2 * .4}L${x - r2 * 2.1} ${ay - r2 * .8}" stroke="#0B0A0A" stroke-width="1.4" stroke-linecap="round" fill="none"/></g>
+<g class="gsa gsl-r" style="transform-origin:${x + r2 * .85}px ${ay}px"><path d="M${x + r2 * .85} ${ay}L${x + r2 * 2} ${ay - r2 * .5}M${x + r2 * 1.7} ${ay - r2 * .4}L${x + r2 * 2.1} ${ay - r2 * .8}" stroke="#0B0A0A" stroke-width="1.4" stroke-linecap="round" fill="none"/></g>
+<rect x="${x - r2 * .85}" y="${ay - r2 * .55}" width="${r2 * 1.7}" height="${h * .05}" fill="#B89A62"/>
+<g class="gsh" style="transform-origin:${x}px ${hy + r3}px"><circle cx="${x}" cy="${hy}" r="${r3}" fill="#fff" filter="url(#gsSh)"/><rect x="${x - r3 * .95}" y="${hy - r3 - 1.5}" width="${r3 * 1.9}" height="2" fill="#0B0A0A"/><rect x="${x - r3 * .6}" y="${hy - r3 - r3 * 1.1}" width="${r3 * 1.2}" height="${r3 * 1.1}" fill="#0B0A0A"/>
+<circle cx="${x - r3 * .35}" cy="${hy - r3 * .15}" r="1.1" fill="#0B0A0A"/><circle cx="${x + r3 * .35}" cy="${hy - r3 * .15}" r="1.1" fill="#0B0A0A"/><path d="M${x} ${hy + r3 * .1}l${r3 * .75} ${r3 * .12}l${-r3 * .75} ${r3 * .1}z" fill="#B89A62"/></g>`; };
       const div = document.createElement('div'); div.className = 'gs-xmas'; div.setAttribute('aria-hidden', 'true');
       div.innerHTML = `<svg viewBox="0 0 1200 100" preserveAspectRatio="xMidYMax slice"><defs><filter id="gsSh"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0B0A0A" flood-opacity=".3"/></filter></defs>
 <path d="M0 100V78C80 70 160 84 260 76S420 64 520 74 700 88 800 78 980 66 1080 74 1170 80 1200 76V100Z" fill="#0B0A0A"/>

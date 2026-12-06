@@ -36,8 +36,8 @@ div.t .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;bo
 .letter{background:var(--studio);text-align:center;padding-block:clamp(40px,6vw,72px)}.letter h2{margin-bottom:8px}
 .letter form{display:flex;gap:8px;max-width:460px;margin:18px auto 0}.letter input[type=email]{flex:1;border:1px solid var(--line);background:#fff;padding:14px;font:inherit}
 .btn{border:1px solid var(--noir);background:var(--noir);color:#fff;padding:14px 22px;font:400 12px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block}
-.hp{position:absolute;left:-9999px}
-footer{background:var(--noir);color:#b8ae9f;padding-block:40px;font-size:14px;text-align:center}footer a{color:#d8cfc2;margin:0 8px}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+footer{background:var(--noir);color:#b8ae9f;padding-block:40px;font-size:14px;text-align:center}footer a{color:#d8cfc2;margin:0 8px;display:inline-block}
 select{font:inherit;border:1px solid var(--line);padding:10px;background:#fff}
 .big{font-family:Marcellus,serif;font-size:clamp(48px,7vw,88px);line-height:1;display:block;margin:6px 0 10px}
 .chg{font-size:15px;color:var(--mute)}.up{color:#2f6b3a}.dn{color:#8a2d2d}
@@ -58,11 +58,16 @@ m.textContent=j.ok?'Thank you. You are on the list for the Gold Souk letter.':(j
 def letter():
     return ('<div class="letter g"><h2>The Gold Souk letter</h2><p class="fine">The gold price, the souk of the week and the checks worth knowing. Free, weekly, unsubscribe at any time.</p>'
             '<form class="sub"><input name="email" type="email" required placeholder="Your email address" aria-label="Email address"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Subscribe</button></form>'
-            '<p class="fine msg" role="status" aria-live="polite" style="margin-top:12px"></p><p class="fine">We use your email only to send the letter. See <a href="/about#privacy">privacy</a>.</p></div>')
+            '<p class="fine msg" role="status" aria-live="polite" style="margin-top:12px"></p><p class="fine">We use your email only to send the letter. See <a href="/privacy">privacy</a>.</p></div>')
+
+
+AR_PAIRS = {'/gold-rate-dubai': '/ar/gold-rate-dubai', '/about': '/ar/about', '/guides/hallmarks': '/ar/guides/hallmarks', '/guides/karats': '/ar/guides/karats', '/guides/making-charges': '/ar/guides/making-charges', '/guides/bars-and-coins': '/ar/guides/bars-and-coins', '/guides/visitors': '/ar/guides/visitors'}
 
 
 def page(path, title, desc, body, current='', ld=None, extra_head='', scripts='', with_letter=True):
     url = SITE + path
+    if path in AR_PAIRS:
+        extra_head += f'<link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="ar" href="{SITE}{AR_PAIRS[path]}"><link rel="alternate" hreflang="x-default" href="{url}">'
     navh = ''.join(f'<a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in NAV)
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     return f"""<!doctype html>
@@ -76,7 +81,7 @@ def page(path, title, desc, body, current='', ld=None, extra_head='', scripts=''
 <nav class="top cap" aria-label="Main">{navh}</nav></header>
 {body}
 {letter() if with_letter else ''}
-<footer class="g">© {datetime.date.today().year} goldsouk.com · An independent guide. We do not sell gold, jewellery or watches.<br><a href="/about">About</a><a href="/about#privacy">Privacy</a><a href="mailto:info@goldsouk.com">info@goldsouk.com</a><a href="https://www.instagram.com/goldsouk.official/">Instagram</a><a href="https://www.tiktok.com/@goldsouk.official">TikTok</a><a href="https://www.youtube.com/@goldsouk.official">YouTube</a><a href="https://x.com/_GoldSouk">X</a></footer>
+<footer class="g">© {datetime.date.today().year} goldsouk.com · An independent guide. We do not sell gold, jewellery or watches.<br><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dealers/apply">For dealers</a><a href="/ar/" lang="ar">العربية</a><a href="mailto:info@goldsouk.com">info@goldsouk.com</a><a href="https://www.instagram.com/goldsouk.official/">Instagram</a><a href="https://www.tiktok.com/@goldsouk.official">TikTok</a><a href="https://www.youtube.com/@goldsouk.official">YouTube</a><a href="https://x.com/_GoldSouk">X</a></footer>
 {SUBJS}{scripts}
 <script src="/season.js" defer></script>
 </body></html>"""
@@ -140,10 +145,10 @@ const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'});
 const past=hist.filter(x=>x.date<today);const ch=(p,lbl)=>{if(!p)return '';const v=(d.price-p.xau)/p.xau*100;return `<span class="${v>=0?'up':'dn'}">${v>=0?'+':''}${v.toFixed(2)}%</span> ${lbl}`};
 const y=past[past.length-1],w=past.find(x=>x.date>=new Date(Date.now()-7*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'}));
 $('chg').innerHTML=[ch(y,'since yesterday'),ch(w&&w!==y?w:null,'over the week')].filter(Boolean).join(' · ')||'Daily history begins on 6 December 2026.';
-const sel=$('cur');const show=()=>{const c=sel.value,r=rates[c]||(c==='AED'?PEG:null);if(!r)return;const usdg=d.price/OZ;
-$('conv').innerHTML=K.map(([k,f])=>`<div class="row"><span>${k} karat</span><span>${fmt(usdg*f*(c==='AED'?PEG:r),c)} a gram</span></div>`).join('')};
-const pref=['INR','PHP','GBP','EUR','USD','CNY','AUD','CAD','SGD','HKD','CHF','JPY','ZAR','TRY','IDR','MYR','THB','KRW','SEK','NOK','DKK','PLN','NZD','BRL','MXN','HUF','CZK','RON','ILS'];
-sel.innerHTML=pref.filter(c=>rates[c]).map(c=>`<option>${c}</option>`).join('');sel.addEventListener('change',show);show();
+const sel=$('cur');const show=()=>{const c=sel.value,r=rates[c];if(!r)return;const usdg=d.price/OZ;try{localStorage.setItem('gs-cur',c)}catch(e){}
+$('conv').innerHTML=K.map(([k,f])=>`<div class="row"><span>${k} karat</span><span>${fmt(usdg*f*r,c)} a gram</span></div>`).join('')};
+Object.assign(rates,{AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845});const pref=['USD','AED','EUR','GBP','INR','PHP','CNY','HKD','SGD','SAR','QAR','BHD','OMR','AUD','CAD','CHF','JPY','ZAR','TRY','IDR','MYR','THB','KRW','SEK','NOK','DKK','PLN','NZD','BRL','MXN','HUF','CZK','RON','ILS'];
+let pc='USD';try{pc=localStorage.getItem('gs-cur')||'USD'}catch(e){}sel.innerHTML=pref.filter(c=>rates[c]).map(c=>`<option${c===pc?' selected':''}>${c}</option>`).join('');sel.onchange=show;show();
 }catch(e){if(!spot)$('when').innerHTML='Live prices are unavailable just now. Please try again in a moment.'}};let prevBig='';const go=async()=>{const sel=document.getElementById('cur'),keep=sel&&sel.value;await RUN();if(keep&&sel.querySelector(`option[value=${keep}]`)){sel.value=keep;sel.dispatchEvent(new Event('change'))}const b=document.getElementById('big');if(prevBig&&prevBig!==b.textContent){b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}prevBig=b.textContent};go();setInterval(()=>{if(!document.hidden)go()},20000);
 </script>"""
 
@@ -153,7 +158,7 @@ def build_rate(urls):
     body = f"""<div class="hero g"><span class="k cap">Live · per gram</span><h1>Gold rate in Dubai today</h1><p class="cap" style="margin:22px 0 0;color:var(--mute)">24 karat, per gram</p><span class="big" id="big">AED …</span><p class="chg" id="chg"></p><p class="fine" id="when" style="max-width:40em;margin:8px auto 0">Fetching the live price.</p></div>
 <main class="g wide"><section><h2>Gold rate by karat</h2><p>The value of the gold in each purity, before making charges and VAT.</p>
 <table class="t"><thead><tr><th>Karat</th><th class="num">Per gram</th><th class="num">10 grams</th><th class="num">Per tola (11.66 g)</th></tr></thead><tbody id="rows"></tbody></table></section>
-<section><h2>In your home currency</h2><p>For visitors and residents who think in rupees, pesos, pounds or euros.</p><label class="cap" for="cur">Currency </label><select id="cur"></select><div class="t" id="conv" style="margin-top:12px"></div>
+<section><h2>In your currency</h2><p>The same values in US dollars and 30 other currencies, including the Gulf currencies, rupees, pesos, pounds and euros.</p><label class="cap" for="cur">Currency </label><select id="cur"></select><div class="t" id="conv" style="margin-top:12px"></div>
 <p class="fine">The Pakistani rupee and the Bangladeshi taka are not published by the European Central Bank, so they are not shown yet.</p></section>
 <div class="checks"><h2>Before you buy</h2><ol><li>Ask the shop for its rate per gram for your karat today and compare it with the table above.</li><li>Ask for weight, gold value, making charge and VAT as separate lines on the invoice.</li><li>Bargain on the making charge, not the gold rate. Our <a href="/guides/making-charges">making-charges guide</a> explains how.</li><li>Check the hallmark. <a href="/guides/hallmarks">How to read it</a>.</li></ol></div>
 <section><h2>Questions</h2>{faq}</section>
@@ -191,10 +196,10 @@ def build_history(urls):
 def build_about(urls):
     body = """<div class="hero g"><span class="k cap">About</span><h1>An independent guide</h1><p class="lead">Gold Souk is an independent guide to buying gold in the world’s great gold souks, starting in Dubai. We do not sell gold, jewellery or watches.</p></div>
 <main class="g"><section><h2>Where our prices come from</h2><p>Spot prices come from <a href="https://gold-api.com">gold-api.com</a>. Euro, pound and other exchange rates come from the European Central Bank via Frankfurter. The UAE dirham is shown at its fixed peg of 3.6725 to the US dollar. Every price states its source and the time it was taken. A spot price is the value of the metal, not a shop’s selling price.</p></section>
-<section><h2>Gold Souk Verified</h2><p>A dealer will be described as verified only after passing our published checks: trade licence, calibrated scales, purity testing and fair pricing. No dealer can pay to be verified, to be checked sooner or to keep the mark after failing. No dealer has been verified yet.</p></section>
+<section><h2>Gold Souk Verified</h2><p>A dealer will be described as verified only after passing our published checks: trade licence, calibrated scales, purity testing and fair pricing. No dealer can pay to be verified, to be checked sooner or to keep the mark after failing. No dealer has been verified yet. Dealers can <a href="/dealers/apply">apply for the checks</a>, free of charge.</p></section>
 <section><h2>How we make money</h2><p>Today we do not. In future we may earn from advertising, sponsorship and affiliate links. When we do, each one will be labelled where you see it, and sponsored content will never appear on price pages, the fair-price check or the buying guides.</p></section>
 <section><h2>Corrections</h2><p>If we get something wrong, tell us at <a href="mailto:info@goldsouk.com">info@goldsouk.com</a>. We correct errors promptly and note the change on the page.</p></section>
-<section id="privacy"><h2>Privacy</h2><p>If you subscribe to the Gold Souk letter we keep your email address, the date you subscribed and the page you subscribed from, and use them only to send the letter. We do not sell or share your address. Every letter has an unsubscribe link, or email <a href="mailto:info@goldsouk.com">info@goldsouk.com</a> to be removed. The site does not use advertising cookies.</p></section></main>"""
+<section id="privacy"><h2>Privacy</h2><p>If you subscribe to the Gold Souk letter we keep your email address, the date you subscribed and the page you subscribed from, and use them only to send the letter. We do not sell or share your address. Every letter has an unsubscribe link, or email <a href="mailto:info@goldsouk.com">info@goldsouk.com</a> to be removed. The site does not use advertising cookies. Full details are in our <a href="/privacy">privacy notice</a>.</p></section></main>"""
     open(os.path.join(PUB, 'about.html'), 'w').write(page('/about', 'About Gold Souk: independent, sourced, no gold for sale',
         'How Gold Souk sources its prices, what Gold Souk Verified means, how we will make money and how we handle your data.', body, current='/about'))
     urls.append('/about')
@@ -231,6 +236,7 @@ def build_reports(urls):
 def main():
     urls = ['/']
     build_guides(urls); build_rate(urls); build_history(urls); build_about(urls); build_reports(urls)
+    import build_extra; build_extra.build_legal(urls); build_extra.build_ar(urls)
     today = datetime.date.today().isoformat()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n'
