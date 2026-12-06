@@ -1,7 +1,7 @@
 name: Make videos
 on:
   push:
-    paths: ['automation/jobs/**', 'automation/build_videos.py']
+    paths: ['automation/jobs/**', 'automation/build_videos.py', 'automation/season_overlay.py']
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install -q pillow
       - name: Build videos
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}

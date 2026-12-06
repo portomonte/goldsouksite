@@ -4,7 +4,7 @@ Job: {"out": "public/social/2026-12-07/1300.mp4", "query": "gold bars",
       "hook": "Is your gold really 22 karat?", "lines": ["916 means 91.6% gold", "..."]}
 Footage: Pixabay videos (Pixabay Content Licence, no attribution needed).
 Music: Kevin MacLeod, incompetech.com, CC BY 4.0 (credit written to <out>.json)."""
-import json, os, glob, random, subprocess, urllib.request, urllib.parse, textwrap, tempfile, sys
+import json, os, glob, random, subprocess, re, datetime, urllib.request, urllib.parse, textwrap, tempfile, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, 'automation', 'assets')
 FONT = os.path.join(A, 'Marcellus-Regular.ttf')
@@ -109,7 +109,20 @@ def build(job):
         draw.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:line_spacing=14:box=1:boxcolor=0x0B0A0A@0.62:boxborderw=40:x=(w-text_w)/2:y=h*0.62:enable='between(t,{t:.2f},{t+dur:.2f})'")
         t += dur
     f.append('[body]' + ','.join(draw) + '[txt]')
-    f.append('[txt][end]concat=n=2:v=1:a=0[v]')
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import season_overlay
+    m_d = re.search(r'(\d{4}-\d{2}-\d{2})', job['out'])
+    day = datetime.date.fromisoformat(m_d.group(1)) if m_d else datetime.date.today()
+    season = job.get('season', season_overlay.season_for(day))
+    sdir = os.path.join(tmp, 'season')
+    if season and season_overlay.render(season, total, sdir):
+        inputs += ['-framerate', '30', '-i', os.path.join(sdir, '%05d.png')]
+        f.append('[txt][end]concat=n=2:v=1:a=0[vb]')
+        f.append(f'[{e+2}:v]scale=1080:1920,format=rgba[sn]')
+        f.append('[vb][sn]overlay=0:0:shortest=1:format=auto,format=yuv420p[v]')
+        print('season overlay', season)
+    else:
+        f.append('[txt][end]concat=n=2:v=1:a=0[v]')
     f.append(f'[{e+1}:a]atrim=duration={total},afade=t=in:d=0.5,afade=t=out:st={total-1.5}:d=1.5,volume=0.8[a]')
     run(['ffmpeg', '-y', '-loglevel', 'error'] + inputs + ['-filter_complex', ';'.join(f), '-map', '[v]', '-map', '[a]',
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-c:a', 'aac', '-b:a', '160k', '-t', str(total), '-movflags', '+faststart', out])
