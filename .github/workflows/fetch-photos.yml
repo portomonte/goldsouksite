@@ -1,7 +1,7 @@
 name: Fetch photos
 on:
   push:
-    paths: ['automation/photo_picks.json', 'automation/fetch_photos.py']
+    paths: ['automation/photo_picks.json', 'automation/pexels_picks.json', 'automation/fetch_photos.py']
   workflow_dispatch:
 permissions:
   contents: write
