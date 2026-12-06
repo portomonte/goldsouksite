@@ -779,14 +779,14 @@ x.fillStyle=ink;x.fill(SL.body);x.strokeStyle='#B89A62';x.lineWidth=1.6;x.stroke
 // runners: gold, with a scrolled front tip
 x.lineWidth=2.2;x.lineCap='round';x.beginPath();x.moveTo(70,46);x.lineTo(2,46);x.bezierCurveTo(-7,46,-9,38,-3,35.5);x.bezierCurveTo(0,34.5,2,37,0,39);x.moveTo(16,36);x.lineTo(13,46);x.moveTo(52,37);x.lineTo(55,46);x.stroke();
 x.restore()};
-const SANTA=new Image();SANTA.decoding='async';SANTA.src='/images/santa-team-9.webp';
-const sleighImg=t=>{const P=60000,u=(t%P)/P;if(u>.24)return true;const k=u/.24,m=W<700,w=Math.min(W*(m?.94:.5),860),h=w*SANTA.height/SANTA.width;
+const SANTA=new Image();SANTA.decoding='async';SANTA.src='/images/santa-team-9.webp';const GAL=new Image();GAL.decoding='async';GAL.src='/images/santa-gallop-20.webp';const GC=4,GR=5,GN=20;
+const sleighImg=t=>{const P=60000,u=(t%P)/P;if(u>.24)return true;const k=u/.24,m=W<700,gok=GAL.complete&&GAL.naturalWidth,fw=gok?GAL.naturalWidth/GC:SANTA.width,fh=gok?GAL.naturalHeight/GR:SANTA.height,w=Math.min(W*(m?.94:.5),860),h=w*fh/fw;
 const X=W+20-k*(W+w+40),Y=H*(m?.06:.07)-Math.sin(k*Math.PI)*H*.04+Math.sin(t/520)*4;
 x.save();x.globalAlpha=Math.min(1,k*14,(1-k)*14);
 for(let j=0;j<16;j++){const tx=X+w*.97+j*14+Math.sin(t/90+j*7)*4,ty=Y+h*.62+j*1.6+Math.sin(t/230+j)*3;x.fillStyle=`rgba(255,244,214,${(.75-j*.045)*x.globalAlpha})`;x.beginPath();x.arc(tx,ty,Math.max(.4,2.2-j*.12),0,6.28);x.fill()}
-x.translate(X+w/2,Y+h/2);x.rotate(-.015+Math.sin(t/900)*.01);x.drawImage(SANTA,-w/2,-h/2,w,h);
+x.translate(X+w/2,Y+h/2);x.rotate(-.015+Math.sin(t/900)*.01);if(gok){const fi=Math.floor(t/41.7)%GN;x.drawImage(GAL,(fi%GC)*fw,Math.floor(fi/GC)*fh,fw,fh,-w/2,-h/2,w,h)}else x.drawImage(SANTA,-w/2,-h/2,w,h);
 // Rudolph's nose: a warm red glow that pulses and flashes
-const nx=-w/2+w*.0136,ny=-h/2+h*.277,pu=.55+.45*Math.max(Math.sin(t/180),Math.sin(t/180+2.1)*.6),rr=Math.max(5,w*.014)*(1.4+pu*1.6);
+const nx=-w/2+w*(gok?.0142:.0136),ny=-h/2+h*(gok?.286:.277),pu=.55+.45*Math.max(Math.sin(t/180),Math.sin(t/180+2.1)*.6),rr=Math.max(5,w*.014)*(1.4+pu*1.6);
 const ng=x.createRadialGradient(nx,ny,0,nx,ny,rr);ng.addColorStop(0,`rgba(255,235,225,${.95*pu})`);ng.addColorStop(.22,`rgba(255,40,30,${.9*pu})`);ng.addColorStop(1,'rgba(255,0,0,0)');
 x.globalCompositeOperation='lighter';x.fillStyle=ng;x.beginPath();x.arc(nx,ny,rr,0,6.28);x.fill();x.globalCompositeOperation='source-over';x.restore();return true};
 const sleigh=t=>{if(SANTA.complete&&SANTA.naturalWidth&&sleighImg(t))return;const P=60000,u=(t%P)/P,cyc=Math.floor(t/P);if(u>.22)return;if(cyc!==lastJ&&u<.05){lastJ=cyc;jingle()}const k=u/.22,m=W<700,sc=m?.5:.85;
