@@ -678,10 +678,20 @@ const S=q?SEASONS.find(z=>z.name===q):SEASONS.find(z=>inWin(z.from,z.to));
 const c=document.getElementById('season');if(!S||!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 c.hidden=false;c.style.zIndex=3;const fr=document.getElementById('frost');if(fr&&S.name==='winter'){fr.hidden=false;fr.style.height=document.getElementById('slides').clientHeight+'px';requestAnimationFrame(()=>fr.classList.add('on'))}const x=c.getContext('2d');let W,H,D=Math.min(devicePixelRatio||1,2),fl=[],bank=[],BIN=3,MAXH=52,fcn=0;
 const L=[{n:.4,r:[.7,1.3],v:[.3,.5],a:[.5,.75],b:0},{n:.38,r:[1.6,2.8],v:[.55,.9],a:[.75,.95],b:0},{n:.22,r:[3.4,6],v:[1,1.6],a:[.7,.9],b:1}];
+// Real six-armed snowflake shapes in six sizes, from far (tiny, slow) to near (large, faster)
+const SZ=[{r:2,v:.35,a:.6,w:.24},{r:3,v:.45,a:.7,w:.22},{r:4.2,v:.6,a:.8,w:.2},{r:5.6,v:.78,a:.88,w:.15},{r:7.4,v:1,a:.92,w:.11},{r:9.6,v:1.25,a:.95,w:.08}];
+const SPR=[0,1,2,3,4].map(k=>{const S=96,cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d');g.translate(S/2,S/2);
+const R=S*.42;g.lineCap='round';g.shadowColor='rgba(11,10,10,.45)';g.shadowBlur=3;g.strokeStyle='#fff';g.fillStyle='#fff';
+for(let i=0;i<6;i++){g.save();g.rotate(i*Math.PI/3);g.lineWidth=S*.045;g.beginPath();g.moveTo(0,0);g.lineTo(0,-R);g.stroke();g.lineWidth=S*.032;
+const br=[[[.35,.3],[.62,.24],[.82,.14]],[[.5,.42],[.78,.2]],[[.28,.2],[.48,.3],[.68,.22],[.86,.12]],[[.55,.36]],[[.4,.26],[.7,.3]]][k];
+for(const[p,l]of br){for(const sd of[-1,1]){g.beginPath();g.moveTo(0,-R*p);g.lineTo(sd*R*l*.86,-R*p-R*l*.5);g.stroke()}}
+if(k===3){g.beginPath();g.moveTo(-R*.2,-R*.62);g.lineTo(0,-R*.84);g.lineTo(R*.2,-R*.62);g.closePath();g.stroke()}
+g.restore()}
+g.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3+Math.PI/6;g[i?'lineTo':'moveTo'](Math.cos(a)*R*.16,Math.sin(a)*R*.16)}g.closePath();g.fill();return cv});
 const rnd=(a)=>a[0]+Math.random()*(a[1]-a[0]);
-const mk=(y0)=>{const u=Math.random();const l=u<L[0].n?L[0]:u<L[0].n+L[1].n?L[1]:L[2];return{x:Math.random()*W,y:y0??Math.random()*H,r:rnd(l.r),v:rnd(l.v),a:rnd(l.a),blur:l.b,ph:Math.random()*6.28,sw:.4+Math.random()*.9,depth:l===L[0]?0:l===L[1]?1:2}};
+const mk=(y0)=>{let u=Math.random(),i=0;while(i<SZ.length-1&&u>SZ[i].w){u-=SZ[i].w;i++}const z=SZ[i];return{x:Math.random()*W,y:y0??Math.random()*H,r:z.r*(.85+Math.random()*.3),v:z.v*(.85+Math.random()*.3),a:z.a,spr:SPR[(Math.random()*SPR.length)|0],rot:Math.random()*6.28,spin:(Math.random()-.5)*.02,ph:Math.random()*6.28,sw:.4+Math.random()*.9,depth:i<2?0:i<4?1:2}};
 const size=()=>{const sl=document.getElementById('slides');c.style.bottom='auto';c.style.height=sl.clientHeight+'px';W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
-const n=Math.round(Math.min(260,W*H/3600));fl=Array.from({length:n},()=>mk());const nb=Math.ceil(W/BIN)+1;const old=bank;bank=Array.from({length:nb},(_,i)=>old[i]??(22+7*Math.sin(i*.03)+5*Math.sin(i*.011+1)+2*Math.sin(i*.07+2)));mkDeco()};
+const n=Math.round(Math.min(170,W*H/5200));fl=Array.from({length:n},()=>mk());const nb=Math.ceil(W/BIN)+1;const old=bank;bank=Array.from({length:nb},(_,i)=>old[i]??(22+7*Math.sin(i*.03)+5*Math.sin(i*.011+1)+2*Math.sin(i*.07+2)));mkDeco()};
 
 const deco=[];const mkDeco=()=>{deco.length=0;const m=W<700,sc=m?.7:1.3;const R=W-(m?16:440);
 const add=(k,x,h)=>deco.push({k,x,h:h*sc,ph:Math.random()*6.28});
@@ -725,36 +735,57 @@ x.fillStyle='#0B0A0A';x.fillRect(-h*.08,-h*.3,h*.16,h*.3);
 for(let k=0;k<4;k++){const tt=((t/2600+k/4+ph)%1),sy=-h*1.1-tt*h*1.1,sx=w*.22+Math.sin(tt*6+k)*h*.12;x.fillStyle=`rgba(255,255,255,${.5*(1-tt)})`;x.beginPath();x.arc(sx,sy,h*.06+tt*h*.12,0,6.28);x.fill()}
 x.restore()};
 let lastJ=-1;const jingle=()=>{};
-const RD={body:new Path2D('M30 31C33 23 50 20 65 22C74 23 79 28 78 34C77 39 70 41 62 41L40 41C33 41 28 37 30 31Z'),
-neck:new Path2D('M34 31C31 24 28 18 23 15L17 13.5C13.5 13 11.5 15 12.5 17.5L18 19.5C21 21 24 25 27 33Z'),
-ear:new Path2D('M22 14L26.5 10.5L25 15.5Z'),tail:new Path2D('M77 28L83 25.5L80 31.5Z'),
-ant:new Path2D('M22 13C21 7 18 3 13 1.5M19 6.5L14.5 7M20.5 9.5L17 11.5M24 13C26 7 30 3.5 35 2.5M27.5 6.5L31.5 8.5M30 4.5L33 1.5')};
-const deer=(dx,dy,sc,ph,alpha)=>{x.save();x.translate(dx,dy);x.scale(sc,sc);x.globalAlpha=alpha;x.fillStyle='#0B0A0A';x.strokeStyle='#0B0A0A';x.lineCap='round';x.lineJoin='round';
-x.fill(RD.body);x.fill(RD.neck);x.fill(RD.ear);x.fill(RD.tail);x.lineWidth=1.6;x.stroke(RD.ant);
-const leg=(hx,hy,a1,a2,l1,l2)=>{const kx=hx+Math.sin(a1)*l1,ky=hy+Math.cos(a1)*l1,fx=kx+Math.sin(a2)*l2,fy=ky+Math.cos(a2)*l2;x.beginPath();x.moveTo(hx,hy);x.lineTo(kx,ky);x.lineTo(fx,fy);x.stroke()};
-const g=Math.sin(ph),g2=Math.sin(ph+.6);x.lineWidth=3.2;
-leg(37,38,-.9-.55*g,-.2-.9*g,9,10);leg(41,39,-.7-.55*g2,.1-.9*g2,9,10);
-leg(63,37,.9+.5*g,.2+.6*g,10,11);leg(67,38,.7+.5*g2,-.1+.6*g2,10,11);
-x.fillStyle='rgba(184,154,98,.95)';x.fillRect(38,24,3,15);x.restore()};
-const SL={body:new Path2D('M4 30C4 20 10 17 20 17L58 17C64 17 68 12 70 5C75 11 74 24 66 30C60 35 50 37 40 37L14 37C7 37 4 34 4 30Z'),
-coat:new Path2D('M26 18C25 6 31 -2 39 -2C47 -2 52 6 51 18Z'),
-hat:new Path2D('M31 -9C31 -18 40 -22 47 -18L53 -9Z'),
-sack:new Path2D('M49 16C46 4 52 -6 60 -5C67 -4 69 6 65 16Z'),
-beard:new Path2D('M33 -5C33 3 37 7 40 7C43 7 46 3 45 -5C43 -2 35 -2 33 -5Z')};
-const santaSleigh=(X,Y,sc,t)=>{x.save();x.translate(X,Y);x.scale(sc,sc);x.fillStyle='#0B0A0A';x.fill(SL.sack);x.fill(SL.coat);
-x.beginPath();x.arc(39,-7,6,0,6.28);x.fillStyle='#0B0A0A';x.fill();x.fill(SL.hat);x.fillStyle='#fff';x.fill(SL.beard);x.fillRect(30,-10,23,2.6);x.beginPath();x.arc(54,-8.5,2.6,0,6.28);x.fill();
-x.fillStyle='#fff';x.fillRect(27,15,24,2.2);
-const wave=Math.sin(t/260)*.35;x.save();x.translate(30,4);x.rotate(-.9+wave);x.fillStyle='#0B0A0A';x.fillRect(-2,-12,4,13);x.beginPath();x.arc(0,-13,2.6,0,6.28);x.fill();x.fillStyle='#fff';x.fillRect(-2.6,-9,5.2,1.8);x.restore();
-x.fillStyle='#0B0A0A';x.fill(SL.body);x.fillStyle='#B89A62';x.fillRect(8,25,56,1.6);
-x.strokeStyle='#B89A62';x.lineWidth=2;x.lineCap='round';x.beginPath();x.moveTo(-4,46);x.bezierCurveTo(-12,46,-12,37,-5,37);x.moveTo(-4,46);x.lineTo(68,46);x.bezierCurveTo(74,46,77,42,74,39);x.moveTo(14,37);x.lineTo(12,46);x.moveTo(50,37);x.lineTo(52,46);x.stroke();
-x.strokeStyle='rgba(184,154,98,.9)';x.lineWidth=1;x.beginPath();x.moveTo(20,8);x.lineTo(-12,26);x.stroke();x.restore()};
+// Reindeer: anatomical side silhouette (facing left), rotary-gallop leg cycle, body pitch and head nod.
+const RD={body:new Path2D('M27 29C27 21 35 17.5 47 18.5C57 19.5 67 17.5 75 20C82 22.5 84 30 81 36C78.5 41 72 42 65 41.5C57 43.5 45 43.5 38.5 41.5C31.5 40 27 35.5 27 29Z'),
+neck:new Path2D('M29 32C26.5 25 22.5 17.5 18.5 11.5L25 8C28.5 14 33.5 19.5 40 21.5Z'),
+mane:new Path2D('M27 28C25 24 23 21 21 18.5L23 25L20.5 22.5L24 30Z'),
+head:new Path2D('M25 8.5C22 4.6 15.5 4.6 11.5 7.4C8 9.6 4.6 11.6 3.2 13.6C2.6 15.6 5 17 8.6 16.4C12.4 15.6 16.6 15.6 20.6 14.4Z'),
+ear:new Path2D('M21.5 6.8L28.5 3.4L25.6 9Z'),tail:new Path2D('M80 23.5C83 21.5 86 22 86.5 24C85 25.5 82.5 26.5 80.5 27Z'),
+ant:new Path2D('M21 6C19.5 1 20 -4 24 -8.5C27.5 -12.5 33 -14 37.5 -13M22.5 -5.5C19 -7.5 16.5 -10.5 16 -14M26 -10C25.5 -13.5 26.5 -16.5 28.5 -18.5M31.5 -13.2C32.5 -16.5 34.5 -18.5 37 -19.5M23.5 5.5C24.5 1 27.5 -2.5 32 -4.5C35.5 -6 39 -6 41.5 -5M30 -3.8C30.5 -7 32 -9.5 34.5 -11M36 -5.6C38 -8 40.5 -9 43 -9.2')};
+const deer=(dx,dy,sc,ph,alpha)=>{const p=ph/(2*Math.PI),s=Math.sin(ph),c=Math.cos(ph);x.save();x.translate(dx,dy);x.scale(sc,sc);x.globalAlpha=alpha;
+x.translate(55,30);x.rotate(.05*Math.sin(ph+1.2));x.translate(-55,-30);
+const ink='#0B0A0A';x.fillStyle=ink;x.strokeStyle=ink;x.lineCap='round';x.lineJoin='round';
+// one leg: tapered thigh, cannon and hoof; a = swing, b = joint flex
+const leg=(hx,hy,a,b,l1,l2,w1,front)=>{const kx=hx+Math.sin(a)*l1,ky=hy+Math.cos(a)*l1,a2=a+(front?-b:b),fx=kx+Math.sin(a2)*l2,fy=ky+Math.cos(a2)*l2;
+x.lineWidth=w1;x.beginPath();x.moveTo(hx,hy);x.lineTo(kx,ky);x.stroke();x.lineWidth=w1*.45;x.beginPath();x.moveTo(kx,ky);x.lineTo(fx,fy);x.stroke();
+x.save();x.translate(fx,fy);x.rotate(-a2);x.fillRect(-1.7,-.6,3.4,2.8);x.restore()};
+// far legs (lighter), then body, then near legs
+const fl=(o,al)=>{x.globalAlpha=alpha*al;
+leg(36+o,36,-.55*Math.sin(ph+o*.15)-.15,.15+.9*Math.max(0,Math.cos(ph+o*.15)),11,12,4.4,true);
+leg(72+o,35,.55*Math.sin(ph+2.4+o*.15)+.1,.2+.8*Math.max(0,-Math.cos(ph+2.4+o*.15)),12,13,5.2,false)};
+fl(4,.55);x.globalAlpha=alpha;
+x.fill(RD.tail);x.fill(RD.body);x.fill(RD.neck);x.save();x.translate(22,10);x.rotate(.08*Math.sin(ph*1+.5));x.translate(-22,-10);x.fill(RD.head);x.fill(RD.ear);x.lineWidth=1.5;x.stroke(RD.ant);x.restore();
+x.fillStyle='rgba(255,255,255,.16)';x.fill(RD.mane);x.fillStyle=ink;
+fl(0,1);
+// harness: gold collar and girth strap
+x.globalAlpha=alpha;x.strokeStyle='#B89A62';x.lineWidth=1.6;x.beginPath();x.moveTo(30,25);x.quadraticCurveTo(34,29,32,34);x.stroke();x.beginPath();x.moveTo(44,19);x.lineTo(44,42);x.stroke();
+x.fillStyle='#E8D4A0';x.beginPath();x.arc(32,31,1.3,0,6.28);x.fill();x.restore()};
+// Santa in a swan-neck sleigh (facing left)
+const SL={body:new Path2D('M8 36C3 36 1 32 2 28C3 23 7 20 12 20L16 20C18 14 22 12 27 13L30 15L62 15C66 15 69 11 70 4C70 0 73 -2 76 0C79 3 78 10 75 18C72 27 66 36 56 38Z'),
+curl:new Path2D('M12 20C8 20 6 16 8 13C10 10 14 11 14 14C14 16 12 16.5 11 15.5'),
+coat:new Path2D('M30 16C28 8 31 0 37 -3C42 -5 49 -3 52 2C55 7 55 12 54 16Z'),
+arm:new Path2D('M36 2C32 4 28 8 24 11L22 9.5C25 5 29 1 34 -1Z'),
+hat:new Path2D('M35 -10C35 -17 40 -21 46 -20C50 -19.5 54 -17 56 -13C57 -10 58 -7 59 -4L56 -5C55 -8 53 -10 51 -11L51 -9Z'),
+face:new Path2D('M36 -10C34 -9 33 -6 34 -3L37 -3Z'),
+beard:new Path2D('M34 -6C32 -2 32 4 35 7C37 5 39 2 40 -1C41 -3 41 -5 40 -7C38 -6 36 -6 34 -6Z'),
+sack:new Path2D('M52 14C49 5 51 -4 57 -6C61 -7 64 -5 64 -2C66 0 67 6 65 14Z')};
+const santaSleigh=(X,Y,sc,t)=>{x.save();x.translate(X,Y);x.scale(sc,sc);const ink='#0B0A0A';x.fillStyle=ink;
+x.fill(SL.sack);x.strokeStyle='#B89A62';x.lineWidth=1;x.beginPath();x.moveTo(56,-5);x.quadraticCurveTo(59,-3,62,-4);x.stroke();
+x.fill(SL.coat);x.fillStyle='#fff';x.fillRect(31,12.6,23,2.2);x.fillStyle=ink;
+x.beginPath();x.arc(38,-7,5.6,0,6.28);x.fill();x.fill(SL.hat);x.fillStyle='#fff';x.fill(SL.beard);x.fillRect(34.5,-11.5,16,2.6);x.beginPath();x.arc(58.6,-4,2.4,0,6.28);x.fill();
+// reins hand forward, with an occasional wave of the other arm
+x.fillStyle=ink;x.fill(SL.arm);const wv=Math.max(0,Math.sin(t/1400))**6;x.save();x.translate(47,0);x.rotate(-.4-wv*(1.2+.35*Math.sin(t/140)));x.fillRect(-2,-13,4.2,14);x.fillStyle='#fff';x.fillRect(-2.4,-9.6,5,1.8);x.fillStyle=ink;x.beginPath();x.arc(0,-14,2.5,0,6.28);x.fill();x.restore();
+x.fillStyle=ink;x.fill(SL.body);x.strokeStyle='#B89A62';x.lineWidth=1.6;x.stroke(SL.curl);x.lineWidth=1.2;x.beginPath();x.moveTo(14,26);x.bezierCurveTo(30,30,52,29,66,22);x.stroke();
+// runners: gold, with a scrolled front tip
+x.lineWidth=2.2;x.lineCap='round';x.beginPath();x.moveTo(70,46);x.lineTo(2,46);x.bezierCurveTo(-7,46,-9,38,-3,35.5);x.bezierCurveTo(0,34.5,2,37,0,39);x.moveTo(16,36);x.lineTo(13,46);x.moveTo(52,37);x.lineTo(55,46);x.stroke();
+x.restore()};
 const sleigh=t=>{const P=60000,u=(t%P)/P,cyc=Math.floor(t/P);if(u>.22)return;if(cyc!==lastJ&&u<.05){lastJ=cyc;jingle()}const k=u/.22,m=W<700,sc=m?.5:.85;
 const span=W+ (m?520:900),X0=W+40-k*span,Y=H*(m?.14:.17)+Math.sin(k*Math.PI)*-H*.05+Math.sin(t/600)*3;
-x.save();x.globalAlpha=Math.min(1,k*12,(1-k)*12);
+x.save();x.globalAlpha=Math.min(1,k*12,(1-k)*12);x.shadowColor='rgba(255,255,255,.55)';x.shadowBlur=6;
 for(let j=0;j<10;j++){const tx=X0+(4*70+105)*sc+j*16*sc+Math.random()*6,ty=Y+30*sc+j*2*sc+Math.sin(t/200+j)*3;x.fillStyle=`rgba(232,212,160,${(.6-j*.055)*x.globalAlpha})`;x.beginPath();x.arc(tx,ty,(1.8-j*.12)*sc*1.4,0,6.28);x.fill()}
-const run=t/95;
+const run=t/120;
 for(let i=0;i<4;i++){const bx=X0+i*70*sc,by=Y+Math.sin(run+i*.9)*2.2*sc+i*1.2*sc;deer(bx+10*sc,by-9*sc,sc*.92,run+i*.9+1.4,.55);}
-x.strokeStyle='rgba(184,154,98,.85)';x.lineWidth=1.1;x.beginPath();x.moveTo(X0+40*sc,Y+30*sc);x.lineTo(X0+(3*70+80)*sc,Y+30*sc);x.lineTo(X0+(4*70+95)*sc,Y+36*sc);x.stroke();
+x.strokeStyle='rgba(184,154,98,.9)';x.lineWidth=1.1;x.beginPath();x.moveTo(X0+32*sc,Y+27*sc);x.quadraticCurveTo(X0+(2*70+40)*sc,Y+38*sc+Math.sin(t/300)*2*sc,X0+(4*70+95+24)*sc,Y+13*sc);x.stroke();
 for(let i=0;i<4;i++){const bx=X0+i*70*sc,by=Y+Math.sin(run+i*.9)*2.2*sc;deer(bx,by,sc,run+i*.9,1);}
 santaSleigh(X0+(4*70+95)*sc,Y+4*sc,sc*1.05,t);x.restore()};
 const drawDeco=t=>{for(const d of deco){const i=Math.max(0,Math.min(bank.length-1,Math.round(d.x/BIN)));const base=H-bank[i]*.7;if(d.k==='tree')tree(d.x,base,d.h,t,d.ph);else if(d.k==='man')man(d.x,base,d.h,t,d.ph);else if(d.k==='cabin')cabin(d.x,base,d.h,t,d.ph);else gift(d.x,base,d.h)}sleigh(t)};
@@ -763,12 +794,11 @@ const drawBank=()=>{const g=x.createLinearGradient(0,H-MAXH-6,0,H);g.addColorSto
 x.beginPath();x.moveTo(0,H);for(let i=0;i<bank.length;i++)x.lineTo(i*BIN,H-bank[i]);x.lineTo(W,H);x.closePath();x.shadowColor='rgba(11,10,10,.18)';x.shadowBlur=8;x.shadowOffsetY=-1;x.fillStyle=g;x.fill();x.shadowBlur=0;x.shadowOffsetY=0;
 x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=1;x.beginPath();for(let i=0;i<bank.length;i++){const y=H-bank[i]+.5;i?x.lineTo(i*BIN,y):x.moveTo(0,y)}x.stroke();
 const sh=x.createLinearGradient(0,H-MAXH,0,H);sh.addColorStop(0,'rgba(200,206,214,0)');sh.addColorStop(1,'rgba(200,206,214,.35)');x.fillStyle=sh;x.beginPath();x.moveTo(0,H);for(let i=0;i<bank.length;i++)x.lineTo(i*BIN,H-bank[i]*.55);x.lineTo(W,H);x.closePath();x.fill();};
-const flake=(f)=>{if(f.blur){const g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.8);g.addColorStop(0,`rgba(255,255,255,${f.a})`);g.addColorStop(.45,`rgba(255,255,255,${f.a*.7})`);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(f.x,f.y,f.r*1.8,0,6.28);x.fill()}
-else{x.fillStyle=`rgba(255,255,255,${f.a})`;x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill()}};
+const flake=(f)=>{f.rot+=f.spin;const d=f.r*2.4;x.save();x.globalAlpha=f.a;x.translate(f.x,f.y);x.rotate(f.rot);x.drawImage(f.spr,-d/2,-d/2,d,d);x.restore()};
 let on=true,last=0;new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on){last=0;requestAnimationFrame(tick)}}).observe(c);
 const tick=t=>{if(!on)return;const dt=Math.min(50,t-(last||t))/16.7;last=t;x.clearRect(0,0,W,H);
 const wind=Math.sin(t/7000)*.35+Math.sin(t/2300)*.15;
-x.shadowColor='rgba(11,10,10,.38)';x.shadowBlur=3;
+x.shadowBlur=0;
 for(const f of fl){f.y+=f.v*dt;f.x+=(wind*(0.5+f.depth*.5)+Math.sin(t/1600*f.sw+f.ph)*.35)*dt;if(f.x<-6)f.x+=W+12;if(f.x>W+6)f.x-=W+12;
 const gi=Math.max(0,Math.min(bank.length-1,Math.round(f.x/BIN)));if(f.depth>0&&f.y>=H-bank[gi]){settle(f.x,f.r*.09);Object.assign(f,mk(-6));continue}
 if(f.y>H+6){Object.assign(f,mk(-6));continue}flake(f)}
