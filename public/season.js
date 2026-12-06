@@ -23,6 +23,7 @@
 @keyframes gsl{0%,100%{opacity:.35}50%{opacity:1}}.gsl{animation:gsl 1.4s ease-in-out infinite;filter:drop-shadow(0 0 2px currentColor)}
 @keyframes gsw{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(22deg)}}@keyframes gsw2{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-24deg)}}@keyframes gsn{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 .gsl-l{animation:gsw 1.3s ease-in-out infinite}.gsl-r{animation:gsw2 1.1s ease-in-out infinite}.gsh{animation:gsn 2.2s ease-in-out infinite}
+.gs-band-deco{position:absolute;right:max(3vw,10px);bottom:clamp(4px,1vw,12px);width:clamp(140px,18vw,240px);height:clamp(64px,8.2vw,110px);z-index:3;pointer-events:none}.gs-band-deco svg{width:100%;height:100%;display:block}
 #gs-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}`;
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -46,6 +47,10 @@
 ${tree(70, 74)}${tree(118, 52)}${man(160, 40)}${tree(1040, 52)}${man(1090, 36)}${tree(1136, 74)}
 <path d="M0 100V86C90 80 200 92 320 86S560 78 680 86 900 94 1020 86 1160 82 1200 85V100Z" fill="#0B0A0A"/></svg>`;
       foot.parentNode.insertBefore(div, foot);
+      // The same trees and snowmen on the snow drift of every photo band (right-hand side, clear of the captions)
+      const sets = [[tree(40, 74), man(92, 40), tree(140, 56), tree(186, 80)], [tree(36, 58), tree(80, 82), man(130, 42), tree(176, 60)]];
+      document.querySelectorAll('.band').forEach((b, bi) => { const d = document.createElement('div'); d.className = 'gs-band-deco'; d.setAttribute('aria-hidden', 'true');
+        d.innerHTML = `<svg viewBox="0 0 220 100" preserveAspectRatio="xMaxYMax meet">${sets[bi % 2].join('')}</svg>`; b.appendChild(d); });
     }
 
     // Snowfall across the whole page while it is open and scrolled
