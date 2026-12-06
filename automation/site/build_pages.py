@@ -46,7 +46,7 @@ svg.chart{width:100%;height:auto;display:block}
 @keyframes tick{0%{background:rgba(184,154,98,.35)}100%{background:transparent}}.tick{animation:tick 1.6s ease-out}
 @media(max-width:600px){.pn{grid-template-columns:1fr}.pn .n{text-align:left}.letter form{flex-direction:column}}"""
 
-NAV = [('/gold-rate-dubai', 'Dubai gold rate'), ('/report/', 'Gold Report'), ('/gold-price-history', 'Price history'), ('/#pieces', 'Guides'), ('/#fake', 'Buy smart'), ('/#souks', 'The souks'), ('/about', 'About')]
+NAV = [('/gold-rate-dubai', 'Dubai gold rate'), ('/report/', 'Gold Report'), ('/gold-price-history', 'Price history'), ('/#pieces', 'Guides'), ('/#buy-smart', 'Buy smart'), ('/#souks', 'The souks'), ('/about', 'About')]
 
 SUBJS = """<script>
 document.querySelectorAll('form.sub').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button'),m=f.parentNode.querySelector('.msg');b.disabled=true;
