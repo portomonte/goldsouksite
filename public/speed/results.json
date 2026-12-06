@@ -1,0 +1,235 @@
+{
+ "taken_utc": "2026-12-06T17:05",
+ "tool": "Lighthouse (mobile emulation, simulated slow 4G), GitHub Actions runner, median of 3",
+ "sites": {
+  "https://goldsouk.com/": {
+   "perf": 71,
+   "seo": 100,
+   "a11y": 99,
+   "bp": 96,
+   "fcp": 2.711,
+   "lcp": 8.496,
+   "tbt": 0,
+   "cls": 0.031,
+   "si": 2.711,
+   "bytes": 1669903
+  },
+  "https://www.kitco.com/": {
+   "perf": 20,
+   "seo": 92,
+   "a11y": 85,
+   "bp": 71,
+   "fcp": 3.482,
+   "lcp": 16.087,
+   "tbt": 5189.5,
+   "cls": 0.189,
+   "si": 14.589,
+   "bytes": 7105042
+  },
+  "https://www.gold.org/": {
+   "perf": 37,
+   "seo": 100,
+   "a11y": 98,
+   "bp": 61,
+   "fcp": 1.426,
+   "lcp": 4.525,
+   "tbt": 907,
+   "cls": 1.791,
+   "si": 4.186,
+   "bytes": 2438428
+  },
+  "https://goldprice.org/": {
+   "perf": 13,
+   "seo": 92,
+   "a11y": 81,
+   "bp": 54,
+   "fcp": 2.963,
+   "lcp": 10.41,
+   "tbt": 12034.0,
+   "cls": 0.359,
+   "si": 19.683,
+   "bytes": 8718276
+  },
+  "https://www.bullionvault.com/": {
+   "perf": 99,
+   "seo": 100,
+   "a11y": 92,
+   "bp": 96,
+   "fcp": 1.711,
+   "lcp": 1.899,
+   "tbt": 12,
+   "cls": 0,
+   "si": 1.711,
+   "bytes": 499372
+  },
+  "https://www.apmex.com/": {
+   "perf": 47,
+   "seo": 83,
+   "a11y": 87,
+   "bp": 71,
+   "fcp": 5.532,
+   "lcp": 10.326,
+   "tbt": 581.5,
+   "cls": 0.001,
+   "si": 5.532,
+   "bytes": 10869123
+  },
+  "https://www.jmbullion.com/": {
+   "perf": 29,
+   "seo": 100,
+   "a11y": 88,
+   "bp": 57,
+   "fcp": 5.176,
+   "lcp": 15.027,
+   "tbt": 1128.0,
+   "cls": 0.13,
+   "si": 12.376,
+   "bytes": 6646227
+  },
+  "https://goldsilver.com/": {
+   "perf": 33,
+   "seo": 92,
+   "a11y": 87,
+   "bp": 54,
+   "fcp": 3.403,
+   "lcp": 10.548,
+   "tbt": 2025.5,
+   "cls": 0.0,
+   "si": 10.697,
+   "bytes": 7828892
+  },
+  "https://www.khaleejtimes.com/gold-forex": {
+   "perf": 16,
+   "seo": 100,
+   "a11y": 96,
+   "bp": 50,
+   "fcp": 1.186,
+   "lcp": 5.091,
+   "tbt": 9117.5,
+   "cls": 1.38,
+   "si": 16.354,
+   "bytes": 10443565
+  },
+  "https://www.dubaicityofgold.com/": {
+   "perf": 54,
+   "seo": 92,
+   "a11y": 95,
+   "bp": 79,
+   "fcp": 4.999,
+   "lcp": 6.94,
+   "tbt": 327,
+   "cls": 0,
+   "si": 6.273,
+   "bytes": 16501727
+  },
+  "https://rapaport.com/": {
+   "perf": 74,
+   "seo": 45,
+   "a11y": 93,
+   "bp": 96,
+   "fcp": 0.769,
+   "lcp": 3.29,
+   "tbt": 769,
+   "cls": 0.004,
+   "si": 0.773,
+   "bytes": 2426758
+  }
+ },
+ "goldsouk_audits": [
+  [
+   "first-contentful-paint",
+   "First Contentful Paint",
+   "2.6\u00a0s"
+  ],
+  [
+   "largest-contentful-paint",
+   "Largest Contentful Paint",
+   "8.5\u00a0s"
+  ],
+  [
+   "errors-in-console",
+   "Browser errors were logged to the console",
+   null
+  ],
+  [
+   "interactive",
+   "Time to Interactive",
+   "8.7\u00a0s"
+  ],
+  [
+   "largest-contentful-paint-element",
+   "Largest Contentful Paint element",
+   "8,500\u00a0ms"
+  ],
+  [
+   "heading-order",
+   "Heading elements are not in a sequentially-descending order",
+   null
+  ],
+  [
+   "uses-long-cache-ttl",
+   "Serve static assets with an efficient cache policy",
+   "1 resource found"
+  ],
+  [
+   "offscreen-images",
+   "Defer offscreen images",
+   "Est savings of 312\u00a0KiB"
+  ],
+  [
+   "render-blocking-resources",
+   "Eliminate render-blocking resources",
+   "Est savings of 910\u00a0ms"
+  ],
+  [
+   "modern-image-formats",
+   "Serve images in next-gen formats",
+   "Est savings of 278\u00a0KiB"
+  ],
+  [
+   "uses-responsive-images",
+   "Properly size images",
+   "Est savings of 988\u00a0KiB"
+  ],
+  [
+   "legacy-javascript",
+   "Avoid serving legacy JavaScript to modern browsers",
+   "Est savings of 10\u00a0KiB"
+  ],
+  [
+   "dom-size",
+   "Avoid an excessive DOM size",
+   "1,214 elements"
+  ],
+  [
+   "cache-insight",
+   "Use efficient cache lifetimes",
+   "Est savings of 4\u00a0KiB"
+  ],
+  [
+   "forced-reflow-insight",
+   "Forced reflow",
+   null
+  ],
+  [
+   "image-delivery-insight",
+   "Improve image delivery",
+   "Est savings of 295\u00a0KiB"
+  ],
+  [
+   "lcp-discovery-insight",
+   "LCP request discovery",
+   null
+  ],
+  [
+   "network-dependency-tree-insight",
+   "Network dependency tree",
+   null
+  ],
+  [
+   "render-blocking-insight",
+   "Render blocking requests",
+   "Est savings of 910\u00a0ms"
+  ]
+ ]
+}
