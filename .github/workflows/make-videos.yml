@@ -1,0 +1,26 @@
+name: Make videos
+on:
+  push:
+    paths: ['automation/jobs/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: make-videos
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Build videos
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python3 automation/build_videos.py
+      - name: Commit videos
+        run: |
+          git config user.name "GoldSouk"
+          git config user.email "info@goldsouk.com"
+          git add public/social automation/jobs
+          git diff --cached --quiet || (git commit -m "Videos built" && git pull --rebase && git push)

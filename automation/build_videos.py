@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Builds vertical shorts from job files in automation/jobs/*.json.
+Job: {"out": "public/social/2026-12-07/1300.mp4", "query": "gold bars",
+      "hook": "Is your gold really 22 karat?", "lines": ["916 means 91.6% gold", "..."]}
+Footage: Pixabay videos (Pixabay Content Licence, no attribution needed).
+Music: Kevin MacLeod, incompetech.com, CC BY 4.0 (credit written to <out>.json)."""
+import json, os, glob, random, subprocess, urllib.request, urllib.parse, textwrap, tempfile, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+A = os.path.join(ROOT, 'automation', 'assets')
+FONT = os.path.join(A, 'Marcellus-Regular.ttf')
+KEY = os.environ.get('PIXABAY_API_KEY', '')
+TRACKS = ['Inspired', 'Pamgaea', 'Cipher', 'Deliberate Thought', 'Funkorama', 'Local Forecast - Elevator']
+UA = {'User-Agent': 'GoldSouk video builder (info@goldsouk.com)'}
+
+def get(url, path=None):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=90) as r:
+        data = r.read()
+    if path:
+        open(path, 'wb').write(data)
+    return data
+
+def run(cmd):
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    if p.returncode:
+        print(p.stderr[-3000:]); raise SystemExit('ffmpeg failed')
+
+def clips(query, n, tmp):
+    q = urllib.parse.urlencode({'key': KEY, 'q': query, 'per_page': 40, 'safesearch': 'true', 'order': 'popular'})
+    hits = json.loads(get('https://pixabay.com/api/videos/?' + q)).get('hits', [])
+    hits = [h for h in hits if h.get('duration', 0) >= 5]
+    random.shuffle(hits)
+    out = []
+    for h in hits:
+        v = h['videos'].get('medium') or h['videos'].get('small')
+        if not v or not v.get('url'): continue
+        f = os.path.join(tmp, f'c{len(out)}.mp4')
+        try: get(v['url'], f)
+        except Exception as e: print('skip', e); continue
+        out.append((f, h.get('duration', 6)))
+        if len(out) >= n: break
+    return out
+
+def music(tmp):
+    for t in random.sample(TRACKS, len(TRACKS)):
+        url = 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + urllib.parse.quote(t) + '.mp3'
+        f = os.path.join(tmp, 'm.mp3')
+        try:
+            get(url, f)
+            if os.path.getsize(f) > 100000:
+                return f, f'Music: "{t}" by Kevin MacLeod (incompetech.com), CC BY 4.0'
+        except Exception as e:
+            print('music skip', t, e)
+    return os.path.join(A, 'music.wav'), ''
+
+def textfile(tmp, name, s, width):
+    p = os.path.join(tmp, name)
+    open(p, 'w').write('\n'.join(textwrap.wrap(s, width)))
+    return p
+
+def build(job):
+    out = os.path.join(ROOT, job['out'])
+    if os.path.exists(out): return
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    tmp = tempfile.mkdtemp()
+    lines = job.get('lines', [])
+    HOOK, LINE, END, CUT = 2.6, 2.8, 2.2, 1.8
+    body = HOOK + LINE * len(lines)
+    total = body + END
+    n = max(3, int(body / CUT + 0.999))
+    cs = clips(job['query'], n, tmp) or clips('gold', n, tmp)
+    if not cs: raise SystemExit('no footage')
+    while len(cs) < n: cs += cs
+    cs = cs[:n]
+    inputs, f = [], []
+    for i, (c, d) in enumerate(cs):
+        start = max(0, min(1.0, d - CUT - 0.2))
+        inputs += ['-ss', str(start), '-t', str(CUT), '-i', c]
+        f.append(f'[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,format=yuv420p,trim=duration={CUT},setpts=PTS-STARTPTS[v{i}]')
+    f.append(''.join(f'[v{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=0,trim=duration={body}[body]')
+    e = n
+    inputs += ['-loop', '1', '-framerate', '30', '-t', str(END), '-i', os.path.join(A, 'endcard.png')]
+    f.append(f'[{e}:v]scale=1080:1920,format=yuv420p,setsar=1[end]')
+    m, credit = music(tmp)
+    inputs += ['-stream_loop', '-1', '-i', m]
+    # captions: hook then each line, on a translucent noir band
+    draw, t = [], 0.0
+    items = [(job['hook'], HOOK, 66, 22)] + [(l, LINE, 54, 26) for l in lines]
+    for k, (s, dur, size, wrap) in enumerate(items):
+        tf = textfile(tmp, f't{k}.txt', s, wrap)
+        draw.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:line_spacing=14:box=1:boxcolor=0x0B0A0A@0.55:boxborderw=34:x=(w-text_w)/2:y=h*0.62:enable='between(t,{t:.2f},{t+dur:.2f})'")
+        t += dur
+    f.append('[body]' + ','.join(draw) + '[txt]')
+    f.append('[txt][end]concat=n=2:v=1:a=0[v]')
+    f.append(f'[{e+1}:a]atrim=duration={total},afade=t=in:d=0.5,afade=t=out:st={total-1.5}:d=1.5,volume=0.8[a]')
+    run(['ffmpeg', '-y', '-loglevel', 'error'] + inputs + ['-filter_complex', ';'.join(f), '-map', '[v]', '-map', '[a]',
+         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-c:a', 'aac', '-b:a', '160k', '-t', str(total), '-movflags', '+faststart', out])
+    json.dump({'music_credit': credit, 'footage': 'Pixabay (Pixabay Content Licence)', 'seconds': total}, open(out[:-4] + '.json', 'w'))
+    print('built', job['out'], total, credit)
+
+if __name__ == '__main__':
+    if not KEY: sys.exit('PIXABAY_API_KEY missing')
+    for j in sorted(glob.glob(os.path.join(ROOT, 'automation', 'jobs', '*.json'))):
+        build(json.load(open(j)))
