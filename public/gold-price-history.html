@@ -57,7 +57,7 @@ const PEG={USD:1,AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845},CS=['USD','AED
 const rate=(x,c)=>PEG[c]||(x.fx&&x.fx[c])||x[c.toLowerCase()]||null;
 let c='USD';try{c=localStorage.getItem('gs-cur')||'USD'}catch(e){}
 const sel=$('hcur');sel.innerHTML=CS.filter(k=>rate(h[h.length-1],k)).map(k=>`<option${k===c?' selected':''}>${k}</option>`).join('');if(!rate(h[h.length-1],c))c='USD';sel.value=c;
-const draw=()=>{c=sel.value;try{localStorage.setItem('gs-cur',c)}catch(e){}const nf=(v,d)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:['USD','EUR','GBP','JPY'].includes(c)?'symbol':'code',maximumFractionDigits:d}).format(v);
+const draw=()=>{c=sel.value;try{localStorage.setItem('gs-cur',c)}catch(e){}const nf=(v,d)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:['USD','EUR','GBP','JPY'].includes(c)?'symbol':'code',maximumFractionDigits:d}).format(v).replace(/^US\$/,'$');
 const rows=h.map(x=>({d:x.date,r:rate(x,c)})).map((o,i)=>({...o,v:o.r?h[i].xau*o.r:null})).filter(o=>o.v);
 const W=900,H=320,P=40,xs=rows.map(o=>o.v),mn=Math.min(...xs),mx=Math.max(...xs),sp=(mx-mn)||1;
 const X=i=>P+(rows.length<2?0.5:i/(rows.length-1))*(W-2*P),Y=v=>H-P-(v-mn)/sp*(H-2*P);

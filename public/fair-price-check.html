@@ -68,10 +68,10 @@ $('c').innerHTML=CUR.map(c=>`<option>${c}</option>`).join('');{let sc='USD';try{
 try{const [d,fx]=await Promise.all([fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>r.json()),fetch('https://api.frankfurter.app/latest?from=USD').then(r=>r.json()).catch(()=>null)]);
 if(d.price>0){spot=d.price;at=d.updatedAt}if(fx&&fx.rates)for(const k in fx.rates)if(!PEG[k])rates[k]=fx.rates[k];}catch(e){}
 if(!spot){try{const h=await fetch('/data/prices.json').then(r=>r.json());const l=h[h.length-1];spot=l.xau;at=l.taken_utc+'Z'}catch(e){}}
-const fmt=(v,c)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:'code',maximumFractionDigits:2}).format(v);
+const fmt=(v,c)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:['USD','EUR','GBP','JPY'].includes(c)?'symbol':'code',maximumFractionDigits:2}).format(v).replace(/^US\$/,'$');
 const run=()=>{const w=+$('w').value,k=+$('k').value,c=$('c').value,p=+$('p').value,r=rates[c];
 if(!spot||!r){$('out').innerHTML='<p>Live prices are unavailable just now. Please try again in a moment.</p>';return}
-$('src').innerHTML=`Spot gold US$${spot.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(at).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'})} your time, from gold-api.com${c in PEG?'':' converted at the European Central Bank rate via Frankfurter'}. Spot is the value of the metal; a shop's posted rate for the day can differ slightly.`;
+$('src').innerHTML=`Spot gold $${spot.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(at).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'})} your time, from gold-api.com${c in PEG?'':' converted at the European Central Bank rate via Frankfurter'}. Spot is the value of the metal; a shop's posted rate for the day can differ slightly.`;
 if(!(w>0)||!(p>0)){$('out').innerHTML='<p class="fine">Enter the weight and the price you were quoted.</p>';return}
 const gold=spot/OZ*KF[k]*r*w,pre=p,mk=pre-gold,pct=mk/gold*100,pg=mk/w;
 const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;

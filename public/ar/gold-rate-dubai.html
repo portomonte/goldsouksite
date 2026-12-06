@@ -59,7 +59,7 @@ try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':
 m.textContent=j.ok?'شكرًا لك. أنت الآن مشترك في نشرة سوق الذهب.':'يرجى التحقق من العنوان والمحاولة مرة أخرى.';if(j.ok)f.reset()}catch(_){m.textContent='حدث خطأ. يرجى المحاولة بعد قليل.'}b.disabled=false}));
 </script><script>
 const RUN=async()=>{const OZ=31.1035,TOLA=11.6638,K=[[24,.999],[22,.916],[21,.875],[18,.75]];
-const $=id=>document.getElementById(id);const fmt=(v,c)=>{try{return new Intl.NumberFormat('ar-AE-u-nu-latn',{style:'currency',currency:c,currencyDisplay:['USD','EUR','GBP','JPY'].includes(c)?'symbol':'code',maximumFractionDigits:v>=1000?0:2}).format(v).replace(/^US\$/,'US$')}catch(e){return c+' '+v.toFixed(2)}};
+const $=id=>document.getElementById(id);const fmt=(v,c)=>{try{return new Intl.NumberFormat('ar-AE-u-nu-latn',{style:'currency',currency:c,currencyDisplay:['USD','EUR','GBP','JPY'].includes(c)?'symbol':'code',maximumFractionDigits:v>=1000?0:2}).format(v).replace(/^US\$/,'$')}catch(e){return c+' '+v.toFixed(2)}};
 let spot,rates={USD:1,AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845},hist=[];
 try{const [d,fx,h]=await Promise.all([fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>r.json()),fetch('https://api.frankfurter.app/latest?from=USD').then(r=>r.json()).catch(()=>null),fetch('/data/prices.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>[])]);
 if(!(d.price>0))throw 0;spot=d;if(fx&&fx.rates)Object.assign(rates,fx.rates);rates.USD=1;hist=h||[];

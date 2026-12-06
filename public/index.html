@@ -311,7 +311,7 @@ footer a:hover{color:#f3eee6}
    <p style="color:var(--mute);margin-top:12px">The value of the metal alone, per gram at each common purity, before any making charge.</p>
    <label class="cap" style="display:inline-flex;gap:10px;align-items:center;margin-top:16px">Currency <select id="cursel" style="font:inherit;padding:8px 10px;border:1px solid var(--line);background:#fff"></select></label>
    <div id="plist"></div>
-   <p class="fine" id="psrc">Indicative, from closing spot prices on 2 December 2026: gold US$3,660.96, silver US$44.53, platinum US$1,309.98 and palladium US$951.45 an ounce (<a href="https://metalcharts.org/market-report/2026-12-02">metalcharts.org</a>). Live at launch.</p>
+   <p class="fine" id="psrc">Indicative, from closing spot prices on 2 December 2026: gold $3,660.96, silver $44.53, platinum $1,309.98 and palladium $951.45 an ounce (<a href="https://metalcharts.org/market-report/2026-12-02">metalcharts.org</a>). Live at launch.</p>
   </div>
   <div class="calc" aria-live="polite">
    <div>
@@ -381,7 +381,7 @@ footer a:hover{color:#f3eee6}
    <tr><td>Gold ETFs</td><td data-l="Hold">Shares in a fund that holds gold</td><td data-l="Costs">A small annual fee; broker charges</td><td data-l="Know">No storage; you don't hold the metal yourself</td></tr>
    <tr><td>Mining shares</td><td data-l="Hold">Shares in gold miners</td><td data-l="Costs">Broker charges</td><td data-l="Know">Moves with the company as well as the gold price, often more sharply</td></tr>
   </tbody></table></div>
-  <p class="fine">Prices can fall as well as rise: gold dropped from about US$5,589 in January 2026 to about US$3,661 in December. Speak to a regulated adviser before investing.</p>
+  <p class="fine">Prices can fall as well as rise: gold dropped from about $5,589 in January 2026 to about $3,661 in December. Speak to a regulated adviser before investing.</p>
  </div>
 </section>
 
@@ -389,7 +389,7 @@ footer a:hover{color:#f3eee6}
  <div class="wrap">
   <div class="head"><h2>The gold price, 1970 to today</h2><p>Annual average price of an ounce of gold in US dollars. From $36 in 1970 to $3,432 in 2025.</p></div>
   <div class="chart" id="pchart" role="img" aria-label="Line chart of the annual average gold price from 1970 to 2025, rising from 36 to 3,432 US dollars an ounce"></div>
-  <p class="fine">2026 so far: a record high of about US$5,589 on 28 January, then a fall to US$3,660.96 at the close on 2 December. Annual averages: LBMA via <a href="https://metalcharts.org/gold-price-history">metalcharts.org</a>; 2026 figures: <a href="https://www.moneymagpie.com/?p=238583">Moneymagpie</a>, <a href="https://metalcharts.org/market-report/2026-12-02">metalcharts.org</a>.</p>
+  <p class="fine">2026 so far: a record high of about $5,589 on 28 January, then a fall to $3,660.96 at the close on 2 December. Annual averages: LBMA via <a href="https://metalcharts.org/gold-price-history">metalcharts.org</a>; 2026 figures: <a href="https://www.moneymagpie.com/?p=238583">Moneymagpie</a>, <a href="https://metalcharts.org/market-report/2026-12-02">metalcharts.org</a>.</p>
  </div>
 </section>
 
@@ -451,7 +451,7 @@ footer a:hover{color:#f3eee6}
  <div class="wrap">
   <div class="head"><h2>Who holds the gold</h2><p>Official gold holdings worldwide total about 36,535 tonnes. The United States alone holds more than twice as much as any other country.</p></div>
   <div class="bars" id="topten"></div>
-  <p class="fine">Official holdings as of Q2/August 2026, from IMF data as compiled by the World Gold Council. Share = gold as a percentage of each country's total reserves. Value at US$3,660.96 an ounce, the close on 2 December 2026. The IMF also holds 2,814 tonnes and the European Central Bank 508 tonnes.</p>
+  <p class="fine">Official holdings as of Q2/August 2026, from IMF data as compiled by the World Gold Council. Share = gold as a percentage of each country's total reserves. Value at $3,660.96 an ounce, the close on 2 December 2026. The IMF also holds 2,814 tonnes and the European Central Bank 508 tonnes.</p>
   <details class="more"><summary>Countries ranked 11 to 50</summary><div class="rank" id="rank50"></div></details>
  </div>
 </section>
@@ -537,7 +537,7 @@ footer a:hover{color:#f3eee6}
 {
 let SPOT=3660.96,MET={ag:44.53,pt:1309.98,pd:951.45},OZ=31.1035,FX={USD:1,AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845,EUR:.86},KAR={24:.999,22:.916,21:.875,18:.75};
 const pg=(k,c)=>SPOT/OZ*KAR[k]*FX[c];
-const fmt=(v,c)=>{const d=(['JPY','KRW','IDR'].includes(c)||((c==='AED'||c==='INR')&&v>=100))?0:2;try{return new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:['USD','EUR','GBP','JPY'].includes(c)?'symbol':'code',minimumFractionDigits:d,maximumFractionDigits:d}).format(v).replace('\u00a0',' ').replace(/^US\$/,'US$')}catch(e){return c+' '+v.toFixed(d)}};
+const fmt=(v,c)=>{const d=(['JPY','KRW','IDR'].includes(c)||((c==='AED'||c==='INR')&&v>=100))?0:2;try{return new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:['USD','EUR','GBP','JPY'].includes(c)?'symbol':'code',minimumFractionDigits:d,maximumFractionDigits:d}).format(v).replace('\u00a0',' ').replace(/^US\$/,'$')}catch(e){return c+' '+v.toFixed(d)}};
 let cur='USD';try{cur=localStorage.getItem('gs-cur')||'USD'}catch(e){}
 window.bxRefresh=()=>{const r=pg('22',cur),q=v=>fmt(v/3.6725*(FX[cur]||1),cur),set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};set('bx-r',fmt(r,cur));set('bx-g',fmt(r*20,cur));set('bx-ma','Making asked, '+q(18)+' a gram');set('bx-mav',q(360));set('bx-mg','Making agreed, '+q(12)+' a gram');set('bx-mgv',q(240));set('bx-sv',q(126))};
 window.pieceRefresh=()=>document.querySelectorAll('.pp').forEach(e=>e.textContent=fmt(pg(e.dataset.k,cur),cur));
@@ -660,7 +660,7 @@ document.getElementById('taxrows').innerHTML=TAX.map(t=>`<tr><td>${t[0]}</td><td
 
 const RES=[['United States',8133.54,'83.8%'],['Germany',3350.3,'84.0%'],['Italy',2451.8,'80.6%'],['France',2437.0,'81.8%'],['China',2386.5,'10.2%'],['Russia',2283.8,'40.6%'],['Switzerland',1039.9,'15.1%'],['India',880.5,'18.1%'],['Japan',845.9,'9.1%'],['Poland',640.6,'29.2%'],['Netherlands',612.5],['Turkey',530.6],['Uzbekistan',431.7],['Taiwan',423.9],['Portugal',382.4],['Kazakhstan',368.6],['Saudi Arabia',323.3],['United Kingdom',310.3],['Lebanon',286.3],['Spain',281.0],['Austria',280.2],['Thailand',234.2],['Belgium',227.2],['Singapore',203.2],['Azerbaijan',178.1],['Iraq',175.0],['Algeria',173.6],['Brazil',172.4],['Libya',146.6],['Philippines',133.5],['Egypt',129.5],['Sweden',125.7],['South Africa',125.5],['Mexico',120.1],['Qatar',115.2],['Greece',114.7],['Hungary',110.0],['South Korea',104.4],['Romania',103.6],['Indonesia',87.1],['Czech Republic',82.4],['Australia',79.8],['Kuwait',79.0],['United Arab Emirates',74.5],['Jordan',73.1],['Denmark',66.5],['Pakistan',64.8],['Argentina',61.7],['Serbia',55.0],['Cambodia',54.4]];
 const tmax=RES[0][1],ozT=32150.7466,bn=t=>t*ozT*SPOT/1e9;
-document.getElementById('topten').innerHTML=RES.slice(0,10).map((r,i)=>`<div class="brow"><span class="r">${i+1}</span><span class="c">${r[0]}</span><span class="t"><i style="width:${(r[1]/tmax*100).toFixed(1)}%"></i></span><span class="v">${Math.round(r[1]).toLocaleString('en-US')} t<small>${r[2]} of reserves · US$${Math.round(bn(r[1])).toLocaleString('en-US')} bn</small></span></div>`).join('');
+document.getElementById('topten').innerHTML=RES.slice(0,10).map((r,i)=>`<div class="brow"><span class="r">${i+1}</span><span class="c">${r[0]}</span><span class="t"><i style="width:${(r[1]/tmax*100).toFixed(1)}%"></i></span><span class="v">${Math.round(r[1]).toLocaleString('en-US')} t<small>${r[2]} of reserves · $${Math.round(bn(r[1])).toLocaleString('en-US')} bn</small></span></div>`).join('');
 document.getElementById('rank50').innerHTML=RES.slice(10).map((r,i)=>`<div><span>${i+11}. ${r[0]}</span><span>${r[1].toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})} t</span></div>`).join('');
 
 const REC=[['521.2 kg','Largest gold bar','Cast by the Perth Mint in Australia in 99.999% gold and recognised by Guinness World Records in July 2026. It beat the 300.12 kg bar made in Dubai in 2024.','https://www.perthmint.com/news/investor/refinery/world-record-for-gold-bar/'],['5,522 m','Longest gold chain','A 22 karat handmade chain by the Dubai Gold & Jewellery Group, January 2015.','https://www.guinnessworldrecords.com/world-records/88933-longest-gold-chain'],['64 kg','Largest gold ring','Najmat Taiba, the Star of Taiba: 21 karat gold set with more than 5 kg of gems, made in the UAE around 2000.','https://thenationalnews.com/lifestyle/largest-gold-ring-in-the-world-weighing-64kg-on-display-in-the-uae-1.699473'],['$71.2 m','Most expensive diamond at auction','The Pink Star, 59.60 carats, sold at Sotheby’s Hong Kong in April 2017.','https://www.guinnessworldrecords.com/world-records/most-expensive-diamond'],['3,106 ct','Largest gem diamond ever found','The Cullinan, found in South Africa in 1905 and cut into stones for the British Crown Jewels.','https://en.wikipedia.org/wiki/Cullinan_Diamond'],['24K','A gold-plated Cybertruck','A Tesla Cybertruck plated in 24 karat gold went on show at the Dubai Gold Souk Extension in 2024, as a shoppers’ raffle prize.','https://www.thenationalnews.com/lifestyle/motoring/2024/11/15/tesla-cybertruck-gold-souk-dubai']];
@@ -691,7 +691,7 @@ const LIVE=async()=>{try{
  const t=new Date(au.updatedAt||Date.now());const when=t.toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
  topbar();pieceRefresh();bxRefresh();window.calcCur&&calcCur();
  plist();
- const src=document.getElementById('psrc');if(src){src.textContent=`Live spot prices from gold-api.com, ${when} your time: gold US$${SPOT.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce. Dirham at its fixed peg of 3.6725${eurNote}. The value of the metal alone, before any making charge or VAT.`}
+ const src=document.getElementById('psrc');if(src){src.textContent=`Live spot prices from gold-api.com, ${when} your time: gold $${SPOT.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce. Dirham at its fixed peg of 3.6725${eurNote}. The value of the metal alone, before any making charge or VAT.`}
 }catch(e){}};
 const flashIds=['p24','p22','pag','ppt'];let lastVals={};
 const liveTick=async()=>{await LIVE();flashIds.forEach(id=>{const el=document.getElementById(id);if(!el)return;const v=el.textContent;if(lastVals[id]&&lastVals[id]!==v){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick')}lastVals[id]=v})};
