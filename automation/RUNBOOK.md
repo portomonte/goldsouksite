@@ -2,6 +2,13 @@
 
 Contact: info@goldsouk.com. The owner has given standing approval to publish without review (6 Dec 2026). Never name the owner anywhere public.
 
+## Website rules (set by the owner, 6 December 2026; these override anything below)
+- One currency on goldsouk.com: US dollars, written with a plain "$" sign (never "US$", never "USD 1,234"). No dirham figures on the website; visitors switch currency themselves and the choice follows them across the site.
+- Daily Gold Report figures (automation/reports/<date>.json) are in dollars: e.g. ["Spot gold", "$3,795 an ounce"], ["24 karat", "$121.89 a gram"], ["22 karat", "$111.77 a gram"]. No AED lines.
+- Never assume where a reader is: no UAE VAT on website figures. Times on the website in UTC, never "Dubai time".
+- Outside links and sources go in the page footer only (the report's "sources" list), never as links in the body text.
+- automation/site/sitewide.py enforces these on every build. Never remove it or undo its changes.
+
 Accounts (vidIQ, check with vidiq_social_account_list):
 - Instagram goldsouk.official 29489059820750457
 - TikTok Goldsouk.official _000v4mQVley6goXXDClJ0DkStBJVmpXvgTR (PUBLIC_TO_EVERYONE, comments on, music confirmed)

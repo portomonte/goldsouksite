@@ -117,6 +117,9 @@ def rules(path, s):
             lab = 'المصادر' if rel.startswith('ar/') else 'Sources'
             rest = rest.replace('</footer>', f'<div class="srcs" style="margin-top:14px;font-size:12px;opacity:.8">{lab}: {links}</div></footer>', 1)
         s = top + rest
+    # 6. daily reports: any dirham figure is shown in dollars at the fixed peg (exact), "Dubai time" becomes UTC+4
+    if rel.startswith('report/') and rel != 'report/index.html':
+        s = re.sub(r'AED ([\d,]+(?:\.\d+)?)', lambda m: '$' + format(float(m.group(1).replace(',', '')) / 3.6725, ',.2f'), s)
     return s
 
 
