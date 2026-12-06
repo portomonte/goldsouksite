@@ -811,7 +811,7 @@ x.fillStyle=ink;x.fill(SL.body);x.strokeStyle='#B89A62';x.lineWidth=1.6;x.stroke
 // runners: gold, with a scrolled front tip
 x.lineWidth=2.2;x.lineCap='round';x.beginPath();x.moveTo(70,46);x.lineTo(2,46);x.bezierCurveTo(-7,46,-9,38,-3,35.5);x.bezierCurveTo(0,34.5,2,37,0,39);x.moveTo(16,36);x.lineTo(13,46);x.moveTo(52,37);x.lineTo(55,46);x.stroke();
 x.restore()};
-const SANTA=new Image();SANTA.decoding='async';SANTA.src='/images/santa-team-9.webp';const GAL=new Image();GAL.decoding='async';GAL.src='/images/santa-gallop-10.webp';const GC=2,GR=5,GN=10;
+const SANTA=new Image();const GAL=new Image();const GC=2,GR=5,GN=10;
 const sleighImg=t=>{const P=30000,u=(t%P)/P;if(u>.45)return true;const k=u/.45,m=W<700,gok=GAL.complete&&GAL.naturalWidth,fw=gok?GAL.naturalWidth/GC:SANTA.width,fh=gok?GAL.naturalHeight/GR:SANTA.height,w=Math.min(W*(m?.94:.5),860),h=w*fh/fw;
 const X=W+20-k*(W+w+40),Y=H*(m?.06:.07)-Math.sin(k*Math.PI)*H*.04+Math.sin(t/520)*4;
 x.save();x.globalAlpha=Math.min(1,k*14,(1-k)*14);
@@ -830,7 +830,7 @@ for(let i=0;i<4;i++){const bx=X0+i*70*sc,by=Y+Math.sin(run+i*.9)*2.2*sc+i*1.2*sc
 x.strokeStyle='rgba(184,154,98,.9)';x.lineWidth=1.1;x.beginPath();x.moveTo(X0+32*sc,Y+27*sc);x.quadraticCurveTo(X0+(2*70+40)*sc,Y+38*sc+Math.sin(t/300)*2*sc,X0+(4*70+95+24)*sc,Y+13*sc);x.stroke();
 for(let i=0;i<4;i++){const bx=X0+i*70*sc,by=Y+Math.sin(run+i*.9)*2.2*sc;deer(bx,by,sc,run+i*.9,1);}
 santaSleigh(X0+(4*70+95)*sc,Y+4*sc,sc*1.05,t);x.restore()};
-const drawDeco=t=>{for(const d of deco){const i=Math.max(0,Math.min(bank.length-1,Math.round(d.x/BIN)));const base=H-bank[i]*.7;if(d.k==='tree')tree(d.x,base,d.h,t,d.ph);else if(d.k==='man')man(d.x,base,d.h,t,d.ph);else if(d.k==='cabin')cabin(d.x,base,d.h,t,d.ph);else gift(d.x,base,d.h)}sleigh(t)};
+const drawDeco=t=>{for(const d of deco){const i=Math.max(0,Math.min(bank.length-1,Math.round(d.x/BIN)));const base=H-bank[i]*.7;if(d.k==='tree')tree(d.x,base,d.h,t,d.ph);else if(d.k==='man')man(d.x,base,d.h,t,d.ph);else if(d.k==='cabin')cabin(d.x,base,d.h,t,d.ph);else gift(d.x,base,d.h)}/* Santa now flies site-wide from season.js */};
 const settle=(px,amt)=>{const i=Math.max(0,Math.min(bank.length-1,Math.round(px/BIN)));for(let k=-3;k<=3;k++){const j=i+k;if(j<0||j>=bank.length)continue;bank[j]=Math.min(MAXH,bank[j]+amt*(1-Math.abs(k)/4))}};
 const drawBank=()=>{const g=x.createLinearGradient(0,H-MAXH-6,0,H);g.addColorStop(0,'rgba(255,255,255,.96)');g.addColorStop(1,'rgba(246,248,250,.98)');
 x.beginPath();x.moveTo(0,H);for(let i=0;i<bank.length;i++)x.lineTo(i*BIN,H-bank[i]);x.lineTo(W,H);x.closePath();x.shadowColor='rgba(11,10,10,.18)';x.shadowBlur=8;x.shadowOffsetY=-1;x.fillStyle=g;x.fill();x.shadowBlur=0;x.shadowOffsetY=0;
