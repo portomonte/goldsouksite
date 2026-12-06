@@ -31,7 +31,7 @@ def page_ar(path, title, desc, body, current='', ld=None, scripts='', alt_en=Non
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="{AR_FONTS}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{AR_FONTS}"></noscript>
 <style>{B.CSS}{AR_CSS}</style>{lds}</head><body>
-<header class="g"><a class="mark" href="/ar/" aria-label="Gold Souk"><img src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:clamp(24px,2.8vw,32px);width:auto;display:inline-block"></a>
+<header class="g"><a class="mark" href="/ar/" aria-label="Gold Souk"><img src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:clamp(32px,3.8vw,46px);width:auto;display:inline-block"></a>
 <nav class="top cap" aria-label="القائمة">{navh}</nav></header>
 {body}
 {letter}
