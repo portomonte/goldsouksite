@@ -1,7 +1,7 @@
 name: Make videos
 on:
   push:
-    paths: ['automation/jobs/**']
+    paths: ['automation/jobs/**', 'automation/build_videos.py']
   workflow_dispatch:
 permissions:
   contents: write
