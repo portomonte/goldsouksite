@@ -84,6 +84,26 @@ export default {
       if (v && v.tok === t) await env.SUBSCRIBERS.delete('alert:' + id);
       return new Response('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><body style="font-family:Georgia,serif;text-align:center;padding:60px 20px">Your Gold Souk price alert has been removed. <a href="/">goldsouk.com</a></body>', { headers: { 'content-type': 'text/html; charset=utf-8' } });
     }
+    if (url.pathname === '/api/ask') {
+      if (req.method !== 'POST') return json({ ok: false, error: 'Use POST.' }, 405);
+      let b = {}; try { b = await req.json(); } catch (e) { return json({ ok: false, error: 'Please try again.' }, 400); }
+      if (b.website) return json({ ok: true });
+      const q = String(b.q || '').trim().slice(0, 1500), email = String(b.email || '').trim().toLowerCase().slice(0, 200);
+      if (q.length < 5) return json({ ok: false, error: 'Please write your question.' }, 400);
+      if (email && !EMAIL.test(email)) return json({ ok: false, error: 'Please check the email address, or leave it empty.' }, 400);
+      if (!env.SUBSCRIBERS) return json({ ok: false, error: 'Questions are briefly unavailable. Please email info@goldsouk.com.' }, 503);
+      const rec = { at: new Date().toISOString(), q, email, country: (req.cf && req.cf.country) || '' };
+      await env.SUBSCRIBERS.put('ask:' + rec.at + ':' + Math.random().toString(36).slice(2, 8), JSON.stringify(rec));
+      if (env.RESEND_API_KEY && env.ALERT_FROM) ctx.waitUntil(fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from: env.ALERT_FROM, to: [env.NOTIFY_TO || 'info@goldsouk.com'], ...(email ? { reply_to: email } : {}), subject: 'Ask Gold Souk: new question', text: q + '\n\nFrom: ' + (email || 'no email given') + '\nCountry: ' + rec.country }) }).catch(() => {}));
+      return json({ ok: true });
+    }
+    if (url.pathname === '/api/questions.csv') {
+      const tok = url.searchParams.get('token') || '';
+      if (!env.ADMIN_TOKEN_SHA256 || !tok || (await sha256(tok)) !== env.ADMIN_TOKEN_SHA256) return json({ ok: false }, 403);
+      let rows = ['asked_at,question,email,country'], cursor;
+      do { const l = await env.SUBSCRIBERS.list({ prefix: 'ask:', cursor }); for (const k of l.keys) { const v = JSON.parse(await env.SUBSCRIBERS.get(k.name) || '{}'); rows.push([v.at, v.q, v.email, v.country].map(x => '"' + String(x || '').replace(/"/g, '""') + '"').join(',')); } cursor = l.list_complete ? null : l.cursor; } while (cursor);
+      return new Response(rows.join('\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'cache-control': 'no-store' } });
+    }
     if (url.pathname === '/api/health') return json({ ok: true, kv: !!env.SUBSCRIBERS });
     return env.ASSETS.fetch(req);
   },
