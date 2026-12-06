@@ -12,6 +12,6 @@ if(photo&&photo!=='-')F.push(`<div class="c"><img class="ph" src="${img(photo)}"
 else F.push(`<div class="c ctr"><div class="k" style="font-size:84px;line-height:1.1">${hook}</div></div>`);
 if(big)F.push(`<div class="c ctr"><div class="big">${big}</div><div class="k">${sub||''}</div></div>`);
 F.push(`<div class="c ctr"><div class="d">${body}</div></div>`);
-F.push(`<div class="c ctr">${wm}<div class="r"></div><div class="d" style="color:#0B0A0A">The world's gold souks,<br>priced and verified.</div><div class="s">GOLDSOUK.COM</div></div>`);
+F.push(`<div class="c ctr">${wm}<div class="r"></div><div class="d" style="color:#0B0A0A">The world's gold souks,<br>priced and explained.</div><div class="s">GOLDSOUK.COM</div></div>`);
 for(let i=0;i<F.length;i++){await p.setContent(css+F[i]);await p.waitForTimeout(120);await p.screenshot({path:path.join(out,`f-${i}.png`)})}
 console.log(F.length);await b.close()})();
