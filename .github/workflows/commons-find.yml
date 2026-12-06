@@ -1,0 +1,16 @@
+name: Find Commons photos
+on:
+  push:
+    paths: ['automation/commons_queries.json', 'automation/commons_find.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && python3 automation/commons_find.py
+      - run: |
+          git config user.name "GoldSouk"; git config user.email "info@goldsouk.com"
+          git add automation/cands && git commit -m "Commons candidates" && git pull --rebase && git push || echo nothing
