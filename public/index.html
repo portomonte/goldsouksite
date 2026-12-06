@@ -79,7 +79,6 @@ nav a:hover{border-color:var(--ink)}
 .cnav{position:absolute;z-index:4;background:rgba(11,10,10,.28);padding:6px;right:max(4vw,16px);bottom:24px;display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.12em}
 .cnav button{width:44px;height:44px;border:1px solid rgba(243,238,230,.5);background:none;color:#f3eee6;cursor:pointer;font-size:18px}
 .cnav button:hover{border-color:#f3eee6}
-.cnav .bellbtn{width:auto;padding:0 14px;font:400 11px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .sec{padding-block:clamp(56px,7vw,104px)}
 .head{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
 .head p{color:var(--mute);margin:12px auto 0;max-width:34em}
@@ -715,13 +714,7 @@ const g=x.createRadialGradient(-w*.22,-h*.33,0,-w*.22,-h*.33,h*.5);g.addColorSto
 x.fillStyle='#0B0A0A';x.fillRect(-h*.08,-h*.3,h*.16,h*.3);
 for(let k=0;k<4;k++){const tt=((t/2600+k/4+ph)%1),sy=-h*1.1-tt*h*1.1,sx=w*.22+Math.sin(tt*6+k)*h*.12;x.fillStyle=`rgba(255,255,255,${.5*(1-tt)})`;x.beginPath();x.arc(sx,sy,h*.06+tt*h*.12,0,6.28);x.fill()}
 x.restore()};
-let lastJ=-1,SND=false;const BELL=new Audio('/jingle.mp3');BELL.preload='auto';BELL.volume=.55;
-const prime=()=>{if(SND)return;SND=true;BELL.muted=true;BELL.play().then(()=>{BELL.pause();BELL.currentTime=0;BELL.muted=false}).catch(()=>{BELL.muted=false});setBtn()};
-['pointerdown','keydown','touchend'].forEach(e=>addEventListener(e,prime,{once:true,passive:true}));
-const sb=document.createElement('button');sb.type='button';sb.className='bellbtn';const setBtn=()=>{sb.textContent=SND?'Bells: on':'Hear the bells';sb.setAttribute('aria-pressed',SND)};setBtn();
-sb.addEventListener('click',e=>{e.stopPropagation();if(SND&&!BELL.paused){SND=false;BELL.pause()}else{SND=true;BELL.muted=false;BELL.currentTime=0;BELL.play().catch(()=>{})}setBtn()});
-document.querySelector('.cnav').prepend(sb);
-const jingle=()=>{if(!SND||document.hidden)return;try{BELL.currentTime=0;BELL.play().catch(()=>{})}catch(e){}};
+let lastJ=-1;const jingle=()=>{};
 const RD={body:new Path2D('M30 31C33 23 50 20 65 22C74 23 79 28 78 34C77 39 70 41 62 41L40 41C33 41 28 37 30 31Z'),
 neck:new Path2D('M34 31C31 24 28 18 23 15L17 13.5C13.5 13 11.5 15 12.5 17.5L18 19.5C21 21 24 25 27 33Z'),
 ear:new Path2D('M22 14L26.5 10.5L25 15.5Z'),tail:new Path2D('M77 28L83 25.5L80 31.5Z'),
