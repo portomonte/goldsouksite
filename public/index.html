@@ -232,7 +232,7 @@ footer a:hover{color:#f3eee6}
 @media(prefers-reduced-motion:reduce){.cat svg,.tall svg{transition:none}}
 </style>
 
-<div class="promo g">Today, per gram · Gold 24K <b id="p24"></b> · 22K <b id="p22"></b> · Silver <b id="pag"></b> · Platinum <b id="ppt"></b> · <a href="#today">All prices</a></div>
+<div class="promo g">Today, per gram · Gold 24K <b id="p24"></b> · 22K <b id="p22"></b> · Silver <b id="pag"></b> · Platinum <b id="ppt"></b> · <select id="cursel2" aria-label="Currency" style="font:inherit;border:0;background:transparent;color:inherit;padding:0 2px;cursor:pointer"></select> · <a href="#today">All prices</a></div>
 <header class="g">
  <div class="wrap hrow">
   <div class="util cap"><a href="#souks">Find a souk</a><a href="#today">Gold prices</a></div>
@@ -305,10 +305,10 @@ footer a:hover{color:#f3eee6}
     <div class="chips" style="margin-top:12px"><button class="chip" type="button" data-w="20" data-k="22" data-m="18">22K chain, 20 g</button><button class="chip" type="button" data-w="30" data-k="21" data-m="15">21K bangle, 30 g</button><button class="chip" type="button" data-w="5" data-k="18" data-m="45">18K ring, 5 g</button></div>
     <label class="field" for="w"><span>Weight, grams</span><input id="w" type="number" min="0" step="0.1" value="20" inputmode="decimal"></label>
     <label class="field" for="k"><span>Purity</span><select id="k"><option value="24">24 karat · 999</option><option value="22" selected>22 karat · 916</option><option value="21">21 karat · 875</option><option value="18">18 karat · 750</option></select></label>
-    <label class="field" for="m"><span>Making charge, AED a gram</span><input id="m" type="number" min="0" step="1" value="18" inputmode="decimal"></label>
+    <label class="field" for="m"><span>Making charge, <span id="mcur">USD</span> a gram</span><input id="m" type="number" min="0" step="1" value="18" inputmode="decimal"></label>
    </div>
    <div>
-    <p class="cap" style="color:var(--mute)">A fair UAE price</p>
+    <p class="cap" style="color:var(--mute)">A fair UAE price, with 5% VAT</p>
     <div class="total" id="tot"></div>
     <table><tbody id="lines"></tbody></table>
     <p class="verdict" id="verdict"></p>
@@ -344,7 +344,7 @@ footer a:hover{color:#f3eee6}
   <div class="bg-grid"><article class="bg-card"><div class="bg-ph"><img src="images/px-217674-800.webp" alt="Fine gold bars stamped 999.9" loading="lazy"></div><span class="bg-n">1</span><h3>Know the rate</h3><p>Check today’s price per gram before you go. Every shop posts the same daily rate, so it is not where you bargain.</p></article><article class="bg-card"><div class="bg-ph"><img src="images/px-665722-800.webp" alt="A gold bracelet" loading="lazy"></div><span class="bg-n">2</span><h3>Ask for the breakdown</h3><p>Weight, purity, gold value and making charge, each on its own line. A shop that will not split them is telling you something.</p></article><article class="bg-card"><div class="bg-ph"><img src="images/px-3748395-800.webp" alt="A jeweller working at the bench" loading="lazy"></div><span class="bg-n">3</span><h3>Negotiate the making charge</h3><p>Open at about half the asking charge on plain machine-made pieces. Handmade work deserves more.</p></article><article class="bg-card"><div class="bg-ph"><img src="images/dubai-souk-800.webp" alt="Jewellers’ windows in the Dubai Gold Souk" loading="lazy"></div><span class="bg-n">4</span><h3>Compare three shops</h3><p>Similar pieces sit in many windows. Being ready to walk on is the strongest move you have.</p></article><article class="bg-card"><div class="bg-ph"><img src="images/px-1808235-800.webp" alt="Two gold bangles" loading="lazy"></div><span class="bg-n">5</span><h3>Close politely</h3><p>Agree the final figure, then ask for the tax invoice and, as a visitor, the VAT refund tag.</p></article></div>
   <div class="bg-ex">
    <div><span class="cap" style="color:var(--gold)">Worked example, at today’s rate</span><h3>A 20 g chain in 22 karat</h3><p>The gold is fixed at today’s rate. Only the making charge moves.</p></div>
-   <table class="bg-t"><tr><td>Gold, 20 g at <span id="bx-r">…</span> a gram</td><td id="bx-g">…</td></tr><tr><td>Making asked, AED 18 a gram</td><td>AED 360</td></tr><tr><td>Making agreed, AED 12 a gram</td><td>AED 240</td></tr><tr class="sv"><td>You save, including 5% VAT</td><td>AED 126</td></tr></table>
+   <table class="bg-t"><tr><td>Gold, 20 g at <span id="bx-r">…</span> a gram</td><td id="bx-g">…</td></tr><tr><td id="bx-ma">Making asked</td><td id="bx-mav">…</td></tr><tr><td id="bx-mg">Making agreed</td><td id="bx-mgv">…</td></tr><tr class="sv"><td>You save, including 5% VAT</td><td id="bx-sv">…</td></tr></table>
   </div>
  </div>
 </section>
@@ -515,27 +515,31 @@ footer a:hover{color:#f3eee6}
 {
 let SPOT=3660.96,MET={ag:44.53,pt:1309.98,pd:951.45},OZ=31.1035,FX={USD:1,AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845,EUR:.86},KAR={24:.999,22:.916,21:.875,18:.75};
 const pg=(k,c)=>SPOT/OZ*KAR[k]*FX[c];
-const fmt=(v,c)=>{const d=(['JPY','KRW','IDR'].includes(c)||((c==='AED'||c==='INR')&&v>=100))?0:2;try{return new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:c==='USD'?'symbol':'code',minimumFractionDigits:d,maximumFractionDigits:d}).format(v).replace('\u00a0',' ').replace(/^US\$/,'US$')}catch(e){return c+' '+v.toFixed(d)}};
+const fmt=(v,c)=>{const d=(['JPY','KRW','IDR'].includes(c)||((c==='AED'||c==='INR')&&v>=100))?0:2;try{return new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:['USD','EUR','GBP','JPY'].includes(c)?'symbol':'code',minimumFractionDigits:d,maximumFractionDigits:d}).format(v).replace('\u00a0',' ').replace(/^US\$/,'US$')}catch(e){return c+' '+v.toFixed(d)}};
 let cur='USD';try{cur=localStorage.getItem('gs-cur')||'USD'}catch(e){}
-window.bxRefresh=()=>{const r=pg('22','AED'),a=document.getElementById('bx-r'),b=document.getElementById('bx-g');if(a)a.textContent='AED '+r.toFixed(2);if(b)b.textContent='AED '+Math.round(r*20).toLocaleString('en-US')};
+window.bxRefresh=()=>{const r=pg('22',cur),q=v=>fmt(v/3.6725*(FX[cur]||1),cur),set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};set('bx-r',fmt(r,cur));set('bx-g',fmt(r*20,cur));set('bx-ma','Making asked, '+q(18)+' a gram');set('bx-mav',q(360));set('bx-mg','Making agreed, '+q(12)+' a gram');set('bx-mgv',q(240));set('bx-sv',q(126))};
 window.pieceRefresh=()=>document.querySelectorAll('.pp').forEach(e=>e.textContent=fmt(pg(e.dataset.k,cur),cur));
 const topbar=()=>{['24','22'].forEach(k=>document.getElementById('p'+k).textContent=fmt(pg(k,cur),cur));const a=document.getElementById('pag'),b=document.getElementById('ppt');if(a)a.textContent=fmt(mg('ag',.999,cur),cur);if(b)b.textContent=fmt(mg('pt',.95,cur),cur)};
 const mg=(m,p,c)=>MET[m]/OZ*p*FX[c];
 topbar();setTimeout(()=>window.bxRefresh&&bxRefresh(),0);
 function plist(){const rows=[24,22,21,18].map(k=>[`Gold ${k} karat`,pg(k,cur)]).concat([['Silver 999',mg('ag',.999,cur)],['Sterling silver 925',mg('ag',.925,cur)],['Platinum 950',mg('pt',.95,cur)],['Palladium 999',mg('pd',.999,cur)]]);document.getElementById('plist').innerHTML=rows.map(r=>`<div class="prow"><span>${r[0]}</span><span class="v">${fmt(r[1],cur)}</span></div>`).join('')}
-const CURS=['USD','AED','EUR','GBP','INR','CNY','HKD','SGD','SAR','QAR','BHD','OMR','PHP','TRY','CHF','JPY','AUD','CAD','ZAR','MYR','IDR','THB','KRW'];const cs=document.getElementById('cursel');const fillCur=()=>{const v=cur;cs.innerHTML=CURS.filter(c=>FX[c]).map(c=>`<option${c===v?' selected':''}>${c}</option>`).join('')};fillCur();
-cs.addEventListener('change',()=>{cur=cs.value;try{localStorage.setItem('gs-cur',cur)}catch(e){}plist();topbar();if(typeof pieceRefresh==='function')pieceRefresh()});
+const CURS=['USD','AED','EUR','GBP','INR','CNY','HKD','SGD','SAR','QAR','BHD','OMR','PHP','TRY','CHF','JPY','AUD','CAD','ZAR','MYR','IDR','THB','KRW'];const cs=document.getElementById('cursel'),cs2=document.getElementById('cursel2');const fillCur=()=>{const v=cur,h=CURS.filter(c=>FX[c]).map(c=>`<option${c===v?' selected':''}>${c}</option>`).join('');cs.innerHTML=h;if(cs2)cs2.innerHTML=h};fillCur();
+if(cs2)cs2.addEventListener('change',()=>{cs.value=cs2.value;cs.dispatchEvent(new Event('change'))});
+cs.addEventListener('change',()=>{cur=cs.value;if(cs2)cs2.value=cur;try{localStorage.setItem('gs-cur',cur)}catch(e){}plist();topbar();window.pieceRefresh&&pieceRefresh();window.bxRefresh&&bxRefresh();window.calcCur&&calcCur();document.dispatchEvent(new CustomEvent('gs-cur',{detail:cur}))});
 plist();
 
 const w=document.getElementById('w'),k=document.getElementById('k'),m=document.getElementById('m');
-const A=v=>'AED '+Math.round(v).toLocaleString('en-US');
-function calc(){const g=Math.max(0,+w.value||0),kk=k.value,mc=Math.max(0,+m.value||0),gold=g*pg(kk,'AED'),make=g*mc,vat=(gold+make)*.05,t=gold+make+vat;
+const A=v=>fmt(Math.round(v),cur).replace(/\.00$/,'');const AEDto=v=>v/3.6725*(FX[cur]||1);
+function calc(){const g=Math.max(0,+w.value||0),kk=k.value,mc=Math.max(0,+m.value||0),gold=g*pg(kk,cur),make=g*mc,vat=(gold+make)*.05,t=gold+make+vat;
  document.getElementById('tot').textContent=A(t);
- document.getElementById('lines').innerHTML=[[`Gold, ${g} g at ${kk} karat`,gold],[`Making, AED ${mc} a gram`,make],['VAT at 5%',vat]].map(r=>`<tr><td>${r[0]}</td><td>${A(r[1])}</td></tr>`).join('');
+ document.getElementById('lines').innerHTML=[[`Gold, ${g} g at ${kk} karat`,gold],[`Making, ${fmt(mc,cur)} a gram`,make],['VAT at 5%',vat]].map(r=>`<tr><td>${r[0]}</td><td>${A(r[1])}</td></tr>`).join('');
  document.getElementById('verdict').textContent=g?`A quote well above ${A(t*1.05)} is worth questioning. Ask for the weight and making charge in writing.`:'Enter a weight to see the estimate.';}
 [w,k,m].forEach(e=>e.addEventListener('input',calc));
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{w.value=b.dataset.w;k.value=b.dataset.k;m.value=b.dataset.m;calc()}));
-calc();
+const mround=v=>{const x=AEDto(v);return x>=20?Math.round(x):Math.round(x*100)/100};
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{w.value=b.dataset.w;k.value=b.dataset.k;mAED=+b.dataset.m;m.value=mround(mAED);calc()}));
+let mAED=+m.value;m.addEventListener('input',()=>{mAED=(+m.value||0)/(FX[cur]||1)*3.6725});
+window.calcCur=()=>{m.value=mround(mAED);document.getElementById('mcur').textContent=cur;calc()};
+calcCur();
 
 const G=id=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2cf"/><stop offset=".32" stop-color="#e0bd70"/><stop offset=".68" stop-color="#a5772e"/><stop offset="1" stop-color="#f0d38f"/></linearGradient>`;
 const link=(x,y,a,s,id,i)=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${s}" ry="${(i%2?s*.38:s*.62).toFixed(1)}" transform="rotate(${a.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="none" stroke="url(#${id})" stroke-width="${(s*.34).toFixed(1)}"/>`;
@@ -655,8 +659,8 @@ const LIVE=async()=>{try{
  SPOT=+au.price;MET={ag:+ag.price,pt:+pt.price,pd:+pd.price};
  let eurNote='';try{const fx=await get('https://api.frankfurter.app/latest?from=USD');if(fx.rates){Object.assign(FX,fx.rates);FX.USD=1;eurNote=`, other currencies from the European Central Bank via Frankfurter (${fx.date}); Gulf currencies at their fixed dollar pegs`;fillCur()}}catch(e){}
  const t=new Date(au.updatedAt||Date.now());const when=t.toLocaleString('en-GB',{timeZone:'Asia/Dubai',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
- topbar();pieceRefresh();bxRefresh();
- plist();if(typeof calc==='function')calc();
+ topbar();pieceRefresh();bxRefresh();window.calcCur&&calcCur();
+ plist();
  const src=document.getElementById('psrc');if(src){src.textContent=`Live spot prices from gold-api.com, ${when} Dubai time: gold US$${SPOT.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce. Dirham at its fixed peg of 3.6725${eurNote}. The value of the metal alone, before any making charge or VAT.`}
 }catch(e){}};
 const flashIds=['p24','p22','pag','ppt'];let lastVals={};

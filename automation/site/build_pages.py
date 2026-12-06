@@ -94,8 +94,8 @@ def crumbs(*items):
 KARATS_JS = """<script>
 (async()=>{const OZ=31.1035,K=[[24,.999],[22,.916],[21,.875],[18,.75]];
 try{const d=await fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>r.json());if(!(d.price>0))throw 0;
-const a=d.price/OZ*3.6725;document.getElementById('live').innerHTML=K.map(([k,f])=>`<div class="row"><span>${k} karat</span><span>AED ${(a*f).toFixed(2)} · US$${(d.price/OZ*f).toFixed(2)}</span></div>`).join('');
-document.getElementById('livenote').innerHTML=`Spot gold US$${d.price.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(d.updatedAt).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} Dubai time, from <a href="https://gold-api.com">gold-api.com</a>. Dirham at its fixed peg of 3.6725. See the full <a href="/gold-rate-dubai">Dubai gold rate</a>.`;}
+let c='USD';try{c=localStorage.getItem('gs-cur')||'USD'}catch(e){}let r={USD:1,AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845}[c];if(!r){try{const fx=await fetch('https://api.frankfurter.app/latest?from=USD&to='+c).then(x=>x.json());r=fx.rates[c]}catch(e){}}if(!r){c='USD';r=1}const nf=v=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:['USD','EUR','GBP','JPY'].includes(c)?'symbol':'code'}).format(v);document.getElementById('live').innerHTML=K.map(([k,f])=>`<div class="row"><span>${k} karat</span><span>${nf(d.price/OZ*f*r)}</span></div>`).join('');
+document.getElementById('livenote').innerHTML=`Spot gold US$${d.price.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(d.updatedAt).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} Dubai time, from <a href="https://gold-api.com">gold-api.com</a>. Shown in your chosen currency. See the full <a href="/gold-rate-dubai">Dubai gold rate</a>.`;}
 catch(e){document.getElementById('livenote').innerHTML='Live prices are unavailable just now. See the <a href="/gold-rate-dubai">Dubai gold rate</a>.'}})();
 </script>"""
 
@@ -132,33 +132,33 @@ RATE_FAQ = [
 ]
 
 RATE_JS = """<script>
-const RUN=async()=>{const OZ=31.1035,PEG=3.6725,TOLA=11.6638,K=[[24,.999],[22,.916],[21,.875],[18,.75]];
-const $=id=>document.getElementById(id);const fmt=(v,c)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,maximumFractionDigits:2}).format(v);
-let spot,rates={USD:1},hist=[];
+const RUN=async()=>{const OZ=31.1035,TOLA=11.6638,K=[[24,.999],[22,.916],[21,.875],[18,.75]];
+const $=id=>document.getElementById(id);const fmt=(v,c)=>{try{return new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:['USD','EUR','GBP','JPY'].includes(c)?'symbol':'code',maximumFractionDigits:v>=1000?0:2}).format(v).replace(/^US\\$/,'US$')}catch(e){return c+' '+v.toFixed(2)}};
+let spot,rates={USD:1,AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845},hist=[];
 try{const [d,fx,h]=await Promise.all([fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>r.json()),fetch('https://api.frankfurter.app/latest?from=USD').then(r=>r.json()).catch(()=>null),fetch('/data/prices.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>[])]);
-if(!(d.price>0))throw 0;spot=d;if(fx&&fx.rates)Object.assign(rates,fx.rates);hist=h||[];
-const g=d.price/OZ*PEG;
-$('big').textContent='AED '+(g*K[0][1]).toFixed(2);
-$('rows').innerHTML=K.map(([k,f])=>`<tr><td>${k} karat</td><td class="num">AED ${(g*f).toFixed(2)}</td><td class="num">AED ${(g*f*10).toFixed(0)}</td><td class="num">AED ${(g*f*TOLA).toFixed(0)}</td></tr>`).join('');
-$('when').innerHTML=`Spot gold US$${d.price.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(d.updatedAt).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} Dubai time, from <a href="https://gold-api.com">gold-api.com</a>. Dirham at its fixed peg of ${PEG}.${fx?` Other currencies from the European Central Bank via Frankfurter, ${fx.date}.`:''}`;
+if(!(d.price>0))throw 0;spot=d;if(fx&&fx.rates)Object.assign(rates,fx.rates);rates.USD=1;hist=h||[];
+const usdg=d.price/OZ;
+$('when').innerHTML=`Spot gold US$${d.price.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(d.updatedAt).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} Dubai time, from <a href="https://gold-api.com">gold-api.com</a>. Currencies from the European Central Bank via Frankfurter${fx?', '+fx.date:''}; Gulf currencies at their fixed dollar pegs.`;
 const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'});
 const past=hist.filter(x=>x.date<today);const ch=(p,lbl)=>{if(!p)return '';const v=(d.price-p.xau)/p.xau*100;return `<span class="${v>=0?'up':'dn'}">${v>=0?'+':''}${v.toFixed(2)}%</span> ${lbl}`};
 const y=past[past.length-1],w=past.find(x=>x.date>=new Date(Date.now()-7*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'}));
 $('chg').innerHTML=[ch(y,'since yesterday'),ch(w&&w!==y?w:null,'over the week')].filter(Boolean).join(' · ')||'Daily history begins on 6 December 2026.';
-const sel=$('cur');const show=()=>{const c=sel.value,r=rates[c];if(!r)return;const usdg=d.price/OZ;try{localStorage.setItem('gs-cur',c)}catch(e){}
-$('conv').innerHTML=K.map(([k,f])=>`<div class="row"><span>${k} karat</span><span>${fmt(usdg*f*r,c)} a gram</span></div>`).join('')};
-Object.assign(rates,{AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845});const pref=['USD','AED','EUR','GBP','INR','PHP','CNY','HKD','SGD','SAR','QAR','BHD','OMR','AUD','CAD','CHF','JPY','ZAR','TRY','IDR','MYR','THB','KRW','SEK','NOK','DKK','PLN','NZD','BRL','MXN','HUF','CZK','RON','ILS'];
-let pc='USD';try{pc=localStorage.getItem('gs-cur')||'USD'}catch(e){}sel.innerHTML=pref.filter(c=>rates[c]).map(c=>`<option${c===pc?' selected':''}>${c}</option>`).join('');sel.onchange=show;show();
-}catch(e){if(!spot)$('when').innerHTML='Live prices are unavailable just now. Please try again in a moment.'}};let prevBig='';const go=async()=>{const sel=document.getElementById('cur'),keep=sel&&sel.value;await RUN();if(keep&&sel.querySelector(`option[value=${keep}]`)){sel.value=keep;sel.dispatchEvent(new Event('change'))}const b=document.getElementById('big');if(prevBig&&prevBig!==b.textContent){b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}prevBig=b.textContent};go();setInterval(()=>{if(!document.hidden)go()},20000);
+const sel=$('cur');const show=()=>{const c=sel.value,r=rates[c];if(!r)return;try{localStorage.setItem('gs-cur',c)}catch(e){}
+$('big').textContent=fmt(usdg*K[0][1]*r,c);
+$('rows').innerHTML=K.map(([k,f])=>`<tr><td>${k} karat</td><td class="num">${fmt(usdg*f*r,c)}</td><td class="num">${fmt(usdg*f*r*10,c)}</td><td class="num">${fmt(usdg*f*r*TOLA,c)}</td></tr>`).join('');
+$('conv').innerHTML=`<div class="row"><span>24 karat in dirhams</span><span>${fmt(usdg*.999*3.6725,'AED')} a gram</span></div>`};
+const pref=['USD','AED','EUR','GBP','INR','PHP','CNY','HKD','SGD','SAR','QAR','BHD','OMR','AUD','CAD','CHF','JPY','ZAR','TRY','IDR','MYR','THB','KRW','SEK','NOK','DKK','PLN','NZD','BRL','MXN','HUF','CZK','RON','ILS'];
+let pc=sel.value||'USD';if(!sel.value){try{pc=localStorage.getItem('gs-cur')||'USD'}catch(e){}}sel.innerHTML=pref.filter(c=>rates[c]).map(c=>`<option${c===pc?' selected':''}>${c}</option>`).join('');sel.onchange=show;show();
+}catch(e){if(!spot)$('when').innerHTML='Live prices are unavailable just now. Please try again in a moment.'}};let prevBig='';const go=async()=>{await RUN();const b=document.getElementById('big');if(prevBig&&prevBig!==b.textContent){b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}prevBig=b.textContent};go();setInterval(()=>{if(!document.hidden)go()},20000);
 </script>"""
 
 
 def build_rate(urls):
     faq = ''.join(f'<details><summary>{q}</summary><p style="margin-top:10px">{a}</p></details>' for q, a in RATE_FAQ)
-    body = f"""<div class="hero g"><span class="k cap">Live · per gram</span><h1>Gold rate in Dubai today</h1><p class="cap" style="margin:22px 0 0;color:var(--mute)">24 karat, per gram</p><span class="big" id="big">AED …</span><p class="chg" id="chg"></p><p class="fine" id="when" style="max-width:40em;margin:8px auto 0">Fetching the live price.</p></div>
-<main class="g wide"><section><h2>Gold rate by karat</h2><p>The value of the gold in each purity, before making charges and VAT.</p>
+    body = f"""<div class="hero g"><span class="k cap">Live · per gram</span><h1>Gold rate in Dubai today</h1><p class="cap" style="margin:22px 0 0;color:var(--mute)">24 karat, per gram, in <select id="cur" aria-label="Currency" style="font:inherit;padding:2px 4px;border:1px solid var(--line);background:#fff"></select></p><span class="big" id="big">…</span><p class="chg" id="chg"></p><p class="fine" id="when" style="max-width:40em;margin:8px auto 0">Fetching the live price.</p></div>
+<main class="g wide"><section><h2>Gold rate by karat</h2><p>The value of the gold in each purity, before making charges and VAT, in your chosen currency.</p>
 <table class="t"><thead><tr><th>Karat</th><th class="num">Per gram</th><th class="num">10 grams</th><th class="num">Per tola (11.66 g)</th></tr></thead><tbody id="rows"></tbody></table></section>
-<section><h2>In your currency</h2><p>The same values in US dollars and 30 other currencies, including the Gulf currencies, rupees, pesos, pounds and euros.</p><label class="cap" for="cur">Currency </label><select id="cur"></select><div class="t" id="conv" style="margin-top:12px"></div>
+<section><h2>Currencies</h2><p>Prices show in US dollars unless you choose another currency at the top of the page: 30 currencies, including the Gulf currencies, rupees, pesos, pounds and euros. Your choice is remembered across the site.</p><div class="t" id="conv" style="margin-top:12px"></div>
 <p class="fine">The Pakistani rupee and the Bangladeshi taka are not published by the European Central Bank, so they are not shown yet.</p></section>
 <div class="checks"><h2>Before you buy</h2><ol><li>Ask the shop for its rate per gram for your karat today and compare it with the table above.</li><li>Ask for weight, gold value, making charge and VAT as separate lines on the invoice.</li><li>Bargain on the making charge, not the gold rate. Our <a href="/guides/making-charges">making-charges guide</a> explains how.</li><li>Check the hallmark. <a href="/guides/hallmarks">How to read it</a>.</li></ol></div>
 <section><h2>Questions</h2>{faq}</section>

@@ -42,12 +42,12 @@ def page_ar(path, title, desc, body, current='', ld=None, scripts='', alt_en=Non
 
 
 def _ar_js(js):
-    rep = [("${k} karat", "عيار ${k}"), (" a gram", " للغرام"), ("'en-GB'", "'ar-AE-u-nu-latn'"),
+    rep = [("${k} karat", "عيار ${k}"), ("24 karat in dirhams", "عيار 24 بالدرهم"), ("Shown in your chosen currency. See the full <a href=\"/gold-rate-dubai\">Dubai gold rate</a>.", "بالعملة التي اخترتها. انظر <a href=\"/ar/gold-rate-dubai\">سعر الذهب في دبي</a>."), ("Currencies from the European Central Bank via Frankfurter${fx?', '+fx.date:''}; Gulf currencies at their fixed dollar pegs.", "العملات من البنك المركزي الأوروبي عبر Frankfurter${fx?'، '+fx.date:''}؛ وعملات الخليج بأسعار ربطها الثابتة بالدولار."), (" a gram", " للغرام"), ("'en-GB'", "'ar-AE-u-nu-latn'"),
            ("`Spot gold US$${d.price.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(d.updatedAt).toLocaleString('ar-AE-u-nu-latn',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} Dubai time, from <a href=\"https://gold-api.com\">gold-api.com</a>. Dirham at its fixed peg of ${PEG}.${fx?` Other currencies from the European Central Bank via Frankfurter, ${fx.date}.`:''}`",
             "`سعر الذهب الفوري ${d.price.toLocaleString('en-US',{maximumFractionDigits:2})} دولار أمريكي للأونصة، في ${new Date(d.updatedAt).toLocaleString('ar-AE-u-nu-latn',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} بتوقيت دبي، من <a href=\"https://gold-api.com\">gold-api.com</a>. الدرهم بسعر ربطه الثابت ${PEG}.${fx?` العملات الأخرى من البنك المركزي الأوروبي عبر Frankfurter بتاريخ ${fx.date}.`:''}`"),
            ("'since yesterday'", "'منذ أمس'"), ("'over the week'", "'خلال الأسبوع'"), ("'Daily history begins on 6 December 2026.'", "'يبدأ السجل اليومي في 6 ديسمبر 2026.'"),
            ("'Live prices are unavailable just now. Please try again in a moment.'", "'الأسعار المباشرة غير متاحة الآن. يرجى المحاولة بعد قليل.'"),
-           ("'AED '+(g*K[0][1]).toFixed(2)", "(g*K[0][1]).toFixed(2)+' درهم'"),
+           
            ("AED ${(g*f).toFixed(2)}", "${(g*f).toFixed(2)} درهم"), ("AED ${(g*f*10).toFixed(0)}", "${(g*f*10).toFixed(0)} درهم"), ("AED ${(g*f*TOLA).toFixed(0)}", "${(g*f*TOLA).toFixed(0)} درهم"),
            ("AED ${(a*f).toFixed(2)} · US$${(d.price/OZ*f).toFixed(2)}", "${(a*f).toFixed(2)} درهم · ${(d.price/OZ*f).toFixed(2)} دولار"),
            ("`Spot gold US$${d.price.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(d.updatedAt).toLocaleString('ar-AE-u-nu-latn',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} Dubai time, from <a href=\"https://gold-api.com\">gold-api.com</a>. Dirham at its fixed peg of 3.6725. See the full <a href=\"/gold-rate-dubai\">Dubai gold rate</a>.`",
@@ -55,6 +55,7 @@ def _ar_js(js):
            ("'Live prices are unavailable just now. See the <a href=\"/gold-rate-dubai\">Dubai gold rate</a>.'", "'الأسعار المباشرة غير متاحة الآن. انظر <a href=\"/ar/gold-rate-dubai\">سعر الذهب في دبي</a>.'")]
     for a, b in rep:
         js = js.replace(a, b)
+    js = js.replace("`Spot gold US$${d.price.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(d.updatedAt).toLocaleString('ar-AE-u-nu-latn',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} Dubai time, from <a href=\"https://gold-api.com\">gold-api.com</a>. ", "`سعر الذهب الفوري ${d.price.toLocaleString('en-US',{maximumFractionDigits:2})} دولار للأونصة، في ${new Date(d.updatedAt).toLocaleString('ar-AE-u-nu-latn',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} بتوقيت دبي، من <a href=\"https://gold-api.com\">gold-api.com</a>. ")
     return js
 
 
@@ -76,10 +77,10 @@ def build_ar(urls):
         urls.append(path); rows.append(f'<tr><td><a href="{path}" style="text-decoration:none">{g["title"]}</a></td><td class="fine">{g["desc"][:90]}…</td></tr>')
     # rate page
     faq = ''.join(f'<details><summary>{q}</summary><p style="margin-top:10px">{a}</p></details>' for q, a in RATE_FAQ_AR)
-    body = f"""<div class="hero g"><span class="k cap">مباشر · للغرام</span><h1>سعر الذهب في دبي اليوم</h1><p class="cap" style="margin:22px 0 0;color:var(--mute)">عيار 24، للغرام</p><span class="big" id="big">…</span><p class="chg" id="chg"></p><p class="fine" id="when" style="max-width:40em;margin:8px auto 0">جارٍ جلب السعر المباشر.</p></div>
-<main class="g wide"><section><h2>سعر الذهب حسب العيار</h2><p>قيمة الذهب في كل عيار، قبل أجرة المصنعية وضريبة القيمة المضافة.</p>
+    body = f"""<div class="hero g"><span class="k cap">مباشر · للغرام</span><h1>سعر الذهب في دبي اليوم</h1><p class="cap" style="margin:22px 0 0;color:var(--mute)">عيار 24، للغرام، بعملة <select id="cur" dir="ltr" aria-label="العملة" style="font:inherit;padding:2px 4px;border:1px solid var(--line);background:#fff"></select></p><span class="big" id="big">…</span><p class="chg" id="chg"></p><p class="fine" id="when" style="max-width:40em;margin:8px auto 0">جارٍ جلب السعر المباشر.</p></div>
+<main class="g wide"><section><h2>سعر الذهب حسب العيار</h2><p>قيمة الذهب في كل عيار، قبل أجرة المصنعية وضريبة القيمة المضافة، بالعملة التي تختارها.</p>
 <table class="t"><thead><tr><th>العيار</th><th class="num">للغرام</th><th class="num">10 غرامات</th><th class="num">للتولة (11.66 غ)</th></tr></thead><tbody id="rows"></tbody></table></section>
-<section><h2>بعملتك</h2><p>القيم نفسها بالدولار الأمريكي و30 عملة أخرى، منها عملات الخليج والروبية والبيزو والجنيه واليورو.</p><label class="cap" for="cur">العملة </label><select id="cur" dir="ltr"></select><div class="t" id="conv" style="margin-top:12px"></div>
+<section><h2>العملات</h2><p>تظهر الأسعار بالدولار الأمريكي ما لم تختر عملة أخرى أعلى الصفحة: 30 عملة، منها عملات الخليج والروبية والبيزو والجنيه واليورو. ويُحفظ اختيارك في الموقع كله.</p><div class="t" id="conv" style="margin-top:12px"></div>
 <p class="fine">لا ينشر البنك المركزي الأوروبي سعر الروبية الباكستانية ولا التاكا البنغلاديشية، لذلك لا تظهران بعد.</p></section>
 <div class="checks"><h2>قبل أن تشتري</h2><ol><li>اسأل المتجر عن سعره للغرام لعيارك اليوم وقارنه بالجدول أعلاه.</li><li>اطلب الوزن وقيمة الذهب وأجرة المصنعية والضريبة بنودًا منفصلة في الفاتورة.</li><li>ساوم على المصنعية لا على سعر الذهب. <a href="/ar/guides/making-charges">دليل أجرة المصنعية</a>.</li><li>تحقق من الدمغة. <a href="/ar/guides/hallmarks">كيف تقرؤها</a>.</li></ol></div>
 <section><h2>أسئلة شائعة</h2>{faq}</section>
