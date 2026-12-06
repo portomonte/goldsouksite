@@ -106,7 +106,7 @@ def build_price_card():
 <text x="540" y="260" font-size="40" text-anchor="middle">24 karat, per gram</text>
 <text x="540" y="390" font-size="130" text-anchor="middle">AED {g(.999):,.2f}</text>
 <line x1="200" x2="880" y1="460" y2="460" stroke="#E6E2DD" stroke-width="2"/>{rows}
-<text x="540" y="830" font-size="26" text-anchor="middle" fill="#67625C">Spot US${d['xau']:,.2f} an ounce, gold-api.com, {day}.</text><text x="540" y="868" font-size="26" text-anchor="middle" fill="#67625C">Value of the metal, before making charge and VAT.</text>
+<text x="540" y="830" font-size="26" text-anchor="middle" fill="#67625C">Spot ${d['xau']:,.2f} an ounce, gold-api.com, {day}.</text><text x="540" y="868" font-size="26" text-anchor="middle" fill="#67625C">Value of the metal, before making charge and VAT.</text>
 <text x="540" y="960" font-size="34" letter-spacing="14" text-anchor="middle">GOLD SOUK</text><text x="540" y="1002" font-size="22" letter-spacing="6" text-anchor="middle" fill="#86693A">GOLDSOUK.COM</text></svg>"""
     os.makedirs(os.path.join(B.PUB, 'social'), exist_ok=True)
     open(os.path.join(B.PUB, 'social', 'price-today.svg'), 'w').write(svg)

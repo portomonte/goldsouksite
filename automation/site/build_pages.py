@@ -315,6 +315,7 @@ def main():
     import build_more; build_more.build_all(urls)
     import build_fun; build_fun.build_all(urls)
     import build_extra; build_extra.build_legal(urls); build_extra.build_ar(urls)
+    import sitewide; sitewide.apply()  # site-wide rules: $ default, visitor's time, guide photos
     today = datetime.date.today().isoformat()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n'

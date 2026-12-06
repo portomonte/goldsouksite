@@ -1,0 +1,104 @@
+"""Site-wide rules applied to every generated page after the build (6 December 2026, owner's instructions).
+
+1. One currency: US dollars by default, first in every list; a visitor's choice (localStorage gs-cur) follows
+   them to every page. Dollars show as a plain "$", never "US$".
+2. No assumption about where the visitor is: no UAE VAT tick boxes in the tools.
+3. Price times are shown in the visitor's own time zone, not Dubai time.
+4. Every guide opens on a photo that matches it.
+
+Idempotent: running it twice changes nothing the second time. Called at the end of build_pages.main().
+"""
+import glob
+import os
+
+PUB = os.path.join(os.path.dirname(__file__), '..', '..', 'public')
+
+GUIDE_PHOTOS = {
+    'karats': 'pexels-7314466', 'hallmarks': 'px-2048277', 'making-charges': 'px-3748395',
+    'bars-and-coins': 'px-8218390', 'visitors': 'dubai-souk', 'silver': 'pexels-8442431',
+    'platinum': 'px-3813522', 'diamonds': 'px-6768987', 'watches': 'px-1166518',
+}
+HERO_CSS = (".hero.ph{position:relative;background:#0b0a0a center/cover no-repeat;color:#fff;padding-block:clamp(72px,11vw,150px)}"
+            ".hero.ph::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(11,10,10,.55),rgba(11,10,10,.72))}"
+            ".hero.ph>*{position:relative}.hero.ph .lead{color:rgba(255,255,255,.88)}.hero.ph .k{color:#d8c49a}")
+SYM = "currencyDisplay:['USD','EUR','GBP','JPY'].includes(c)?'symbol':'code',"
+STRIP = ".replace(/^US\\$/,'$')"
+REMEMBER = ("{let sc='USD';try{sc=localStorage.getItem('gs-cur')||'USD'}catch(e){}if(CUR.includes(sc))$('c').value=sc;"
+            "$('c').addEventListener('change',()=>{try{localStorage.setItem('gs-cur',$('c').value)}catch(e){}})}")
+POP = "$('c').innerHTML=CUR.map(c=>`<option>${c}</option>`).join('');"
+
+
+def rules(path, s):
+    rel = os.path.relpath(path, PUB).replace(os.sep, '/')
+    # 1. currency order and memory
+    s = s.replace("const CUR=['AED','USD',", "const CUR=['USD','AED',")
+    if POP in s and REMEMBER not in s:
+        s = s.replace(POP, POP + REMEMBER)
+    # plain $ sign
+    s = s.replace("currencyDisplay:'code',maximumFractionDigits:2}).format(v);", SYM + "maximumFractionDigits:2}).format(v)" + STRIP + ";")
+    s = s.replace(SYM + "maximumFractionDigits:d}).format(v);", SYM + "maximumFractionDigits:d}).format(v)" + STRIP + ";")
+    s = s.replace("?'symbol':'code'}).format(v);", "?'symbol':'code'}).format(v)" + STRIP + ";")
+    s = s.replace(".replace(/^US\\$/,'US$')", STRIP)
+    s = s.replace('US$', '$')
+    # 2. no UAE VAT tick boxes
+    if rel == 'fair-price-check.html':
+        for o, n in [
+            ('<label class="fine" style="display:flex;gap:8px;align-items:center"><input id="v" type="checkbox" checked value="1"> The quote includes 5% UAE VAT</label>',
+             '<p class="fine">Enter the price before any sales tax (VAT or GST), as tax is charged on top and varies by country.</p>'),
+            ("['w','k','c','p','v'].forEach(id=>{if(q.get(id))$(id).value=q.get(id)});", "['w','k','c','p'].forEach(id=>{if(q.get(id))$(id).value=q.get(id)});"),
+            ("vat=$('v').checked,", ""), ("pre=vat?p/1.05:p,", "pre=p,"),
+            ("${vat?row('Quote before 5% VAT',fmt(pre,c)):''}", ""), ("u.searchParams.set('v',vat?'1':'');", ""),
+            ("['w','k','c','p','v'].forEach(id=>$(id).addEventListener('input',run));", "['w','k','c','p'].forEach(id=>$(id).addEventListener('input',run));"),
+            ("making charge and VAT as separate lines", "making charge and any tax as separate lines"),
+            ('placeholder="e.g. 7200"', 'placeholder="e.g. 2400"')]:
+            s = s.replace(o, n)
+    if rel == 'wedding-gold-budget.html':
+        for o, n in [
+            ('<label class="fine" style="display:flex;gap:8px;align-items:center"><input id="v" type="checkbox" checked> Add 5% UAE VAT</label>',
+             '<p class="fine">Before any sales tax (VAT or GST), which varies by country.</p>'),
+            ("vat=$('v').checked?(g+mk)*.05:0,", ""), ("fmt(g+mk+vat,c)", "fmt(g+mk,c)"),
+            ("${vat?row('VAT at 5%',fmt(vat,c)):''}", ""), ("with making charge and UAE VAT.", "with making charge."),
+            ("add the making charge and VAT, so", "add the making charge, so")]:
+            s = s.replace(o, n)
+    # 3. visitor's own time
+    s = s.replace("timeZone:'Asia/Dubai'})} Dubai time", "timeZoneName:'short'})} your time")
+    s = s.replace("timeZone:'Asia/Dubai'})} بتوقيت دبي", "timeZoneName:'short'})} بتوقيتك")
+    s = s.replace("timeZone:'Asia/Dubai'})+' Dubai time.", "timeZoneName:'short'})+' your time.")
+    # widget: dollars by default, ?cur= for another currency
+    if rel == 'widget.html':
+        s = s.replace('<div class="h">Dubai gold rate · AED a gram</div>', '<div class="h">Dubai gold rate · <span id="cc">$</span> a gram</div>')
+        old = "const g=d.price/31.1035*3.6725;"
+        if old in s:
+            s = s.replace(old, "const P={USD:1,AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845};let c=(new URLSearchParams(location.search).get('cur')||'USD').toUpperCase(),r=P[c];if(!r){try{const fx=await fetch('https://api.frankfurter.app/latest?from=USD&to='+c).then(x=>x.json());r=fx.rates&&fx.rates[c]}catch(e){}}if(!r){c='USD';r=1}document.getElementById('cc').textContent=c==='USD'?'$':c;const g=d.price/31.1035*r;")
+    # 4. guides: photo backdrop, currency-aware figures
+    if rel.startswith(('guides/', 'ar/guides/')):
+        key = rel.rsplit('/', 1)[1][:-5]
+        img = GUIDE_PHOTOS.get(key)
+        if img and 'hero g ph' not in s:
+            s = s.replace('</style>', HERO_CSS + '</style>', 1)
+            s = s.replace('<div class="hero g">', f'<div class="hero g ph" style="background-image:url(/images/{img}-1600.webp)">', 1)
+            s = s.replace('images/dubai-souk-1600.webp" ', f'images/{img}-1600.webp" ', 1) if 'og:image' in s else s
+        s = s.replace('<span class="fig">AED/g</span>', '<span class="fig"><span data-cur>$</span>/g</span>')
+        if key == 'visitors' and 'data-aed' not in s:
+            main = s.find('<main')
+            head, body = s[:main], s[main:]
+            body = body.replace('AED 250', 'AED 250<span data-aed="250"></span>').replace('AED 60,000', 'AED 60,000<span data-aed="60000"></span>')
+            s = head.replace('less a fee of AED 4.80 per tax-free tag.</p>', 'less a fee of AED 4.80<span data-aed="4.80"></span> per tax-free tag.</p>') + body
+        if ('data-cur' in s or 'data-aed' in s) and '/cur.js' not in s:
+            s = s.replace('<script src="/season.js" defer></script>', '<script src="/cur.js" defer></script><script src="/season.js" defer></script>')
+    return s
+
+
+def apply():
+    n = 0
+    for path in glob.glob(os.path.join(PUB, '**', '*.html'), recursive=True):
+        s = open(path, encoding='utf-8').read()
+        t = rules(path, s)
+        if t != s:
+            open(path, 'w', encoding='utf-8').write(t)
+            n += 1
+    return n
+
+
+if __name__ == '__main__':
+    print(apply(), 'pages updated')
