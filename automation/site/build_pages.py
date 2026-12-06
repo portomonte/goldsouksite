@@ -77,7 +77,7 @@ def page(path, title, desc, body, current='', ld=None, extra_head='', scripts=''
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 <style>{CSS}</style>{extra_head}{lds}</head><body>
-<header class="g"><a class="mark" href="/" aria-label="Gold Souk home"><img src="/logo-lockup.svg" alt="GOLD SOUK" width="350" height="50" style="height:clamp(38px,4vw,54px);width:auto;max-width:82vw;display:inline-block"></a>
+<header class="g"><a class="mark" href="/" aria-label="Gold Souk home"><span style="position:relative;display:inline-block"><img src="/logo-ring.svg" alt="" aria-hidden="true" width="56" height="56" style="position:absolute;right:calc(100% + clamp(8px,1.2vw,16px));top:50%;transform:translateY(-50%);height:clamp(32px,4.2vw,58px);width:auto"><img src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:clamp(28px,3.3vw,44px);width:auto;max-width:76vw;display:block"></span></a>
 <nav class="top cap" aria-label="Main">{navh}</nav></header>
 {body}
 {letter() if with_letter else ''}
