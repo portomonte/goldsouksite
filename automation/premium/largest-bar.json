@@ -1,0 +1,32 @@
+{
+"scenes": [
+{
+"k": "RECORDS",
+"big": "521.2 kg",
+"t": "The largest gold bar ever made",
+"note": "Pictured: one-kilogram bars, for scale"
+},
+{
+"t": "Cast by the Perth Mint, Australia",
+"s": "99.999% pure gold",
+"note": "Pictured: one-kilogram bars, for scale"
+},
+{
+"big": "16,757 oz",
+"t": "About 16,757 troy ounces",
+"s": "Guinness World Records, July 2026",
+"note": "Pictured: one-kilogram bars, for scale"
+},
+{
+"k": "THE RECORD IT BEAT",
+"big": "300.12 kg",
+"t": "Dubai, 2024",
+"note": "Pictured: one-kilogram bars, for scale"
+},
+{
+"end": true,
+"t": "Records and curiosities",
+"s": "goldsouk.com"
+}
+]
+}

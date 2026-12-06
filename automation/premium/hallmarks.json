@@ -1,0 +1,34 @@
+{
+"scenes": [
+{
+"k": "BUY SMART",
+"t": "The number stamped on your gold",
+"s": "It tells you exactly what you are paying for."
+},
+{
+"big": "999",
+"t": "24 karat \u00b7 99.9% gold",
+"s": "Bars and coins. Too soft for most jewellery."
+},
+{
+"big": "916",
+"t": "22 karat \u00b7 91.6% gold",
+"s": "The Gulf favourite for bangles and sets."
+},
+{
+"big": "875",
+"t": "21 karat \u00b7 87.5% gold",
+"s": "Common across the Gulf and Saudi Arabia."
+},
+{
+"big": "750",
+"t": "18 karat \u00b7 75% gold",
+"s": "Harder: made for rings worn every day."
+},
+{
+"end": true,
+"t": "Find the stamp before you talk price",
+"s": "Reading a hallmark \u00b7 goldsouk.com"
+}
+]
+}
