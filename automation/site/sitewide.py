@@ -10,6 +10,7 @@ Idempotent: running it twice changes nothing the second time. Called at the end 
 """
 import glob
 import os
+import re
 
 PUB = os.path.join(os.path.dirname(__file__), '..', '..', 'public')
 
@@ -86,6 +87,36 @@ def rules(path, s):
             s = head.replace('less a fee of AED 4.80 per tax-free tag.</p>', 'less a fee of AED 4.80<span data-aed="4.80"></span> per tax-free tag.</p>') + body
         if ('data-cur' in s or 'data-aed' in s) and '/cur.js' not in s:
             s = s.replace('<script src="/season.js" defer></script>', '<script src="/cur.js" defer></script><script src="/season.js" defer></script>')
+    # one currency: no separate dirham line on the Dubai rate page
+    if rel in ('gold-rate-dubai.html', 'ar/gold-rate-dubai.html'):
+        s = re.sub(r"\$\('conv'\)\.innerHTML=`<div class=\"row\"><span>[^`]*?3\.6725,'AED'\)[^`]*`", "$('conv').innerHTML=''", s)
+    # 5. sources and outside links live in the footer, never in the page body
+    if rel not in ('credits.html', 'dubai-gold-souk-map.html', 'embed.html', 'widget.html') and '<footer' in s:
+        end = s.find('<footer')
+        top, rest = s[:end], s[end:]
+        found = []
+        old = re.search(r'<div class="srcs".*?</div>', rest)
+        if old:
+            found += [(t, u) for u, t in re.findall(r'<a href="([^"]+)"[^>]*>([^<]*)</a>', old.group(0))]
+            rest = rest.replace(old.group(0), '', 1)
+        def unlink(m):
+            url, text = m.group(1), m.group(2)
+            if (text, url) not in found:
+                found.append((text, url))
+            return text
+        top = re.sub(r'<a href="(https?://(?!goldsouk\.com)[^"]+)"[^>]*>([^<]*)</a>', unlink, top)
+        top = re.sub(r'(<p class="fine src">)Sources: [^<]*?\. ', r'\1', top)
+        art = '<a href="${a[5]}">Source: ${a[4]}</a>'
+        if art in s:
+            for t, u in re.findall(r"'([^'\]]+)','(https?://[^']+)'\]", s):
+                if (t, u) not in found:
+                    found.append((t, u))
+            top, rest = top.replace(art, '<span class="fine">Source: ${a[4]}</span>'), rest.replace(art, '<span class="fine">Source: ${a[4]}</span>')
+        if found:
+            links = ' · '.join(f'<a href="{u}" rel="nofollow noopener" target="_blank">{t}</a>' for t, u in found)
+            lab = 'المصادر' if rel.startswith('ar/') else 'Sources'
+            rest = rest.replace('</footer>', f'<div class="srcs" style="margin-top:14px;font-size:12px;opacity:.8">{lab}: {links}</div></footer>', 1)
+        s = top + rest
     return s
 
 

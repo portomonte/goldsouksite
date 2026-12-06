@@ -72,7 +72,7 @@ $('chg').innerHTML=[ch(y,'منذ أمس'),ch(w&&w!==y?w:null,'خلال الأس�
 const sel=$('cur');const show=()=>{const c=sel.value,r=rates[c];if(!r)return;try{localStorage.setItem('gs-cur',c)}catch(e){}
 $('big').textContent=fmt(usdg*K[0][1]*r,c);
 $('rows').innerHTML=K.map(([k,f])=>`<tr><td>عيار ${k}</td><td class="num">${fmt(usdg*f*r,c)}</td><td class="num">${fmt(usdg*f*r*10,c)}</td><td class="num">${fmt(usdg*f*r*TOLA,c)}</td></tr>`).join('');
-$('conv').innerHTML=`<div class="row"><span>عيار 24 بالدرهم</span><span>${fmt(usdg*.999*3.6725,'AED')} للغرام</span></div>`};
+$('conv').innerHTML=''};
 const pref=['USD','AED','EUR','GBP','INR','PHP','CNY','HKD','SGD','SAR','QAR','BHD','OMR','AUD','CAD','CHF','JPY','ZAR','TRY','IDR','MYR','THB','KRW','SEK','NOK','DKK','PLN','NZD','BRL','MXN','HUF','CZK','RON','ILS'];
 let pc=sel.value||'USD';if(!sel.value){try{pc=localStorage.getItem('gs-cur')||'USD'}catch(e){}}sel.innerHTML=pref.filter(c=>rates[c]).map(c=>`<option${c===pc?' selected':''}>${c}</option>`).join('');sel.onchange=show;show();
 }catch(e){if(!spot)$('when').innerHTML='الأسعار المباشرة غير متاحة الآن. يرجى المحاولة بعد قليل.'}};let prevBig='';const go=async()=>{await RUN();const b=document.getElementById('big');if(prevBig&&prevBig!==b.textContent){b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}prevBig=b.textContent};go();setInterval(()=>{if(!document.hidden)go()},20000);
