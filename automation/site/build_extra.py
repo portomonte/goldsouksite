@@ -31,7 +31,7 @@ def page_ar(path, title, desc, body, current='', ld=None, scripts='', alt_en=Non
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="{AR_FONTS}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{AR_FONTS}"></noscript>
 <style>{B.CSS}{AR_CSS}</style>{lds}</head><body>
-<header class="g"><a class="mark" href="/ar/" aria-label="Gold Souk"><span style="position:relative;display:inline-block"><img src="/logo-ring.svg" alt="" aria-hidden="true" width="56" height="56" style="position:absolute;right:calc(100% + clamp(8px,1.2vw,16px));top:50%;transform:translateY(-50%);height:clamp(32px,4.2vw,58px);width:auto"><img src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:clamp(28px,3.3vw,44px);width:auto;max-width:76vw;display:block"></span></a>
+<header class="g" style="position:relative"><a class="gs-ring" href="/ar/" aria-label="Gold Souk home"><img src="/logo-ring.svg" alt="" width="56" height="56"></a><a class="mark" href="/ar/" aria-label="Gold Souk"><span style="position:relative;display:inline-block"><img src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:clamp(28px,3.3vw,44px);width:auto;max-width:76vw;display:block"></span></a>
 <nav class="top cap" aria-label="القائمة">{navh}</nav></header>
 {body}
 {letter}

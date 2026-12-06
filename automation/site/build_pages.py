@@ -15,7 +15,7 @@ CSS = """:root{color-scheme:light;--bg:#fff;--ink:#0b0a0a;--mute:#67625c;--line:
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 Jost,system-ui,sans-serif}
 h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0}a{color:inherit}
 .g{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}.cap{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
-header{border-bottom:1px solid var(--line);text-align:center;padding-block:20px 0}
+header{border-bottom:1px solid var(--line);text-align:center;padding-block:20px 0}.gs-ring{position:absolute;top:clamp(10px,1.4vw,18px);right:max(16px,2.5vw);display:block;line-height:0}.gs-ring img{height:clamp(38px,4.2vw,58px);width:auto}
 .mark{font-family:Marcellus,serif;font-size:clamp(24px,2.8vw,32px);letter-spacing:.3em;padding-left:.3em;text-decoration:none}
 nav.top{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;padding-block:12px 14px}nav.top a{text-decoration:none;color:var(--mute)}nav.top a:hover,nav.top a[aria-current]{color:var(--ink)}
 @media(max-width:720px){nav.top{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;gap:4px 22px}nav.top::-webkit-scrollbar{display:none}nav.top a{white-space:nowrap;flex:none}}
@@ -77,7 +77,7 @@ def page(path, title, desc, body, current='', ld=None, extra_head='', scripts=''
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 <style>{CSS}</style>{extra_head}{lds}</head><body>
-<header class="g"><a class="mark" href="/" aria-label="Gold Souk home"><span style="position:relative;display:inline-block"><img src="/logo-ring.svg" alt="" aria-hidden="true" width="56" height="56" style="position:absolute;right:calc(100% + clamp(8px,1.2vw,16px));top:50%;transform:translateY(-50%);height:clamp(32px,4.2vw,58px);width:auto"><img src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:clamp(28px,3.3vw,44px);width:auto;max-width:76vw;display:block"></span></a>
+<header class="g" style="position:relative"><a class="gs-ring" href="/" aria-label="Gold Souk home"><img src="/logo-ring.svg" alt="" width="56" height="56"></a><a class="mark" href="/" aria-label="Gold Souk home"><span style="position:relative;display:inline-block"><img src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:clamp(28px,3.3vw,44px);width:auto;max-width:76vw;display:block"></span></a>
 <nav class="top cap" aria-label="Main">{navh}</nav></header>
 {body}
 {letter() if with_letter else ''}

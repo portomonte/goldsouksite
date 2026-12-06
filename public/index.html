@@ -44,7 +44,8 @@ header{background:var(--bg);border-bottom:1px solid var(--line)}
 .util{display:flex;gap:22px;flex-wrap:wrap}
 .util a{text-decoration:none;color:var(--mute)}
 .util a:hover{color:var(--ink)}
-.util.r{justify-content:flex-end}
+.util.r{justify-content:flex-end;padding-right:clamp(48px,5vw,72px)}
+.gs-ring{position:absolute;top:clamp(10px,1.4vw,18px);right:max(16px,2.5vw);display:block;line-height:0}.gs-ring img{height:clamp(38px,4.2vw,58px);width:auto}
 .mark{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
 .mark svg{width:26px;height:30px}
 .mark span{font-family:Marcellus,serif;font-size:clamp(24px,2.8vw,34px);letter-spacing:.3em;padding-left:.3em;line-height:1}
@@ -234,10 +235,10 @@ footer a:hover{color:#f3eee6}
 </style>
 
 <div class="promo g">Today, per gram · Gold 24K <b id="p24"></b> · 22K <b id="p22"></b> · Silver <b id="pag"></b> · Platinum <b id="ppt"></b> · <select id="cursel2" aria-label="Currency" style="font:inherit;border:0;background:transparent;color:inherit;padding:0 2px;cursor:pointer"></select> · <a href="#today">All prices</a></div>
-<header class="g">
+<header class="g" style="position:relative"><a class="gs-ring" href="/" aria-label="Gold Souk home"><img src="/logo-ring.svg" alt="" width="56" height="56"></a>
  <div class="wrap hrow">
   <div class="util cap"><a href="#souks">Find a souk</a><a href="#today">Gold prices</a></div>
-  <a class="mark" href="#top" aria-label="Gold Souk home"><span style="position:relative;display:block"><img src="/logo-ring.svg" alt="" aria-hidden="true" width="60" height="60" style="position:absolute;right:calc(100% + clamp(8px,1.2vw,18px));top:50%;transform:translateY(-50%);height:clamp(34px,4.6vw,64px);width:auto"><img src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:clamp(30px,3.6vw,48px);width:auto;max-width:76vw;display:block"></span></a>
+  <a class="mark" href="#top" aria-label="Gold Souk home"><span style="position:relative;display:block"><img src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:clamp(30px,3.6vw,48px);width:auto;max-width:76vw;display:block"></span></a>
   <div class="util r cap"><a href="#verified">Verified dealers</a><a href="#letter">The letter</a></div>
  </div>
  <nav class="cap" aria-label="Main"><a href="/gold-rate-dubai">Dubai gold rate</a><a href="/report/">Gold Report</a><a href="#today">Prices</a><a href="#pieces">Guides</a><a href="#buy-smart">Buy smart</a><a href="#invest">Investing</a><a href="#history">History</a><a href="#mine">Mine to market</a><a href="#future">The future</a><a href="#reserves">Reserves</a><a href="#tax">Tax</a><a href="#records">Records</a><a href="#glossary">Glossary</a><a href="#souks">The souks</a></nav>
