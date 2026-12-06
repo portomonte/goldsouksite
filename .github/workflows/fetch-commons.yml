@@ -1,0 +1,16 @@
+name: Fetch Commons photos
+on:
+  push:
+    paths: ['automation/commons_picks.json', 'automation/fetch_commons.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && python3 automation/fetch_commons.py
+      - run: |
+          git config user.name "GoldSouk"; git config user.email "info@goldsouk.com"
+          git add public/images/cm && git commit -m "Commons photos fetched" && git pull --rebase && git push || echo nothing
