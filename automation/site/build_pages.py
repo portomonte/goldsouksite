@@ -174,21 +174,29 @@ def build_rate(urls):
 HIST_JS = """<script>
 (async()=>{const $=id=>document.getElementById(id);let h=[];try{h=await fetch('/data/prices.json',{cache:'no-store'}).then(r=>r.json())}catch(e){}
 if(!h.length){$('hc').innerHTML='<p class="fine">The daily record begins on 6 December 2026.</p>';return}
-const W=900,H=320,P=40,xs=h.map(x=>x.xau),mn=Math.min(...xs),mx=Math.max(...xs),sp=(mx-mn)||1;
-const X=i=>P+(h.length<2?0.5:i/(h.length-1))*(W-2*P),Y=v=>H-P-(v-mn)/sp*(H-2*P);
-const pts=h.map((x,i)=>`${X(i).toFixed(1)},${Y(x.xau).toFixed(1)}`).join(' ');
-$('hc').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gold spot price, US dollars an ounce, by day"><line x1="${P}" x2="${W-P}" y1="${H-P}" y2="${H-P}" stroke="#e6e2dd"/><polyline fill="none" stroke="#b89a62" stroke-width="2" points="${pts}"/>${h.length<2?`<circle cx="${X(0)}" cy="${Y(xs[0])}" r="4" fill="#b89a62"/>`:''}<text x="${P}" y="${P-14}" font-size="13" fill="#67625c" font-family="Jost">US$${mx.toLocaleString('en-US',{maximumFractionDigits:0})}</text><text x="${P}" y="${H-P+22}" font-size="13" fill="#67625c" font-family="Jost">${h[0].date}</text><text x="${W-P}" text-anchor="end" y="${H-P+22}" font-size="13" fill="#67625c" font-family="Jost">${h[h.length-1].date}</text></svg>`;
-$('ht').innerHTML=h.slice().reverse().map(x=>`<tr><td>${new Date(x.date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</td><td class="num">US$${x.xau.toFixed(2)}</td><td class="num">AED ${(x.xau/31.1035*3.6725*.999).toFixed(2)}</td><td class="num">AED ${(x.xau/31.1035*3.6725*.916).toFixed(2)}</td><td class="num">${x.gbp?'£'+(x.xau*x.gbp).toFixed(0):'–'}</td></tr>`).join('')})();
+const PEG={USD:1,AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845},CS=['USD','AED','EUR','GBP','INR','CNY','HKD','SGD','SAR','QAR','BHD','OMR','PHP','TRY','CHF','JPY','AUD','CAD','ZAR','MYR','IDR','THB','KRW'];
+const rate=(x,c)=>PEG[c]||(x.fx&&x.fx[c])||x[c.toLowerCase()]||null;
+let c='USD';try{c=localStorage.getItem('gs-cur')||'USD'}catch(e){}
+const sel=$('hcur');sel.innerHTML=CS.filter(k=>rate(h[h.length-1],k)).map(k=>`<option${k===c?' selected':''}>${k}</option>`).join('');if(!rate(h[h.length-1],c))c='USD';sel.value=c;
+const draw=()=>{c=sel.value;try{localStorage.setItem('gs-cur',c)}catch(e){}const nf=(v,d)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:['USD','EUR','GBP','JPY'].includes(c)?'symbol':'code',maximumFractionDigits:d}).format(v);
+const rows=h.map(x=>({d:x.date,r:rate(x,c)})).map((o,i)=>({...o,v:o.r?h[i].xau*o.r:null})).filter(o=>o.v);
+const W=900,H=320,P=40,xs=rows.map(o=>o.v),mn=Math.min(...xs),mx=Math.max(...xs),sp=(mx-mn)||1;
+const X=i=>P+(rows.length<2?0.5:i/(rows.length-1))*(W-2*P),Y=v=>H-P-(v-mn)/sp*(H-2*P);
+const pts=rows.map((o,i)=>`${X(i).toFixed(1)},${Y(o.v).toFixed(1)}`).join(' ');
+$('hc').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gold spot price an ounce, by day, in ${c}"><line x1="${P}" x2="${W-P}" y1="${H-P}" y2="${H-P}" stroke="#e6e2dd"/><polyline fill="none" stroke="#b89a62" stroke-width="2" points="${pts}"/>${rows.length<2?`<circle cx="${X(0)}" cy="${Y(xs[0])}" r="4" fill="#b89a62"/>`:''}<text x="${P}" y="${P-14}" font-size="13" fill="#67625c" font-family="Jost">${nf(mx,0)} an ounce</text><text x="${P}" y="${H-P+22}" font-size="13" fill="#67625c" font-family="Jost">${rows[0].d}</text><text x="${W-P}" text-anchor="end" y="${H-P+22}" font-size="13" fill="#67625c" font-family="Jost">${rows[rows.length-1].d}</text></svg>`;
+$('hh').innerHTML=`<tr><th>Date</th><th class="num">Spot, ounce</th><th class="num">24K, gram</th><th class="num">22K, gram</th><th class="num">21K, gram</th></tr>`;
+$('ht').innerHTML=rows.slice().reverse().map(o=>`<tr><td>${new Date(o.d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</td><td class="num">${nf(o.v,2)}</td><td class="num">${nf(o.v/31.1035*.999,2)}</td><td class="num">${nf(o.v/31.1035*.916,2)}</td><td class="num">${nf(o.v/31.1035*.875,2)}</td></tr>`).join('')};
+sel.onchange=draw;draw()})();
 </script>"""
 
 
 def build_history(urls):
-    body = """<div class="hero g"><span class="k cap">Price history</span><h1>The gold price, day by day</h1><p class="lead">The spot price we record each morning at 10:00 Dubai time, with the value per gram of 24 and 22 karat in dirhams.</p></div>
-<main class="g wide"><section><h2>Spot gold, US dollars an ounce</h2><div id="hc"></div></section>
-<section><h2>Daily record</h2><table class="t"><thead><tr><th>Date</th><th class="num">Spot, US$/oz</th><th class="num">24K, AED/g</th><th class="num">22K, AED/g</th><th class="num">Spot, £/oz</th></tr></thead><tbody id="ht"></tbody></table></section>
-<p class="fine src">Source: <a href="https://gold-api.com">gold-api.com</a> spot price, recorded daily from 6 December 2026; pound rate from the European Central Bank via <a href="https://frankfurter.app">Frankfurter</a>. For the long view since 1970, see <a href="/#price-history">the gold price, 1970 to today</a>.</p></main>"""
+    body = """<div class="hero g"><span class="k cap">Price history</span><h1>The gold price, day by day</h1><p class="lead">The spot price we record each morning, Dubai time, with the value per gram of 24, 22 and 21 karat, in the currency you choose.</p><p class="cap" style="margin-top:18px;color:var(--mute)">Currency <select id="hcur" aria-label="Currency" style="font:inherit;padding:2px 4px;border:1px solid var(--line);background:#fff"></select></p></div>
+<main class="g wide"><section><h2>Spot gold, per ounce</h2><div id="hc"></div></section>
+<section><h2>Daily record</h2><table class="t"><thead id="hh"></thead><tbody id="ht"></tbody></table></section>
+<p class="fine src">Spot price recorded daily from 6 December 2026; each day is converted at that day's European Central Bank rate, and Gulf currencies at their fixed pegs. Sources are listed on the <a href="/credits">sources and credits</a> page.</p></main>"""
     open(os.path.join(PUB, 'gold-price-history.html'), 'w').write(page('/gold-price-history', 'Gold price history, day by day · Gold Souk',
-        'The daily gold spot price in US dollars, with 24 and 22 karat per gram in dirhams, recorded every morning from 6 December 2026.', body,
+        'The daily gold spot price with 24, 22 and 21 karat per gram, in US dollars or your own currency, recorded every morning from 6 December 2026.', body,
         current='/gold-price-history', ld=[crumbs(('Gold Souk', '/'), ('Price history', '/gold-price-history'))], scripts=HIST_JS))
     urls.append('/gold-price-history')
 
