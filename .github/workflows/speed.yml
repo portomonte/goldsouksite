@@ -1,0 +1,17 @@
+name: Speed test
+on:
+  push:
+    paths: ['automation/speed.py', 'automation/speed_sites.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 automation/speed.py
+      - run: |
+          git config user.name "GoldSouk"; git config user.email "info@goldsouk.com"
+          git add public/speed && git commit -m "Speed results" && git pull --rebase && git push
