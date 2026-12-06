@@ -1,0 +1,182 @@
+{
+"coins": [
+{
+"id": 36529,
+"url": "https://cdn.pixabay.com/video/2020/04/18/36529-410610235_medium.mp4",
+"dur": 20
+},
+{
+"id": 36528,
+"url": "https://cdn.pixabay.com/video/2020/04/18/36528-410610227_medium.mp4",
+"dur": 28
+},
+{
+"id": 68878,
+"url": "https://cdn.pixabay.com/video/2021/03/24/68878-529867110_medium.mp4",
+"dur": 13
+},
+{
+"id": 12564,
+"url": "https://cdn.pixabay.com/video/2017/10/22/12564-240358890_medium.mp4",
+"dur": 22
+}
+],
+"jewellery": [
+{
+"id": 419,
+"url": "https://cdn.pixabay.com/video/2015/08/12/419-136150040_medium.mp4",
+"dur": 6
+},
+{
+"id": 72966,
+"url": "https://cdn.pixabay.com/video/2021/05/03/72966-546335816_medium.mp4",
+"dur": 18
+},
+{
+"id": 317577,
+"url": "https://cdn.pixabay.com/video/2025/11/23/317577_medium.mp4",
+"dur": 20
+},
+{
+"id": 317800,
+"url": "https://cdn.pixabay.com/video/2025/11/24/317800_medium.mp4",
+"dur": 20
+},
+{
+"id": 266072,
+"url": "https://cdn.pixabay.com/video/2025/03/19/266072_medium.mp4",
+"dur": 6
+},
+{
+"id": 19259,
+"url": "https://cdn.pixabay.com/video/2018/11/10/19259-300109084_medium.mp4",
+"dur": 20
+},
+{
+"id": 19253,
+"url": "https://cdn.pixabay.com/video/2018/11/10/19253-300109077_medium.mp4",
+"dur": 18
+},
+{
+"id": 219228,
+"url": "https://cdn.pixabay.com/video/2024/07/03/219228_medium.mp4",
+"dur": 10
+}
+],
+"mining": [
+{
+"id": 35565,
+"url": "https://cdn.pixabay.com/video/2020/04/09/35565-406021841_medium.mp4",
+"dur": 20
+},
+{
+"id": 26366,
+"url": "https://cdn.pixabay.com/video/2019/08/29/26366-357512459_medium.mp4",
+"dur": 14
+},
+{
+"id": 26368,
+"url": "https://cdn.pixabay.com/video/2019/08/29/26368-357512458_medium.mp4",
+"dur": 12
+},
+{
+"id": 35566,
+"url": "https://cdn.pixabay.com/video/2020/04/09/35566-406021853_medium.mp4",
+"dur": 20
+},
+{
+"id": 26367,
+"url": "https://cdn.pixabay.com/video/2019/08/29/26367-357512455_medium.mp4",
+"dur": 6
+}
+],
+"dubai": [
+{
+"id": 111204,
+"url": "https://cdn.pixabay.com/video/2022/03/18/111204-689949818_medium.mp4",
+"dur": 16
+},
+{
+"id": 31956,
+"url": "https://cdn.pixabay.com/video/2020/02/05/31956-389724705_medium.mp4",
+"dur": 16
+},
+{
+"id": 265261,
+"url": "https://cdn.pixabay.com/video/2025/03/16/265261_medium.mp4",
+"dur": 12
+},
+{
+"id": 163160,
+"url": "https://cdn.pixabay.com/video/2023/05/15/163160-827112938_medium.mp4",
+"dur": 26
+},
+{
+"id": 203951,
+"url": "https://cdn.pixabay.com/video/2024/03/12/203951-922734722_medium.mp4",
+"dur": 10
+},
+{
+"id": 254757,
+"url": "https://cdn.pixabay.com/video/2025/01/26/254757_medium.mp4",
+"dur": 12
+},
+{
+"id": 339596,
+"url": "https://cdn.pixabay.com/video/2026/03/11/339596_medium.mp4",
+"dur": 8
+},
+{
+"id": 254755,
+"url": "https://cdn.pixabay.com/video/2025/01/26/254755_medium.mp4",
+"dur": 12
+},
+{
+"id": 254743,
+"url": "https://cdn.pixabay.com/video/2025/01/26/254743_medium.mp4",
+"dur": 11
+},
+{
+"id": 134607,
+"url": "https://cdn.pixabay.com/video/2022/10/13/134607-760133183_medium.mp4",
+"dur": 7
+},
+{
+"id": 245025,
+"url": "https://cdn.pixabay.com/video/2024/12/05/245025_medium.mp4",
+"dur": 6
+}
+],
+"gold": [
+{
+"id": 3735,
+"url": "https://cdn.pixabay.com/video/2016/07/07/3735-173719892_medium.mp4",
+"dur": 46
+},
+{
+"id": 2265,
+"url": "https://cdn.pixabay.com/video/2016/02/29/2265-157183276_medium.mp4",
+"dur": 10
+},
+{
+"id": 36529,
+"url": "https://cdn.pixabay.com/video/2020/04/18/36529-410610235_medium.mp4",
+"dur": 20
+},
+{
+"id": 68878,
+"url": "https://cdn.pixabay.com/video/2021/03/24/68878-529867110_medium.mp4",
+"dur": 13
+},
+{
+"id": 317577,
+"url": "https://cdn.pixabay.com/video/2025/11/23/317577_medium.mp4",
+"dur": 20
+},
+{
+"id": 72966,
+"url": "https://cdn.pixabay.com/video/2021/05/03/72966-546335816_medium.mp4",
+"dur": 18
+}
+]
+}

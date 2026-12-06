@@ -78,7 +78,15 @@ def build(job):
     body = HOOK + LINE * len(lines)
     total = body + END
     n = max(3, int(body / CUT + 0.999))
-    cs = clips(job['query'], n, tmp, job.get('any')) or clips('gold', n, tmp, ['gold'])
+    lib = json.load(open(os.path.join(ROOT, 'automation', 'clips.json')))
+    pool = [c for p in job.get('pools', ['gold']) for c in lib.get(p, [])]
+    random.shuffle(pool); seen = set(); cs = []
+    for c in pool:
+        if c['id'] in seen: continue
+        seen.add(c['id']); f = os.path.join(tmp, f"c{c['id']}.mp4")
+        try: get(c['url'], f); cs.append((f, c['dur']))
+        except Exception as e: print('clip', c['id'], e)
+        if len(cs) >= n: break
     if not cs: raise SystemExit('no footage')
     while len(cs) < n: cs += cs
     cs = cs[:n]
