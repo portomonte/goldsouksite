@@ -135,6 +135,13 @@ def rules(path, s):
         s = s[:b] + body
         if '/cur.js' not in s:
             s = s.replace('<script src="/season.js" defer></script>', '<script src="/cur.js" defer></script><script src="/season.js" defer></script>')
+    # 9. every value on the site is an indicative valuation, never a quote or an offer (owner's decision, 6 December 2026)
+    if '<footer' in s and 'class="valnote"' not in s:
+        if rel.startswith('ar/'):
+            vn = 'جميع الأسعار والقيم على Gold Souk تقديرية، محسوبة من سعر السوق العالمي. ليست عرضًا للشراء أو البيع، وليست ملزمة، وليست نصيحة مالية. Gold Souk لا يبيع الذهب ولا يشتريه.'
+        else:
+            vn = 'All prices and values on Gold Souk are indicative valuations worked out from the international spot price. They are not binding, not a quote, and not an offer by Gold Souk to buy or sell. Information only, not financial advice. Gold Souk does not buy or sell gold.'
+        s = s.replace('</footer>', f'<p class="valnote" style="margin-top:14px;font-size:12px;opacity:.75;max-width:760px;margin-left:auto;margin-right:auto;line-height:1.5">{vn}</p></footer>', 1)
     return s
 
 
