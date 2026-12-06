@@ -81,7 +81,7 @@ def page(path, title, desc, body, current='', ld=None, extra_head='', scripts=''
 <nav class="top cap" aria-label="Main">{navh}</nav></header>
 {body}
 {letter() if with_letter else ''}
-<footer class="g">© {datetime.date.today().year} goldsouk.com · An independent guide. We do not sell gold, jewellery or watches.<br><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dealers/apply">For dealers</a><a href="/ar/" lang="ar">العربية</a><a href="mailto:info@goldsouk.com">info@goldsouk.com</a><a href="https://www.instagram.com/goldsouk.official/">Instagram</a><a href="https://www.tiktok.com/@goldsouk.official">TikTok</a><a href="https://www.youtube.com/@goldsouk.official">YouTube</a><a href="https://x.com/_GoldSouk">X</a></footer>
+<footer class="g">© {datetime.date.today().year} goldsouk.com · An independent guide. We do not sell gold, jewellery or watches.<br><a href="/about">About</a><a href="/credits">Sources and credits</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dealers/apply">For dealers</a><a href="/ar/" lang="ar">العربية</a><a href="mailto:info@goldsouk.com">info@goldsouk.com</a><a href="https://www.instagram.com/goldsouk.official/">Instagram</a><a href="https://www.tiktok.com/@goldsouk.official">TikTok</a><a href="https://www.youtube.com/@goldsouk.official">YouTube</a><a href="https://x.com/_GoldSouk">X</a></footer>
 {SUBJS}{scripts}
 <script src="/season.js" defer></script>
 </body></html>"""
@@ -233,9 +233,29 @@ def build_reports(urls):
     urls.append('/report/')
 
 
+def build_credits(urls):
+    """Sources and photo credits, gathered in one place (linked from every footer) so the guide itself stays uncluttered."""
+    import re as _re
+    idx = open(os.path.join(PUB, 'index.html')).read()
+    cities = _re.findall(r"\[\s*'([^']+)','[^']*',\[.*?\],\s*'(https?://[^']+)'\]", idx)
+    recs = _re.findall(r"\['[^']*','([^']+)','[^']*','(https?://[^']+)'\]", idx)
+    _m = _re.search(r'const CGAL=(\{.*?\});', idx); used = [g for v in (json.loads(_m.group(1)).values() if _m else []) for g in v]
+    cr = json.load(open(os.path.join(PUB, 'images', 'cm', 'credits.json'))) if os.path.exists(os.path.join(PUB, 'images', 'cm', 'credits.json')) else {}
+    li = lambda a, b: f'<li>{html.escape(a)}: <a href="{html.escape(b)}" rel="nofollow noopener">{html.escape(_re.sub(r"^https?://(www\\.)?", "", b).split("/")[0])}</a></li>'
+    photos = ''.join(f'<li>{html.escape(cr[k]["title"][5:])}, by {html.escape(cr[k]["artist"] or "unknown")}, {html.escape(cr[k]["lic"])}, via <a href="{html.escape(cr[k]["page"])}" rel="nofollow noopener">Wikimedia Commons</a></li>' for k in dict.fromkeys(used) if k in cr)
+    body = ('<div class="hero g"><span class="k cap">Sources and credits</span><h1>Where our facts and photographs come from</h1><p class="lead">Everything on Gold Souk is checked against a published source. We list them here so you can check them too.</p></div>'
+            '<main class="g"><section><h2>Prices</h2><p>Spot prices: gold-api.com. Exchange rates: the European Central Bank via Frankfurter. The UAE dirham at its fixed peg of 3.6725 to the US dollar.</p></section>'
+            '<section><h2>Central bank reserves</h2><p>IMF International Financial Statistics, as compiled by the World Gold Council.</p></section>'
+            f'<section><h2>The souks</h2><ul>{"".join(li(a, b) for a, b in cities)}</ul></section>'
+            f'<section><h2>Records</h2><ul>{"".join(li(a, b) for a, b in recs)}</ul></section>'
+            f'<section><h2>Photographs</h2><p>Most photographs are from contributors on Pixabay, Pexels and Unsplash under their free licences. Photographs of the souks marked below are from Wikimedia Commons and are used under the licence shown.</p><ul>{photos}</ul></section></main>')
+    open(os.path.join(PUB, 'credits.html'), 'w').write(page('/credits', 'Sources and credits · Gold Souk', 'The published sources behind Gold Souk prices, guides and records, and credits for the photographs.', body))
+    urls.append('/credits')
+
+
 def main():
     urls = ['/']
-    build_guides(urls); build_rate(urls); build_history(urls); build_about(urls); build_reports(urls)
+    build_guides(urls); build_rate(urls); build_history(urls); build_about(urls); build_reports(urls); build_credits(urls)
     import build_extra; build_extra.build_legal(urls); build_extra.build_ar(urls)
     today = datetime.date.today().isoformat()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
