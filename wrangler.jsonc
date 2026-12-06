@@ -5,5 +5,5 @@
   "assets": { "directory": "./public", "binding": "ASSETS", "html_handling": "auto-trailing-slash" },
   "kv_namespaces": [{ "binding": "SUBSCRIBERS" }],
   "triggers": { "crons": ["*/15 * * * *"] },
-  "vars": { "ADMIN_TOKEN_SHA256": "cb0fa2210016f14ebdc7898c712bdc69eccc93711e1b35844c5843aa1f641b2c" }
+  "vars": { "ALERT_FROM": "Gold Souk <letter@goldsouk.com>", "NOTIFY_TO": "info@goldsouk.com", "RESEND_SEGMENT_ID": "108f8d95-0ce6-442e-979d-3f568bb2a640", "ADMIN_TOKEN_SHA256": "cb0fa2210016f14ebdc7898c712bdc69eccc93711e1b35844c5843aa1f641b2c" }
 }
