@@ -1,1 +1,1 @@
-{"out": "public/social/test/style-check.mp4", "query": "gold jewelry", "hook": "The number stamped on your gold tells you what you are paying for", "lines": ["999 means 24 karat: 99.9% gold", "916 means 22 karat: 91.6% gold"], "pools": ["jewellery", "coins"]}
+{"out": "public/social/test/style-check.mp4", "query": "gold jewelry", "hook": "The number stamped on your gold tells you what you are paying for", "lines": ["999 means 24 karat: 99.9% gold", "916 means 22 karat: 91.6% gold"], "pools": ["jewellery", "gold"]}

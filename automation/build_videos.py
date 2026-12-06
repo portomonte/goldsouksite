@@ -108,15 +108,17 @@ def build(job):
     draw, t = [], 0.0
     items = [(job['hook'], durs[0], 78, 18)] + [(l, durs[i + 1], 66, 20) for i, l in enumerate(lines)]
     for k, (s, dur, size, wrap) in enumerate(items):
-        tf = textfile(tmp, f't{k}.txt', s, wrap)
-        # no box: white Marcellus with a soft shadow over a gentle noir gradient, fading in and out
+        # no box: each line centred, white Marcellus with a soft shadow over a noir gradient, fading in and out
         fi = f"if(lt(t-{t:.2f},0.35),(t-{t:.2f})/0.35,if(gt(t,{t+dur-0.35:.2f}),({t+dur:.2f}-t)/0.35,1))"
-        draw.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:line_spacing=16:shadowcolor=0x0B0A0A@0.55:shadowx=0:shadowy=3:x=(w-text_w)/2:y=h*0.70-text_h/2:alpha='{fi}':enable='between(t,{t:.2f},{t+dur:.2f})'")
+        ls_ = textwrap.wrap(s, wrap); lh = int(size * 1.28); y0 = int(1920 * 0.72 - lh * len(ls_) / 2)
+        for j, ln in enumerate(ls_):
+            tf = os.path.join(tmp, f't{k}_{j}.txt'); open(tf, 'w').write(ln)
+            draw.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:shadowcolor=0x0B0A0A@0.6:shadowx=0:shadowy=3:x=(w-text_w)/2:y={y0 + j * lh}:alpha='{fi}':enable='between(t,{t:.2f},{t+dur:.2f})'")
         t += dur
     from PIL import Image as _I, ImageDraw as _D
     gpath = os.path.join(tmp, 'grad.png'); gi = _I.new('RGBA', (1080, 1920), (0, 0, 0, 0)); gd = _D.Draw(gi)
-    for yy in range(860, 1920):
-        k = (yy - 860) / 1060; gd.line([(0, yy), (1080, yy)], fill=(11, 10, 10, int(175 * k ** 1.4)))
+    for yy in range(820, 1920):
+        k = min(1, (yy - 820) / 700); gd.line([(0, yy), (1080, yy)], fill=(11, 10, 10, int(205 * k ** 1.2)))
     gi.save(gpath)
     inputs += ['-loop', '1', '-framerate', '30', '-t', str(body), '-i', gpath]
     gidx = len([a for a in inputs if a == '-i']) - 1
