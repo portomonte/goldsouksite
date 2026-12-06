@@ -112,10 +112,10 @@ def rules(path, s):
                 if (t, u) not in found:
                     found.append((t, u))
             top, rest = top.replace(art, '<span class="fine">Source: ${a[4]}</span>'), rest.replace(art, '<span class="fine">Source: ${a[4]}</span>')
-        if found:
-            links = ' · '.join(f'<a href="{u}" rel="nofollow noopener" target="_blank">{t}</a>' for t, u in found)
-            lab = 'المصادر' if rel.startswith('ar/') else 'Sources'
-            rest = rest.replace('</footer>', f'<div class="srcs" style="margin-top:14px;font-size:12px;opacity:.8">{lab}: {links}</div></footer>', 1)
+        # one quiet line in the footer; the full list lives on /credits
+        if '<div class="srcs"' not in rest:
+            lab = 'المصادر والصور' if rel.startswith('ar/') else 'Sources and photo credits'
+            rest = rest.replace('</footer>', f'<div class="srcs" style="margin-top:14px;font-size:12px;opacity:.8"><a href="/credits" style="display:inline">{lab}</a></div></footer>', 1)
         s = top + rest
     # 6. daily reports: any dirham figure is shown in dollars at the fixed peg (exact), "Dubai time" becomes UTC+4
     if rel.startswith('report/') and rel != 'report/index.html':

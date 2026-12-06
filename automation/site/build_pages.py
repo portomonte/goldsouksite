@@ -193,7 +193,7 @@ sel.onchange=draw;draw()})();
 def build_history(urls):
     body = """<div class="hero g"><span class="k cap">Price history</span><h1>The gold price, day by day</h1><p class="lead">The spot price we record each morning, Dubai time, with the value per gram of 24, 22 and 21 karat, in the currency you choose.</p><p class="cap" style="margin-top:18px;color:var(--mute)">Currency <select id="hcur" aria-label="Currency" style="font:inherit;padding:2px 4px;border:1px solid var(--line);background:#fff"></select></p></div>
 <main class="g wide"><section><h2>Spot gold, per ounce</h2><div id="hc"></div></section>
-<section><h2>Daily record</h2><table class="t"><thead id="hh"></thead><tbody id="ht"></tbody></table></section>
+<section><h2>Daily record</h2><div style="overflow-x:auto"><table class="t" style="min-width:520px"><thead id="hh"></thead><tbody id="ht"></tbody></table></div></section>
 <p class="fine src">Spot price recorded daily from 6 December 2026; each day is converted at that day's European Central Bank rate, and Gulf currencies at their fixed pegs. Sources are listed on the <a href="/credits">sources and credits</a> page.</p></main>"""
     open(os.path.join(PUB, 'gold-price-history.html'), 'w').write(page('/gold-price-history', 'Gold price history, day by day · Gold Souk',
         'The daily gold spot price with 24, 22 and 21 karat per gram, in US dollars or your own currency, recorded every morning from 6 December 2026.', body,
