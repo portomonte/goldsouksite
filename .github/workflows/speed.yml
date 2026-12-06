@@ -3,6 +3,10 @@ on:
   push:
     paths: ['automation/speed.py', 'automation/speed_sites.json']
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'Test only URLs containing this text'
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -12,6 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 automation/speed.py
+        env:
+          ONLY: ${{ github.event.inputs.only }}
       - run: |
           git config user.name "GoldSouk"; git config user.email "info@goldsouk.com"
           git add public/speed && git commit -m "Speed results" && git pull --rebase && git push

@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="An independent guide to buying gold, silver, platinum, diamonds and fine watches in the great souks of the world, starting in Dubai.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="images/dubai-souk-1600.webp" imagesrcset="images/dubai-souk-800.webp 800w, images/dubai-souk-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.band{position:relative;height:clamp(280px,46vw,560px);overflow:hidden;margin:0;background:var(--noir)}
 .band img{width:100%;height:100%;object-fit:cover;display:block}
 .band figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(24px,4vw,48px) max(4vw,16px);color:#fff;background:linear-gradient(0deg,rgba(11,10,10,.6),rgba(11,10,10,0));font-family:Marcellus,serif;font-size:clamp(26px,3.4vw,46px);line-height:1.1}
 .band figcaption small{display:block;font:300 13px Jost,sans-serif;letter-spacing:.04em;color:#e9e2d6;margin-top:10px}
-@media(max-width:720px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;gap:2px 22px;padding-bottom:12px}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap}}
+@media(max-width:720px){header nav.cap{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;gap:2px 22px;padding-bottom:12px}nav::-webkit-scrollbar{display:none}header nav.cap a{white-space:nowrap;flex:none}}
 </style>
 </head>
 <body>
 <title>Gold Souk</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE occasion: a jewellery maison's site, structured like Tiffany and Bulgari
    IDEA the house website: promo bar, centred wordmark, campaign carousel, product tiles on a studio backdrop
@@ -231,11 +233,12 @@ footer a:hover{color:#f3eee6}
 
 <section class="car" id="top" aria-label="Featured">
  <div class="slides" id="slides">
-  <div class="slide"><img class="photo" src="images/dubai-souk.jpg" alt="A jeweller's window in the Dubai Gold Souk, filled with gold necklaces" style="object-position:35% 40%"><div class="fade"></div><div class="stext g"><h1>The art of buying gold</h1><p>An independent guide to gold, silver, platinum, diamonds and fine watches, and the great souks where they are traded.</p><a class="btn w" href="#pieces">Discover</a></div></div>
-  <div class="slide"><img class="photo" src="images/bar-rows.jpg" alt="Rows of one-kilo fine gold bars"><div class="fade"></div><div class="stext g"><h2>Gold Souk Verified</h2><p>The checks a dealer must pass: licence, scales, purity and price. No dealer can pay to be listed.</p><a class="btn w" href="#verified">The promise</a></div></div>
-  <div class="slide"><img class="photo" src="images/px-7767575.jpg" alt="Abras crossing Dubai Creek beside the old souk district" loading="lazy"><div class="fade"></div><div class="stext g"><h2>The world's gold souks</h2><p>Dubai, Istanbul, Mumbai, London, Antwerp, Hong Kong and Singapore, and how to buy well in each.</p><a class="btn w" href="#souks">Explore the souks</a></div></div>
+  <div class="slide"><img class="photo" src="images/dubai-souk-1600.webp" srcset="images/dubai-souk-800.webp 800w, images/dubai-souk-1600.webp 1600w" sizes="100vw" alt="A jeweller's window in the Dubai Gold Souk, filled with gold necklaces" fetchpriority="high" decoding="async" style="object-position:35% 40%"><div class="fade"></div><div class="stext g"><h1>The art of buying gold</h1><p>An independent guide to gold, silver, platinum, diamonds and fine watches, and the great souks where they are traded.</p><a class="btn w" href="#pieces">Discover</a></div></div>
+  <div class="slide"><img class="photo" src="images/bar-rows-1600.webp" srcset="images/bar-rows-800.webp 800w, images/bar-rows-1600.webp 1600w" sizes="100vw" alt="Rows of one-kilo fine gold bars" loading="lazy"><div class="fade"></div><div class="stext g"><h2>Gold Souk Verified</h2><p>The checks a dealer must pass: licence, scales, purity and price. No dealer can pay to be listed.</p><a class="btn w" href="#verified">The promise</a></div></div>
+  <div class="slide"><img class="photo" src="images/px-7767575-1600.webp" srcset="images/px-7767575-800.webp 800w, images/px-7767575-1600.webp 1600w" sizes="100vw" alt="Abras crossing Dubai Creek beside the old souk district" loading="lazy"><div class="fade"></div><div class="stext g"><h2>The world's gold souks</h2><p>Dubai, Istanbul, Mumbai, London, Antwerp, Hong Kong and Singapore, and how to buy well in each.</p><a class="btn w" href="#souks">Explore the souks</a></div></div>
  </div>
  <canvas class="sparkle" id="sparkle" aria-hidden="true"></canvas>
+ <canvas class="sparkle" id="season" aria-hidden="true" hidden></canvas>
  <div class="cnav"><button type="button" id="cp" aria-label="Previous slide">‹</button><span id="cc">1 — 3</span><button type="button" id="cn" aria-label="Next slide">›</button></div>
 </section>
 
@@ -248,12 +251,12 @@ footer a:hover{color:#f3eee6}
 
 <section class="g" style="padding-bottom:clamp(56px,7vw,104px)">
  <div class="wrap duo">
-  <a class="tall" href="#souks"><img src="images/dubai-souk.jpg" alt="" style="object-position:30% 50%"><div><h3>Inside the Dubai Gold Souk</h3><p>The lanes, the jewellers and the rhythm of a day in Deira.</p><span class="u cap">Discover</span></div></a>
-  <a class="tall" href="#today"><img src="images/bar-rows.jpg" alt="" style="object-position:60% 50%"><div><h3>The fair-price check</h3><p>Weight, purity and making charge. Know the right price before you ask.</p><span class="u cap">Check a piece</span></div></a>
+  <a class="tall" href="#souks"><img src="images/dubai-souk-800.webp" alt="" loading="lazy" style="object-position:30% 50%"><div><h3>Inside the Dubai Gold Souk</h3><p>The lanes, the jewellers and the rhythm of a day in Deira.</p><span class="u cap">Discover</span></div></a>
+  <a class="tall" href="#today"><img src="images/bar-rows-800.webp" alt="" loading="lazy" style="object-position:60% 50%"><div><h3>The fair-price check</h3><p>Weight, purity and making charge. Know the right price before you ask.</p><span class="u cap">Check a piece</span></div></a>
  </div>
 </section>
 
-<figure class="band"><img src="images/px-217674.jpg" alt="" loading="lazy"><figcaption>The price of gold, today<small>Live spot prices, converted to the gram</small></figcaption></figure>
+<figure class="band"><img src="images/px-217674-1600.webp" srcset="images/px-217674-800.webp 800w, images/px-217674-1600.webp 1600w" sizes="100vw" alt="" loading="lazy"><figcaption>The price of gold, today<small>Live spot prices, converted to the gram</small></figcaption></figure>
 <section class="sec g" id="today" style="border-top:1px solid var(--line)">
  <div class="wrap today">
   <div>
@@ -281,7 +284,7 @@ footer a:hover{color:#f3eee6}
  </div>
 </section>
 
-<figure class="band"><img src="https://images.pexels.com/photos/30557505/pexels-photo-30557505.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="" loading="lazy"><figcaption>Know what you are buying<small>The checks every buyer can make</small></figcaption></figure>
+<figure class="band"><img src="https://images.pexels.com/photos/30557505/pexels-photo-30557505.jpeg?auto=compress&cs=tinysrgb&w=1280" alt="" loading="lazy"><figcaption>Know what you are buying<small>The checks every buyer can make</small></figcaption></figure>
 <section class="sec g" id="fake" style="background:var(--studio)">
  <div class="wrap">
   <div class="head"><h2>How to spot fake gold</h2><p>No single home test proves gold is real, but together these checks catch most fakes. A reputable shop will test a piece in front of you.</p></div>
@@ -338,7 +341,7 @@ footer a:hover{color:#f3eee6}
  </div>
 </section>
 
-<figure class="band"><img src="images/px-1633073.jpg" alt="" loading="lazy"><figcaption>Six thousand years of gold<small>From the first coins to the great souks</small></figcaption></figure>
+<figure class="band"><img src="images/px-1633073-1600.webp" srcset="images/px-1633073-800.webp 800w, images/px-1633073-1600.webp 1600w" sizes="100vw" alt="" loading="lazy"><figcaption>Six thousand years of gold<small>From the first coins to the great souks</small></figcaption></figure>
 <section class="sec g" id="history" style="background:var(--studio)">
  <div class="wrap">
   <div class="head"><h2>Six thousand years of gold</h2><p>Gold was worked into jewellery long before it was money. The story, from the oldest pieces ever found to the souks of today.</p></div>
@@ -371,7 +374,7 @@ footer a:hover{color:#f3eee6}
  </div>
 </section>
 
-<figure class="band"><img src="images/px-3748395.jpg" alt="" loading="lazy"><figcaption>From mine to market<small>How gold is mined, refined and made</small></figcaption></figure>
+<figure class="band"><img src="images/px-3748395-1600.webp" srcset="images/px-3748395-800.webp 800w, images/px-3748395-1600.webp 1600w" sizes="100vw" alt="" loading="lazy"><figcaption>From mine to market<small>How gold is mined, refined and made</small></figcaption></figure>
 <section class="sec g" id="mine">
  <div class="wrap">
   <div class="head"><h2>From mine to market</h2><p>How gold is mined, refined and made, and the questions every buyer should ask about where it came from.</p></div>
@@ -391,7 +394,7 @@ footer a:hover{color:#f3eee6}
  </div>
 </section>
 
-<figure class="band"><img src="images/bar-rows.jpg" alt="" loading="lazy"><figcaption>Who holds the gold<small>The world's official reserves</small></figcaption></figure>
+<figure class="band"><img src="images/bar-rows-1600.webp" srcset="images/bar-rows-800.webp 800w, images/bar-rows-1600.webp 1600w" sizes="100vw" alt="" loading="lazy"><figcaption>Who holds the gold<small>The world's official reserves</small></figcaption></figure>
 <section class="sec g" id="reserves">
  <div class="wrap">
   <div class="head"><h2>Who holds the gold</h2><p>Official gold holdings worldwide total about 36,535 tonnes. The United States alone holds more than twice as much as any other country.</p></div>
@@ -436,7 +439,7 @@ footer a:hover{color:#f3eee6}
  </div>
 </section>
 
-<figure class="band"><img src="images/dubai-souk.jpg" alt="" loading="lazy"><figcaption>The great souks<small>Where the world buys its gold</small></figcaption></figure>
+<figure class="band"><img src="images/dubai-souk-1600.webp" srcset="images/dubai-souk-800.webp 800w, images/dubai-souk-1600.webp 1600w" sizes="100vw" alt="" loading="lazy"><figcaption>The great souks<small>Where the world buys its gold</small></figcaption></figure>
 <section class="sec g" id="souks" style="background:var(--studio)">
  <div class="wrap">
   <div class="head"><h2>The souks and their stories</h2><p>Seven great markets for gold and diamonds: their history, where to go, how to buy and what to know.</p></div>
@@ -519,15 +522,15 @@ document.getElementById('cp').addEventListener('click',()=>go(-1));document.getE
 slides.addEventListener('scroll',()=>{cc.textContent=`${Math.round(slides.scrollLeft/slides.clientWidth)+1} — 3`},{passive:true});
 
 const guides=[
- ['916','Reading a hallmark','The purity stamp on every piece, and what 999, 916, 875 and 750 mean.','','images/px-665722.jpg'],
- ['24 · 22 · 18','Karats explained','How purity changes the colour, strength and value per gram of gold.','','https://images.pexels.com/photos/7314466/pexels-photo-7314466.jpeg?auto=compress&cs=tinysrgb&w=1000'],
- ['AED/g','Making charges','The jeweller’s fee on top of the metal, and where there is room to bargain.','','https://images.pexels.com/photos/30557505/pexels-photo-30557505.jpeg?auto=compress&cs=tinysrgb&w=1000'],
- ['','Gold bars and coins','Buying 24 karat gold to keep rather than to wear.','','images/px-295936.jpg'],
- ['925','Silver and sterling','Fine and sterling silver, their marks, and why the making charge matters more.','','https://images.pexels.com/photos/8442431/pexels-photo-8442431.jpeg?auto=compress&cs=tinysrgb&w=1000'],
- ['950','Platinum and palladium','The white metals: purity marks, weight and how they are priced.','','https://images.pexels.com/photos/265906/pexels-photo-265906.jpeg?auto=compress&cs=tinysrgb&w=1000'],
- ['4C','Diamonds','Cut, colour, clarity and carat, and the lab certificate that should come with them.','diamonds','images/px-4073751.jpg'],
- ['Ref.','Luxury watches','Reference and serial numbers, box and papers, and the grey market.','watches','images/px-1166518.jpg'],
- ['5% VAT','Buying as a visitor','Tax invoices, the tourist VAT refund and taking your purchase home.','','https://images.pexels.com/photos/7679824/pexels-photo-7679824.jpeg?auto=compress&cs=tinysrgb&w=1000']
+ ['916','Reading a hallmark','The purity stamp on every piece, and what 999, 916, 875 and 750 mean.','','images/px-665722-800.webp'],
+ ['24 · 22 · 18','Karats explained','How purity changes the colour, strength and value per gram of gold.','','https://images.pexels.com/photos/7314466/pexels-photo-7314466.jpeg?auto=compress&cs=tinysrgb&w=640'],
+ ['AED/g','Making charges','The jeweller’s fee on top of the metal, and where there is room to bargain.','','https://images.pexels.com/photos/30557505/pexels-photo-30557505.jpeg?auto=compress&cs=tinysrgb&w=640'],
+ ['','Gold bars and coins','Buying 24 karat gold to keep rather than to wear.','','images/px-295936-800.webp'],
+ ['925','Silver and sterling','Fine and sterling silver, their marks, and why the making charge matters more.','','https://images.pexels.com/photos/8442431/pexels-photo-8442431.jpeg?auto=compress&cs=tinysrgb&w=640'],
+ ['950','Platinum and palladium','The white metals: purity marks, weight and how they are priced.','','https://images.pexels.com/photos/265906/pexels-photo-265906.jpeg?auto=compress&cs=tinysrgb&w=640'],
+ ['4C','Diamonds','Cut, colour, clarity and carat, and the lab certificate that should come with them.','diamonds','images/px-4073751-800.webp'],
+ ['Ref.','Luxury watches','Reference and serial numbers, box and papers, and the grey market.','watches','images/px-1166518-800.webp'],
+ ['5% VAT','Buying as a visitor','Tax invoices, the tourist VAT refund and taking your purchase home.','','https://images.pexels.com/photos/7679824/pexels-photo-7679824.jpeg?auto=compress&cs=tinysrgb&w=640']
 
 ];
 document.getElementById('cats').innerHTML=guides.map((g,i)=>`<a class="cat" href="#guide"${g[3]?` id="${g[3]}"`:''}><div class="ph"><img src="${g[4]}" alt="" loading="lazy">${g[0]?`<span class="tag">${g[0]}</span>`:''}</div><span class="k cap">Guide ${String(i+1).padStart(2,'0')}</span><h3>${g[1]}</h3><p>${g[2]}</p><span class="r cap">Read the guide</span></a>`).join('');
@@ -539,13 +542,13 @@ const pieces=[
  ['Coins and bars','24K',(id)=>`<path d="M70 190l20-54h96l20 54z" fill="url(#${id})"/><path d="M90 136h96l-12 30h-72z" fill="#fff1c8" opacity=".45"/><circle cx="214" cy="190" r="40" fill="url(#${id})"/><circle cx="214" cy="190" r="31" fill="none" stroke="#7a5822" stroke-width="1.2"/>`+shadow(150,236,110)],
  ['Bridal sets','22K',(id)=>hang(id,60,240,60,90,26,6)+hang(id,48,252,70,130,32,6)+`<circle cx="150" cy="208" r="16" fill="url(#${id})"/>`+shadow(150,250,100)]
 ];
-const PIECEIMG=['https://images.pexels.com/photos/4889719/pexels-photo-4889719.jpeg?auto=compress&cs=tinysrgb&w=1000', 'https://images.pexels.com/photos/28933800/pexels-photo-28933800.jpeg?auto=compress&cs=tinysrgb&w=1000', 'https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg?auto=compress&cs=tinysrgb&w=1000', 'https://images.pexels.com/photos/12753202/pexels-photo-12753202.jpeg?auto=compress&cs=tinysrgb&w=1000', 'images/px-295936.jpg', 'https://images.pexels.com/photos/7509916/pexels-photo-7509916.jpeg?auto=compress&cs=tinysrgb&w=1000'];
+const PIECEIMG=['https://images.pexels.com/photos/4889719/pexels-photo-4889719.jpeg?auto=compress&cs=tinysrgb&w=640', 'https://images.pexels.com/photos/28933800/pexels-photo-28933800.jpeg?auto=compress&cs=tinysrgb&w=640', 'https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg?auto=compress&cs=tinysrgb&w=640', 'https://images.pexels.com/photos/12753202/pexels-photo-12753202.jpeg?auto=compress&cs=tinysrgb&w=640', 'images/px-295936-800.webp', 'https://images.pexels.com/photos/7509916/pexels-photo-7509916.jpeg?auto=compress&cs=tinysrgb&w=640'];
 const piecesArt=pieces.map((p,i)=>`<a class="cat" href="#today"><div class="ph"><img src="${PIECEIMG[i]}" alt="" loading="lazy"></div><h3>${p[0]}</h3><p>${p[1]} · ${fmt(pg(p[1].slice(0,2),'AED'),'AED')}/g today</p></a>`).join('');
 
 const archArt=`<defs>${G('d')}${velvet('v4','.5','.6')}</defs><rect width="640" height="800" fill="url(#v4)"/>${[0,1,2,3,4].map(i=>{const s=1-i*.16,wd=200*s,h=520*s,b=800-i*40;return `<path d="M${320-wd} ${b}V${b-h+wd}Q${320-wd} ${b-h} 320 ${b-h-40*s}Q${320+wd} ${b-h} ${320+wd} ${b-h+wd}V${b}" fill="none" stroke="url(#d)" stroke-opacity="${1-i*.15}" stroke-width="${1+2*s}"/>`}).join('')}`;
 const scaleArt=`<defs>${G('e')}${velvet('v5','.5','.4')}</defs><rect width="640" height="800" fill="url(#v5)"/><path d="M200 470h240M320 470V200M190 230h260" stroke="url(#e)" stroke-width="3"/><path d="M190 230l-54 120h108zM450 230l-54 120h108z" fill="none" stroke="url(#e)" stroke-width="2"/><path d="M136 350q54 34 108 0M396 350q54 34 108 0" fill="none" stroke="url(#e)" stroke-width="2"/><ellipse cx="190" cy="338" rx="34" ry="10" fill="url(#e)"/><rect x="424" y="324" width="52" height="16" fill="url(#e)"/><circle cx="320" cy="190" r="10" fill="url(#e)"/>`;
 
-const CITYIMG=['images/dubai-souk.jpg', 'images/px-2381617.jpg', 'images/px-5216884.jpg', 'images/px-2254133.jpg', 'https://images.pexels.com/photos/18427946/pexels-photo-18427946.jpeg?auto=compress&cs=tinysrgb&w=800', 'images/px-2677952.jpg', 'https://images.pexels.com/photos/34035027/pexels-photo-34035027.jpeg?auto=compress&cs=tinysrgb&w=800'];
+const CITYIMG=['images/dubai-souk-800.webp', 'images/px-2381617-800.webp', 'images/px-5216884-800.webp', 'images/px-2254133-800.webp', 'https://images.pexels.com/photos/18427946/pexels-photo-18427946.jpeg?auto=compress&cs=tinysrgb&w=800', 'images/px-2677952-800.webp', 'https://images.pexels.com/photos/34035027/pexels-photo-34035027.jpeg?auto=compress&cs=tinysrgb&w=800'];
 const souks=[['Dubai','How creek-side trading in Deira grew into the city of gold.','Read the guide'],['Istanbul','The Grand Bazaar, trading since the fifteenth century.','Read the guide'],['Mumbai','Zaveri Bazaar, old heart of India’s gold and diamond trade.','Read the guide'],['London','Hatton Garden, London’s diamond and jewellery quarter.','Read the guide'],['Antwerp','The diamond district beside Centraal station.','Read the guide'],['Hong Kong','The 999.9 gold counters of Kowloon.','Read the guide'],['Singapore','The goldsmiths of Little India.','Read the guide']];
 const CITIES=[
  ['Dubai','Deira Gold Souk and Gold Souk Extension',['The story','Traders on Dubai Creek built Deira’s gold souk into one of the world’s great gold markets. The Gold Souk Extension opened alongside it in 2022, and in January 2026 Dubai launched the Dubai Gold District, which welcomed shoppers from more than 147 nationalities in 2025.'],['Where to go','The covered lanes of the old Gold Souk in Deira, then the Gold Souk Extension across the road. Cross the Creek by abra from Bur Dubai for the classic arrival.'],['How to buy','More than 300 retailers sell 18, 21, 22 and 24 karat gold at the posted daily rate. The government checks scales and purity. Bargain on the making charge, never the gold rate.'],['Good to know','5% VAT on jewellery; 0% on investment gold of 99% purity or more. Visitors can reclaim VAT on departure through the Tax Refund for Tourists scheme.'],'https://www.mediaoffice.ae/en/news/2026/january/27-01/dubai-gold-district'],
@@ -616,6 +619,22 @@ addEventListener('resize',size);size();requestAnimationFrame(tick)})();
  plist();if(typeof calc==='function')calc();
  const src=document.getElementById('psrc');if(src){src.textContent=`Live spot prices from gold-api.com, ${when} Dubai time: gold US$${SPOT.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce. Dirham at its fixed peg of 3.6725${eurNote}. The value of the metal alone, before any making charge or VAT.`}
 }catch(e){}})();
+
+/* Seasonal touches on the opening carousel. Each season: date window (inclusive, MM-DD) and an effect. */
+(()=>{const SEASONS=[{name:'winter',from:'12-01',to:'01-15',fx:'snow'}];
+const now=new Date(),md=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const inWin=(f,t)=>f<=t?(md>=f&&md<=t):(md>=f||md<=t);
+const q=new URLSearchParams(location.search).get('season');
+const S=q?SEASONS.find(z=>z.name===q):SEASONS.find(z=>inWin(z.from,z.to));
+const c=document.getElementById('season');if(!S||!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+c.hidden=false;c.style.zIndex=3;const x=c.getContext('2d');let W,H,D=Math.min(devicePixelRatio||1,2),fl=[];
+const mk=y0=>({x:Math.random()*W,y:y0??Math.random()*H,r:.8+Math.random()*2.4,v:.25+Math.random()*.6,ph:Math.random()*6.28,w:.3+Math.random()*.6,a:.45+Math.random()*.45});
+const size=()=>{const sl=document.getElementById('slides');c.style.bottom='auto';c.style.height=sl.clientHeight+'px';W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);fl=Array.from({length:Math.round(Math.min(90,W*H/9000))},()=>mk())};
+let on=true,last=0;new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)requestAnimationFrame(tick)}).observe(c);
+const tick=t=>{if(!on)return;const dt=Math.min(50,t-(last||t))/16.7;last=t;x.clearRect(0,0,W,H);
+for(const f of fl){f.y+=f.v*f.r*.55*dt;f.x+=Math.sin(t/1400+f.ph)*f.w*.35*dt;if(f.y>H+4){Object.assign(f,mk(-4))}
+x.shadowColor='rgba(11,10,10,.35)';x.shadowBlur=3;x.fillStyle=`rgba(255,255,255,${f.a})`;x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill()}x.shadowBlur=0;requestAnimationFrame(tick)};
+addEventListener('resize',size);size();requestAnimationFrame(tick)})();
 </script>
 
 </body>

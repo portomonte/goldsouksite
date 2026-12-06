@@ -4,7 +4,11 @@ import json, os, subprocess, statistics, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = os.path.join(ROOT, 'public', 'speed'); os.makedirs(out, exist_ok=True)
 res = {'taken_utc': datetime.datetime.utcnow().isoformat(timespec='minutes'), 'tool': 'Lighthouse (mobile emulation, simulated slow 4G), GitHub Actions runner, median of 3', 'sites': {}}
-for url in json.load(open(os.path.join(ROOT, 'automation', 'speed_sites.json'))):
+ONLY = os.environ.get('ONLY', '')
+prev = os.path.join(out, 'results.json')
+if ONLY and os.path.exists(prev):
+    old = json.load(open(prev)); res['sites'] = old.get('sites', {})
+for url in [u for u in json.load(open(os.path.join(ROOT, 'automation', 'speed_sites.json'))) if ONLY in u]:
     runs = []
     for i in range(3):
         try:
