@@ -120,6 +120,8 @@ def rules(path, s):
     # 6. daily reports: any dirham figure is shown in dollars at the fixed peg (exact), "Dubai time" becomes UTC+4
     if rel.startswith('report/') and rel != 'report/index.html':
         s = re.sub(r'AED ([\d,]+(?:\.\d+)?)', lambda m: '$' + format(float(m.group(1).replace(',', '')) / 3.6725, ',.2f'), s)
+    # 7. the logo reads as a logo: a little larger in the header
+    s = re.sub(r'(src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:)clamp\([^)]*\)', r'\1clamp(34px,4.4vw,58px)', s)
     return s
 
 
