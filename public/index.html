@@ -215,6 +215,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .alert-box{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
 .alert-box h3{font:400 clamp(24px,2.6vw,32px)/1.15 Marcellus,serif;margin:8px 0 10px}
 #alertf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px;align-items:end}
+#sellf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px;align-items:end}#sellf label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}#sellf input,#sellf select{font:300 17px Jost,sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);padding:8px 0;border-radius:0}.sellv{font:400 28px Marcellus,serif;color:var(--ink);text-transform:none;letter-spacing:0}#sellf .amsg{grid-column:1/-1;margin:0;font-size:14px}@media(max-width:720px){#sellf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 #alertf label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 #alertf select,#alertf input[type=number],#alertf input[type=email]{font:300 17px Jost,sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);padding:8px 0;border-radius:0;text-transform:none;letter-spacing:0}
 #alertf .wide{grid-column:1/3}#alertf .tick{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:14px}
@@ -326,6 +327,10 @@ footer a:hover{color:#f3eee6}
     <table><tbody id="lines"></tbody></table>
     <p class="verdict" id="verdict"></p>
    </div>
+  </div>
+  <div class="alert-box" id="sell">
+   <div><p class="cap" style="color:var(--gold-t,#86693A)">Selling old gold?</p><h3>What the gold in it is worth</h3><p style="color:var(--mute)">The value of the metal at today's spot price. A buyer pays less than this: ask for their buy-back rate per gram and compare it with the figure here.</p></div>
+   <form id="sellf" onsubmit="return false"><label>Weight in grams<input name="w" type="number" step="0.01" min="0" value="10" inputmode="decimal"></label><label>Karat<select name="k"><option value="24">24 karat (999)</option><option value="22" selected>22 karat (916)</option><option value="21">21 karat (875)</option><option value="18">18 karat (750)</option></select></label><label><span>Gold value</span><output name="o" class="sellv">–</output></label><p class="amsg" style="color:var(--mute)">Stones, enamel and solder are not gold: a buyer weighs only the gold.</p></form>
   </div>
   <div class="alert-box" id="alerts">
    <div><p class="cap" style="color:var(--gold-t,#86693A)">Price alert</p><h3>Tell me when gold moves</h3><p style="color:var(--mute)">Set your own price. We email you once when it is reached, then the alert ends. Information only, not investment advice.</p></div>
@@ -509,7 +514,7 @@ footer a:hover{color:#f3eee6}
 <section class="sec g news" id="letter">
  <div class="wrap">
   <h2>The Gold Souk letter</h2>
-  <p style="color:var(--mute);margin-top:12px">The gold price, the souk of the week and new verified dealers, every Sunday.</p>
+  <p style="color:var(--mute);margin-top:12px">The gold price, the souk of the week and what is worth knowing before you buy, every Sunday. Subscribe and download our free one-page buyer's checklist.</p>
   <form id="sub"><input id="email" name="email" type="email" required placeholder="Your email address" aria-label="Email address"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn k" type="submit">Subscribe</button></form>
   <p id="thanks" role="status" aria-live="polite" style="margin-top:12px"></p>
   <p style="color:var(--mute);font-size:13px;margin-top:8px">Free, weekly, unsubscribe at any time. We use your email only to send the letter. <a href="/about#privacy">Privacy</a>.</p>
@@ -519,7 +524,7 @@ footer a:hover{color:#f3eee6}
 <footer class="g">
  <div class="wrap">
   <div class="fcols">
-   <div><h4>Gold Souk</h4><a href="/gold-rate-dubai">Dubai gold rate</a><a href="/report/">The Gold Report</a><a href="/gold-price-history">Price history</a><a href="#today">Fair-price check</a><a href="#pieces">The guides</a><a href="/about">About and privacy</a><a href="/credits">Sources and credits</a></div>
+   <div><h4>Gold Souk</h4><a href="/gold-rate-dubai">Dubai gold rate</a><a href="/report/">The Gold Report</a><a href="/gold-price-history">Price history</a><a href="#today">Fair-price check</a><a href="#pieces">The guides</a><a href="/faq">Questions buyers ask</a><a href="/ask">Ask Gold Souk</a><a href="/about">About and privacy</a><a href="/credits">Sources and credits</a></div>
    <div><h4>The souks</h4><a href="#souks">Dubai</a><a href="#souks">Istanbul</a><a href="#souks">Mumbai</a><a href="#souks">London</a><a href="#souks">Hong Kong</a></div>
    <div><h4>Dealers</h4><a href="#verified">Gold Souk Verified</a><a href="#verified">How we test</a><span style="color:#b8ae9f;display:block;padding:3px 0">info@goldsouk.com</span></div>
    <div><h4>Follow @goldsouk</h4><div class="social"><a href="https://www.instagram.com/goldsouk.official/">Instagram</a><a href="https://www.tiktok.com/@goldsouk.official">TikTok</a><a href="https://www.youtube.com/@goldsouk.official">YouTube</a><a href="https://x.com/_GoldSouk">X</a></div></div>
@@ -666,7 +671,8 @@ f.price.addEventListener('input',()=>f.price.dataset.touched=1);f.what.addEventL
 f.addEventListener('submit',async e=>{e.preventDefault();const m=f.querySelector('.amsg'),b=f.querySelector('button');b.disabled=true;const w=f.what.value;
 try{const r=await fetch('/api/alert',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value,dir:f.dir.value,price:+f.price.value,cur,unit:w==='oz'?'oz':'g',karat:w==='oz'?24:+w.slice(0,2),letter:f.letter.checked,website:f.website.value})});const j=await r.json();
 m.textContent=j.ok?`Alert set. We will email ${f.email.value} once ${w==='oz'?'spot gold':w.slice(0,2)+' karat'} goes ${f.dir.value} ${fmt(+f.price.value,cur)}.`:(j.error||'Please try again.');if(j.ok)f.reset()}catch(err){m.textContent='Please try again in a moment.'}b.disabled=false;delete f.price.dataset.touched;sync()})})();
-document.getElementById('sub').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),m=document.getElementById('thanks');b.disabled=true;try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value,website:f.website.value,source:'/'})});const j=await r.json();m.textContent=j.ok?'Thank you. You are on the list for the Gold Souk letter.':(j.error||'Please check the address and try again.');if(j.ok)f.reset()}catch(_){m.textContent='Something went wrong. Please try again in a moment.'}b.disabled=false});
+(()=>{const f=document.getElementById('sellf');if(!f)return;const up=()=>{const w=+f.w.value||0,k=KAR[+f.k.value];f.o.value=w>0?fmt(Math.round(w*SPOT/OZ*k*(FX[cur]||1)*100)/100,cur):'–'};f.addEventListener('input',up);addEventListener('gs-cur',up);setInterval(up,20000);setTimeout(up,1500);up()})();
+document.getElementById('sub').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),m=document.getElementById('thanks');b.disabled=true;try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value,website:f.website.value,source:'/'})});const j=await r.json();if(j.ok){m.innerHTML='Thank you. You are on the list for the Gold Souk letter. <a href="/downloads/gold-souk-buyers-checklist.pdf" download>Download the buyer\'s checklist (PDF)</a>.'}else m.textContent=(j.error||'Please check the address and try again.');if(j.ok)f.reset()}catch(_){m.textContent='Something went wrong. Please try again in a moment.'}b.disabled=false});
 }
 
 (()=>{const c=document.getElementById('sparkle');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const x=c.getContext('2d');let W,H,D=Math.min(devicePixelRatio||1,2),pts=[];

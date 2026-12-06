@@ -81,7 +81,7 @@ def page(path, title, desc, body, current='', ld=None, extra_head='', scripts=''
 <nav class="top cap" aria-label="Main">{navh}</nav></header>
 {body}
 {letter() if with_letter else ''}
-<footer class="g">© {datetime.date.today().year} goldsouk.com · An independent guide. We do not sell gold, jewellery or watches.<br><a href="/fair-price-check">Fair-price check</a><a href="/gold-unit-converter">Unit converter</a><a href="/gold-resale-value">Resale value</a><a href="/is-gold-cheaper-in-dubai">Is it cheaper in Dubai?</a><a href="/dubai-gold-souk-map">Souk map</a><a href="/ask">Ask Gold Souk</a><br><a href="/gold-price-by-year">Gold by year</a><a href="/wedding-gold-budget">Wedding budget</a><a href="/gold-buying-festivals">Festivals 2027</a><a href="/souk-etiquette">Souk etiquette</a><a href="/gold-glossary">Glossary</a><a href="/gold-quiz">Quiz</a><a href="/embed">Gold rate for your site</a><br><a href="/about">About</a><a href="/credits">Sources and credits</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dealers/apply">For dealers</a><a href="/ar/" lang="ar">العربية</a><a href="mailto:info@goldsouk.com">info@goldsouk.com</a><a href="https://www.instagram.com/goldsouk.official/">Instagram</a><a href="https://www.tiktok.com/@goldsouk.official">TikTok</a><a href="https://www.youtube.com/@goldsouk.official">YouTube</a><a href="https://x.com/_GoldSouk">X</a></footer>
+<footer class="g">© {datetime.date.today().year} goldsouk.com · An independent guide. We do not sell gold, jewellery or watches.<br><a href="/fair-price-check">Fair-price check</a><a href="/gold-unit-converter">Unit converter</a><a href="/gold-resale-value">Resale value</a><a href="/is-gold-cheaper-in-dubai">Is it cheaper in Dubai?</a><a href="/dubai-gold-souk-map">Souk map</a><a href="/ask">Ask Gold Souk</a><br><a href="/gold-price-by-year">Gold by year</a><a href="/wedding-gold-budget">Wedding budget</a><a href="/gold-buying-festivals">Festivals 2027</a><a href="/souk-etiquette">Souk etiquette</a><a href="/gold-glossary">Glossary</a><a href="/gold-quiz">Quiz</a><a href="/embed">Gold rate for your site</a><br><a href="/about">About</a><a href="/faq">Questions</a><a href="/ask">Ask Gold Souk</a><a href="/credits">Sources and credits</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dealers/apply">For dealers</a><a href="/ar/" lang="ar">العربية</a><a href="mailto:info@goldsouk.com">info@goldsouk.com</a><a href="https://www.instagram.com/goldsouk.official/">Instagram</a><a href="https://www.tiktok.com/@goldsouk.official">TikTok</a><a href="https://www.youtube.com/@goldsouk.official">YouTube</a><a href="https://x.com/_GoldSouk">X</a></footer>
 {SUBJS}{scripts}
 <script src="/season.js" defer></script>
 </body></html>"""
@@ -269,7 +269,9 @@ def build_links(urls):
              ('/#today', 'Fair-price check', 'Work out what a piece should cost'),
              ('/guides/hallmarks', 'Reading a hallmark', 'What 999, 916, 875 and 750 mean'),
              ('/guides/making-charges', 'Making charges', 'Where there is room to bargain'),
-             ('/#souks', 'The great souks', 'Dubai, Istanbul, Mumbai, London and more')]
+             ('/#souks', 'The great souks', 'Dubai, Istanbul, Mumbai, London and more'),
+             ('/faq', 'Questions buyers ask', 'Short answers on rates, karats, VAT and the souks'),
+             ('/downloads/gold-souk-buyers-checklist.pdf', 'Free buyer\u2019s checklist', 'One page to take to the souk (PDF)')]
     lis = ''.join(f'<a class="lk" href="{u}"><b>{html.escape(t)}</b><span>{html.escape(d)}</span></a>' for u, t, d in items)
     body = ('<style>.lk{display:block;border:1px solid var(--line);padding:18px 20px;margin:12px 0;text-decoration:none;color:var(--ink)}.lk b{display:block;font:400 20px Marcellus,serif}.lk span{color:var(--mute);font-size:14px}.lk:hover{border-color:var(--ink)}</style>'
             '<div class="hero g"><span class="k cap">@goldsouk.official</span><h1>The world’s gold souks, priced and explained</h1><p class="lead">An independent guide. Start here.</p></div>'
@@ -278,9 +280,37 @@ def build_links(urls):
     urls.append('/links')
 
 
+FAQ = [
+ ("What is the gold rate in Dubai today?", "Shops price gold per gram from the international spot price, by karat. Our live page shows 24, 22, 21 and 18 karat per gram in dirhams or your own currency: <a href=\"/gold-rate-dubai\">today's gold rate in Dubai</a>."),
+ ("What do 999, 916, 875 and 750 mean?", "They are purity stamps, in parts per thousand: 999 is 24 karat (99.9% gold), 916 is 22 karat, 875 is 21 karat and 750 is 18 karat. Look for the stamp inside a ring or on the clasp. More in <a href=\"/guides/hallmarks\">reading a hallmark</a>."),
+ ("Which karat is best for jewellery?", "22 and 21 karat are the Gulf favourites for their rich colour. 18 karat is harder, so it suits rings worn every day and pieces set with stones. 24 karat is very soft and is mostly bought as bars and coins. See <a href=\"/guides/karats\">karats explained</a>."),
+ ("What is a making charge?", "The jeweller's fee for the work, added on top of the value of the gold. It is usually quoted per gram or as a fixed amount, and it is where there is room to negotiate. See <a href=\"/guides/making-charges\">making charges</a>."),
+ ("Can you bargain in the Dubai Gold Souk?", "On the making charge, often yes. The gold itself is priced from the day's rate per gram, so ask for the price in three parts (gold, making charge, VAT) and negotiate the making charge."),
+ ("Is there VAT on gold in the UAE?", "Gold jewellery carries 5% VAT. Investment gold of 99% purity or more, such as most bars and many coins, is zero-rated. Ask for an itemised tax invoice either way."),
+ ("Can visitors claim the VAT back?", "The UAE runs a tourist VAT refund scheme at participating shops. Ask before you pay whether the shop takes part and what can be refunded. See our guide to <a href=\"/guides/visitors\">buying as a visitor</a>."),
+ ("How many grams are in a troy ounce and a tola?", "A troy ounce is 31.1035 grams; gold spot prices are quoted per troy ounce. A tola, still used in South Asia and the Gulf, is about 11.66 grams."),
+ ("Where is the Dubai Gold Souk?", "In Deira, close to Dubai Creek. The nearest metro stations are Al Ras and Gold Souq on the Green Line, and the abra boats cross the creek from Bur Dubai."),
+ ("How much is my old gold worth?", "Multiply the weight of the gold, in grams, by today's rate for its karat. Use our <a href=\"/#sell\">gold value calculator</a>, then compare it with the buy-back rate a dealer offers."),
+ ("How do I know the scales are honest?", "Ask to see the piece weighed in grams in front of you, on a scale that reads to at least 0.01 g, and check the reading is zero before the piece goes on."),
+ ("Does Gold Souk sell gold?", "No. Gold Souk is an independent guide. We do not sell gold, jewellery or watches, and no dealer can pay to be listed or verified."),
+]
+
+
+def build_ask(urls):
+    qs = ''.join(f'<details class="qa"><summary>{html.escape(q)}</summary><p>{a}</p></details>' for q, a in FAQ)
+    import re as _re
+    ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _re.sub('<[^>]+>', '', a)}} for q, a in FAQ]},
+          crumbs(('Gold Souk', '/'), ('Questions buyers ask', '/faq'))]
+    body = ('<style>.qa{border-bottom:1px solid var(--line);padding:16px 0}.qa summary{cursor:pointer;font:400 20px Marcellus,serif;list-style:none}.qa summary::-webkit-details-marker{display:none}.qa p{margin:12px 0 0;color:var(--ink)}</style>'
+            '<div class="hero g"><span class="k cap">Questions</span><h1>Questions buyers ask</h1><p class="lead">Short, sourced answers to what people ask us most about buying gold in the souks. Have a question we have not answered? <a href="/ask">Ask Gold Souk</a>.</p></div>'
+            f'<main class="g">{qs}</main>')
+    open(os.path.join(PUB, 'faq.html'), 'w').write(page('/faq', 'Gold buying questions, answered · Gold Souk', 'Gold rates, karats, hallmarks, making charges, VAT and the Dubai Gold Souk: short answers to the questions buyers ask most.', body, current='/faq', ld=ld))
+    urls.append('/faq')
+
+
 def main():
     urls = ['/']
-    build_guides(urls); build_rate(urls); build_history(urls); build_about(urls); build_reports(urls); build_credits(urls); build_links(urls)
+    build_guides(urls); build_rate(urls); build_history(urls); build_about(urls); build_reports(urls); build_credits(urls); build_links(urls); build_ask(urls)
     import build_tools; build_tools.build_all(urls)
     import build_more; build_more.build_all(urls)
     import build_fun; build_fun.build_all(urls)
