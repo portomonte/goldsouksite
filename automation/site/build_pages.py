@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Builds the stand-alone pages of goldsouk.com into public/:
+guides/<slug>.html, gold-rate-dubai.html, gold-price-history.html, about.html,
+report/<date>.html + report/index.html (from automation/reports/*.json), sitemap.xml, robots.txt.
+Run after any content change; GitHub Actions runs it on push and after the daily price update."""
+import json, os, glob, html, datetime
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PUB = os.path.join(ROOT, 'public')
+SITE = 'https://goldsouk.com'
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pages import GUIDES
+
+FONTS = 'https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap'
+CSS = """:root{color-scheme:light;--bg:#fff;--ink:#0b0a0a;--mute:#67625c;--line:#e6e2dd;--studio:#f4f2ef;--gold:#86693a;--ring:#b89a62;--noir:#0b0a0a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0}a{color:inherit}
+.g{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}.cap{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
+header{border-bottom:1px solid var(--line);text-align:center;padding-block:20px 0}
+.mark{font-family:Marcellus,serif;font-size:clamp(24px,2.8vw,32px);letter-spacing:.3em;padding-left:.3em;text-decoration:none}
+nav.top{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;padding-block:12px 14px}nav.top a{text-decoration:none;color:var(--mute)}nav.top a:hover,nav.top a[aria-current]{color:var(--ink)}
+@media(max-width:720px){nav.top{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;gap:4px 22px}nav.top::-webkit-scrollbar{display:none}nav.top a{white-space:nowrap;flex:none}}
+.hero{background:var(--studio);text-align:center;padding-block:clamp(48px,7vw,96px)}
+.fig{font-family:Marcellus,serif;font-size:clamp(56px,8vw,104px);line-height:1;display:block;margin-bottom:18px}
+.hero h1{font-size:clamp(36px,4.6vw,58px)}.k{color:var(--gold);display:block;margin-bottom:12px}
+.lead{max-width:36em;margin:20px auto 0;font-size:19px}
+main{max-width:760px;margin:0 auto;padding-block:clamp(40px,6vw,80px)}main.wide{max-width:1040px}
+section{border-top:1px solid var(--ink);padding-top:16px;margin-bottom:44px}h2{font-size:clamp(26px,2.8vw,32px);margin-bottom:12px}
+p{margin:0 0 14px}.t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:8px 0 14px}
+.t th{text-align:left;font:400 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:8px 12px 8px 0;border-bottom:1px solid var(--ink)}
+.t td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}.t td:first-child{font-family:Marcellus,serif;font-size:19px}
+.num{text-align:right!important}
+div.t .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}div.t .row span:first-child{font-family:Marcellus,serif;font-size:19px}
+.checks{background:var(--studio);padding:clamp(22px,3vw,36px);margin-bottom:44px}.checks h2{margin-bottom:10px}.checks ol{margin:0;padding-left:22px}.checks li{margin-bottom:8px}
+.fine{color:var(--mute);font-size:14px}.src a{color:var(--gold)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:20px}.pn a{text-decoration:none}.pn .n{text-align:right}.pn span{display:block;color:var(--mute)}.pn b{font:400 20px Marcellus,serif}
+.letter{background:var(--studio);text-align:center;padding-block:clamp(40px,6vw,72px)}.letter h2{margin-bottom:8px}
+.letter form{display:flex;gap:8px;max-width:460px;margin:18px auto 0}.letter input[type=email]{flex:1;border:1px solid var(--line);background:#fff;padding:14px;font:inherit}
+.btn{border:1px solid var(--noir);background:var(--noir);color:#fff;padding:14px 22px;font:400 12px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block}
+.hp{position:absolute;left:-9999px}
+footer{background:var(--noir);color:#b8ae9f;padding-block:40px;font-size:14px;text-align:center}footer a{color:#d8cfc2;margin:0 8px}
+select{font:inherit;border:1px solid var(--line);padding:10px;background:#fff}
+.big{font-family:Marcellus,serif;font-size:clamp(48px,7vw,88px);line-height:1;display:block;margin:6px 0 10px}
+.chg{font-size:15px;color:var(--mute)}.up{color:#2f6b3a}.dn{color:#8a2d2d}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-family:Marcellus,serif;font-size:20px}
+svg.chart{width:100%;height:auto;display:block}
+@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .n{text-align:left}.letter form{flex-direction:column}}"""
+
+NAV = [('/gold-rate-dubai', 'Dubai gold rate'), ('/report/', 'Gold Report'), ('/gold-price-history', 'Price history'), ('/#pieces', 'Guides'), ('/#fake', 'Buy smart'), ('/#souks', 'The souks'), ('/about', 'About')]
+
+SUBJS = """<script>
+document.querySelectorAll('form.sub').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button'),m=f.parentNode.querySelector('.msg');b.disabled=true;
+try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value,website:f.website.value,source:location.pathname})});const j=await r.json();
+m.textContent=j.ok?'Thank you. You are on the list for the Gold Souk letter.':(j.error||'Please check the address and try again.');if(j.ok)f.reset()}catch(_){m.textContent='Something went wrong. Please try again in a moment.'}b.disabled=false}));
+</script>"""
+
+
+def letter():
+    return ('<div class="letter g"><h2>The Gold Souk letter</h2><p class="fine">The gold price, the souk of the week and the checks worth knowing. Free, weekly, unsubscribe at any time.</p>'
+            '<form class="sub"><input name="email" type="email" required placeholder="Your email address" aria-label="Email address"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Subscribe</button></form>'
+            '<p class="fine msg" role="status" aria-live="polite" style="margin-top:12px"></p><p class="fine">We use your email only to send the letter. See <a href="/about#privacy">privacy</a>.</p></div>')
+
+
+def page(path, title, desc, body, current='', ld=None, extra_head='', scripts='', with_letter=True):
+    url = SITE + path
+    navh = ''.join(f'<a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in NAV)
+    lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
+    return f"""<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{url}"><meta property="og:type" content="article"><meta property="og:site_name" content="Gold Souk"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/images/dubai-souk-1600.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{FONTS}"></noscript>
+<style>{CSS}</style>{extra_head}{lds}</head><body>
+<header class="g"><a class="mark" href="/">GOLD SOUK</a>
+<nav class="top cap" aria-label="Main">{navh}</nav></header>
+{body}
+{letter() if with_letter else ''}
+<footer class="g">© {datetime.date.today().year} goldsouk.com · An independent guide. We do not sell gold, jewellery or watches.<br><a href="/about">About</a><a href="/about#privacy">Privacy</a><a href="mailto:info@goldsouk.com">info@goldsouk.com</a><a href="https://www.instagram.com/goldsouk.official/">Instagram</a><a href="https://www.tiktok.com/@goldsouk.official">TikTok</a><a href="https://x.com/_GoldSouk">X</a></footer>
+{SUBJS}{scripts}
+</body></html>"""
+
+
+def crumbs(*items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(items)]}
+
+
+KARATS_JS = """<script>
+(async()=>{const OZ=31.1035,K=[[24,.999],[22,.916],[21,.875],[18,.75]];
+try{const d=await fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>r.json());if(!(d.price>0))throw 0;
+const a=d.price/OZ*3.6725;document.getElementById('live').innerHTML=K.map(([k,f])=>`<div class="row"><span>${k} karat</span><span>AED ${(a*f).toFixed(2)} · US$${(d.price/OZ*f).toFixed(2)}</span></div>`).join('');
+document.getElementById('livenote').innerHTML=`Spot gold US$${d.price.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(d.updatedAt).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} Dubai time, from <a href="https://gold-api.com">gold-api.com</a>. Dirham at its fixed peg of 3.6725. See the full <a href="/gold-rate-dubai">Dubai gold rate</a>.`;}
+catch(e){document.getElementById('livenote').innerHTML='Live prices are unavailable just now. See the <a href="/gold-rate-dubai">Dubai gold rate</a>.'}})();
+</script>"""
+
+
+def build_guides(urls):
+    os.makedirs(os.path.join(PUB, 'guides'), exist_ok=True)
+    n = len(GUIDES)
+    for i, g in enumerate(GUIDES):
+        prev = GUIDES[i - 1] if i else None
+        nxt = GUIDES[i + 1] if i + 1 < n else None
+        pn = (f'<a href="/guides/{prev["slug"]}"><span class="cap">Previous</span><b>{prev["title"]}</b></a>' if prev else '<span></span>') + \
+             (f'<a class="n" href="/guides/{nxt["slug"]}"><span class="cap">Next</span><b>{nxt["title"]}</b></a>' if nxt else '<a class="n" href="/#pieces"><span class="cap">All guides</span><b>Back to the guides</b></a>')
+        fig = f'<span class="fig">{g["fig"]}</span>' if g['fig'] else ''
+        checks = ''.join(f'<li>{c}</li>' for c in g['checks'])
+        body = (f'<div class="hero g"><span class="k cap">Guide {i+1:02d} of {n}</span>{fig}<h1>{g["title"]}</h1><p class="lead">{g["desc"]}</p></div>'
+                f'<main class="g">{g["body"]}<div class="checks"><h2>The checks to make</h2><ol>{checks}</ol></div>'
+                f'<p class="fine src">Sources: {g["src"]}. General information as of December 2026, not financial or tax advice. Gold Souk is independent and does not sell gold, jewellery or watches.</p>'
+                f'<nav class="pn" aria-label="More guides">{pn}</nav></main>')
+        path = f'/guides/{g["slug"]}'
+        ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g['title'], "description": g['desc'], "inLanguage": "en-GB",
+               "publisher": {"@type": "Organization", "name": "Gold Souk", "url": SITE}, "mainEntityOfPage": SITE + path, "dateModified": datetime.date.today().isoformat()},
+              crumbs(('Gold Souk', '/'), ('Guides', '/#pieces'), (g['title'], path))]
+        open(os.path.join(PUB, 'guides', g['slug'] + '.html'), 'w').write(
+            page(path, f'{g["title"]} · Gold Souk', g['desc'], body, ld=ld, scripts=KARATS_JS if g.get('live') else ''))
+        urls.append(path)
+
+
+RATE_FAQ = [
+ ('What is the gold rate in Dubai today?', 'The table at the top of this page shows the value of one gram of 24, 22, 21 and 18 karat gold in dirhams, worked out from the live international spot price. It updates every time you open the page.'),
+ ('Is this the price I will pay in the souk?', 'No. It is the value of the metal. Shops post a daily retail rate per karat, which can differ slightly from this figure, and then add a making charge for the workmanship and 5% VAT. Use the rate to check that the gold part of a quote is fair, and bargain on the making charge.'),
+ ('What is a tola?', 'A tola is a traditional unit still used for gold in the Gulf and South Asia. One tola is 11.6638 grams. The 10-tola bar is a common size in Dubai.'),
+ ('Why do 22 and 21 karat cost less per gram than 24 karat?', 'Because they contain less gold: 22 karat is 91.6% gold and 21 karat is 87.5%. The rest is other metals that make the piece harder.'),
+ ('Why is gold good value in Dubai?', 'Hundreds of shops compete side by side, which keeps making charges low, and visitors can reclaim most of the 5% VAT when they leave. See our guide to buying as a visitor.'),
+]
+
+RATE_JS = """<script>
+(async()=>{const OZ=31.1035,PEG=3.6725,TOLA=11.6638,K=[[24,.999],[22,.916],[21,.875],[18,.75]];
+const $=id=>document.getElementById(id);const fmt=(v,c)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,maximumFractionDigits:2}).format(v);
+let spot,rates={USD:1},hist=[];
+try{const [d,fx,h]=await Promise.all([fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>r.json()),fetch('https://api.frankfurter.app/latest?from=USD').then(r=>r.json()).catch(()=>null),fetch('/data/prices.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>[])]);
+if(!(d.price>0))throw 0;spot=d;if(fx&&fx.rates)Object.assign(rates,fx.rates);hist=h||[];
+const g=d.price/OZ*PEG;
+$('big').textContent='AED '+(g*K[0][1]).toFixed(2);
+$('rows').innerHTML=K.map(([k,f])=>`<tr><td>${k} karat</td><td class="num">AED ${(g*f).toFixed(2)}</td><td class="num">AED ${(g*f*10).toFixed(0)}</td><td class="num">AED ${(g*f*TOLA).toFixed(0)}</td></tr>`).join('');
+$('when').innerHTML=`Spot gold US$${d.price.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(d.updatedAt).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} Dubai time, from <a href="https://gold-api.com">gold-api.com</a>. Dirham at its fixed peg of ${PEG}.${fx?` Other currencies from the European Central Bank via Frankfurter, ${fx.date}.`:''}`;
+const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'});
+const past=hist.filter(x=>x.date<today);const ch=(p,lbl)=>{if(!p)return '';const v=(d.price-p.xau)/p.xau*100;return `<span class="${v>=0?'up':'dn'}">${v>=0?'+':''}${v.toFixed(2)}%</span> ${lbl}`};
+const y=past[past.length-1],w=past.find(x=>x.date>=new Date(Date.now()-7*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'}));
+$('chg').innerHTML=[ch(y,'since yesterday'),ch(w&&w!==y?w:null,'over the week')].filter(Boolean).join(' · ')||'Daily history begins on 7 December 2026.';
+const sel=$('cur');const show=()=>{const c=sel.value,r=rates[c]||(c==='AED'?PEG:null);if(!r)return;const usdg=d.price/OZ;
+$('conv').innerHTML=K.map(([k,f])=>`<div class="row"><span>${k} karat</span><span>${fmt(usdg*f*(c==='AED'?PEG:r),c)} a gram</span></div>`).join('')};
+const pref=['INR','PHP','GBP','EUR','USD','CNY','AUD','CAD','SGD','HKD','CHF','JPY','ZAR','TRY','IDR','MYR','THB','KRW','SEK','NOK','DKK','PLN','NZD','BRL','MXN','HUF','CZK','RON','ILS'];
+sel.innerHTML=pref.filter(c=>rates[c]).map(c=>`<option>${c}</option>`).join('');sel.addEventListener('change',show);show();
+}catch(e){$('when').innerHTML='Live prices are unavailable just now. Please try again in a moment.'}})();
+</script>"""
+
+
+def build_rate(urls):
+    faq = ''.join(f'<details><summary>{q}</summary><p style="margin-top:10px">{a}</p></details>' for q, a in RATE_FAQ)
+    body = f"""<div class="hero g"><span class="k cap">Live · per gram</span><h1>Gold rate in Dubai today</h1><p class="cap" style="margin:22px 0 0;color:var(--mute)">24 karat, per gram</p><span class="big" id="big">AED …</span><p class="chg" id="chg"></p><p class="fine" id="when" style="max-width:40em;margin:8px auto 0">Fetching the live price.</p></div>
+<main class="g wide"><section><h2>Gold rate by karat</h2><p>The value of the gold in each purity, before making charges and VAT.</p>
+<table class="t"><thead><tr><th>Karat</th><th class="num">Per gram</th><th class="num">10 grams</th><th class="num">Per tola (11.66 g)</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section><h2>In your home currency</h2><p>For visitors and residents who think in rupees, pesos, pounds or euros.</p><label class="cap" for="cur">Currency </label><select id="cur"></select><div class="t" id="conv" style="margin-top:12px"></div>
+<p class="fine">The Pakistani rupee and the Bangladeshi taka are not published by the European Central Bank, so they are not shown yet.</p></section>
+<div class="checks"><h2>Before you buy</h2><ol><li>Ask the shop for its rate per gram for your karat today and compare it with the table above.</li><li>Ask for weight, gold value, making charge and VAT as separate lines on the invoice.</li><li>Bargain on the making charge, not the gold rate. Our <a href="/guides/making-charges">making-charges guide</a> explains how.</li><li>Check the hallmark. <a href="/guides/hallmarks">How to read it</a>.</li></ol></div>
+<section><h2>Questions</h2>{faq}</section>
+<p class="fine src">This page shows the international spot value of gold, not a shop's selling price. Prices are delayed by up to a minute and are for information only, not financial advice. Gold Souk is independent and does not sell gold. See also the <a href="/gold-price-history">price history</a> and today's <a href="/report/">Gold Report</a>.</p></main>"""
+    ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in RATE_FAQ]},
+          crumbs(('Gold Souk', '/'), ('Dubai gold rate', '/gold-rate-dubai'))]
+    open(os.path.join(PUB, 'gold-rate-dubai.html'), 'w').write(page('/gold-rate-dubai', 'Gold rate in Dubai today: 24K, 22K, 21K and 18K per gram · Gold Souk',
+        'Today’s gold rate in Dubai per gram for 24, 22, 21 and 18 karat in dirhams, with tola prices and conversions to rupees, pesos, pounds and euros. Live, independent, sourced.',
+        body, current='/gold-rate-dubai', ld=ld, scripts=RATE_JS))
+    urls.append('/gold-rate-dubai')
+
+
+HIST_JS = """<script>
+(async()=>{const $=id=>document.getElementById(id);let h=[];try{h=await fetch('/data/prices.json',{cache:'no-store'}).then(r=>r.json())}catch(e){}
+if(!h.length){$('hc').innerHTML='<p class="fine">The daily record begins on 7 December 2026.</p>';return}
+const W=900,H=320,P=40,xs=h.map(x=>x.xau),mn=Math.min(...xs),mx=Math.max(...xs),sp=(mx-mn)||1;
+const X=i=>P+(h.length<2?0.5:i/(h.length-1))*(W-2*P),Y=v=>H-P-(v-mn)/sp*(H-2*P);
+const pts=h.map((x,i)=>`${X(i).toFixed(1)},${Y(x.xau).toFixed(1)}`).join(' ');
+$('hc').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gold spot price, US dollars an ounce, by day"><line x1="${P}" x2="${W-P}" y1="${H-P}" y2="${H-P}" stroke="#e6e2dd"/><polyline fill="none" stroke="#b89a62" stroke-width="2" points="${pts}"/>${h.length<2?`<circle cx="${X(0)}" cy="${Y(xs[0])}" r="4" fill="#b89a62"/>`:''}<text x="${P}" y="${P-14}" font-size="13" fill="#67625c" font-family="Jost">US$${mx.toLocaleString('en-US',{maximumFractionDigits:0})}</text><text x="${P}" y="${H-P+22}" font-size="13" fill="#67625c" font-family="Jost">${h[0].date}</text><text x="${W-P}" text-anchor="end" y="${H-P+22}" font-size="13" fill="#67625c" font-family="Jost">${h[h.length-1].date}</text></svg>`;
+$('ht').innerHTML=h.slice().reverse().map(x=>`<tr><td>${new Date(x.date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</td><td class="num">US$${x.xau.toFixed(2)}</td><td class="num">AED ${(x.xau/31.1035*3.6725*.999).toFixed(2)}</td><td class="num">AED ${(x.xau/31.1035*3.6725*.916).toFixed(2)}</td><td class="num">${x.gbp?'£'+(x.xau*x.gbp).toFixed(0):'–'}</td></tr>`).join('')})();
+</script>"""
+
+
+def build_history(urls):
+    body = """<div class="hero g"><span class="k cap">Price history</span><h1>The gold price, day by day</h1><p class="lead">The spot price we record each morning at 10:00 Dubai time, with the value per gram of 24 and 22 karat in dirhams.</p></div>
+<main class="g wide"><section><h2>Spot gold, US dollars an ounce</h2><div id="hc"></div></section>
+<section><h2>Daily record</h2><table class="t"><thead><tr><th>Date</th><th class="num">Spot, US$/oz</th><th class="num">24K, AED/g</th><th class="num">22K, AED/g</th><th class="num">Spot, £/oz</th></tr></thead><tbody id="ht"></tbody></table></section>
+<p class="fine src">Source: <a href="https://gold-api.com">gold-api.com</a> spot price, recorded daily from 7 December 2026; pound rate from the European Central Bank via <a href="https://frankfurter.app">Frankfurter</a>. For the long view since 1970, see <a href="/#price-history">the gold price, 1970 to today</a>.</p></main>"""
+    open(os.path.join(PUB, 'gold-price-history.html'), 'w').write(page('/gold-price-history', 'Gold price history, day by day · Gold Souk',
+        'The daily gold spot price in US dollars, with 24 and 22 karat per gram in dirhams, recorded every morning from 7 December 2026.', body,
+        current='/gold-price-history', ld=[crumbs(('Gold Souk', '/'), ('Price history', '/gold-price-history'))], scripts=HIST_JS))
+    urls.append('/gold-price-history')
+
+
+def build_about(urls):
+    body = """<div class="hero g"><span class="k cap">About</span><h1>An independent guide</h1><p class="lead">Gold Souk is an independent guide to buying gold in the world’s great gold souks, starting in Dubai. We do not sell gold, jewellery or watches.</p></div>
+<main class="g"><section><h2>Where our prices come from</h2><p>Spot prices come from <a href="https://gold-api.com">gold-api.com</a>. Euro, pound and other exchange rates come from the European Central Bank via Frankfurter. The UAE dirham is shown at its fixed peg of 3.6725 to the US dollar. Every price states its source and the time it was taken. A spot price is the value of the metal, not a shop’s selling price.</p></section>
+<section><h2>Gold Souk Verified</h2><p>A dealer will be described as verified only after passing our published checks: trade licence, calibrated scales, purity testing and fair pricing. No dealer can pay to be verified, to be checked sooner or to keep the mark after failing. No dealer has been verified yet.</p></section>
+<section><h2>How we make money</h2><p>Today we do not. In future we may earn from advertising, sponsorship and affiliate links. When we do, each one will be labelled where you see it, and sponsored content will never appear on price pages, the fair-price check or the buying guides.</p></section>
+<section><h2>Corrections</h2><p>If we get something wrong, tell us at <a href="mailto:info@goldsouk.com">info@goldsouk.com</a>. We correct errors promptly and note the change on the page.</p></section>
+<section id="privacy"><h2>Privacy</h2><p>If you subscribe to the Gold Souk letter we keep your email address, the date you subscribed and the page you subscribed from, and use them only to send the letter. We do not sell or share your address. Every letter has an unsubscribe link, or email <a href="mailto:info@goldsouk.com">info@goldsouk.com</a> to be removed. The site does not use advertising cookies.</p></section></main>"""
+    open(os.path.join(PUB, 'about.html'), 'w').write(page('/about', 'About Gold Souk: independent, sourced, no gold for sale',
+        'How Gold Souk sources its prices, what Gold Souk Verified means, how we will make money and how we handle your data.', body, current='/about'))
+    urls.append('/about')
+
+
+def build_reports(urls):
+    os.makedirs(os.path.join(PUB, 'report'), exist_ok=True)
+    reps = []
+    for f in sorted(glob.glob(os.path.join(ROOT, 'automation', 'reports', '*.json'))):
+        r = json.load(open(f)); reps.append(r)
+        d = datetime.date.fromisoformat(r['date']); nice = f'{d.day} {d.strftime("%B %Y")}'
+        paras = ''.join(f'<p>{p}</p>' for p in r['paragraphs'])
+        figs = ''.join(f'<div class="row"><span>{html.escape(k)}</span><span>{html.escape(v)}</span></div>' for k, v in r.get('figures', []))
+        srcs = ' · '.join(f'<a href="{html.escape(s["url"])}">{html.escape(s["name"])}</a>' for s in r['sources'])
+        body = (f'<div class="hero g"><span class="k cap">The Gold Report · {nice}</span><h1>{html.escape(r["headline"])}</h1><p class="lead">{html.escape(r["summary"])}</p></div>'
+                f'<main class="g">' + (f'<section><h2>The figures</h2><div class="t">{figs}</div><p class="fine">{html.escape(r.get("figures_note",""))}</p></section>' if figs else '') +
+                f'<section><h2>What moved gold</h2>{paras}</section><div class="checks"><h2>For buyers today</h2><p style="margin:0">{r.get("for_buyers","")}</p></div>'
+                f'<p class="fine src">Sources: {srcs}. Information only, not financial advice. Gold Souk is independent and does not sell gold.</p>'
+                f'<nav class="pn"><a href="/report/"><span class="cap">All reports</span><b>The Gold Report</b></a><a class="n" href="/gold-rate-dubai"><span class="cap">Today</span><b>Dubai gold rate</b></a></nav></main>')
+        path = f'/report/{r["date"]}'
+        ld = [{"@context": "https://schema.org", "@type": "NewsArticle", "headline": r['headline'], "description": r['summary'], "datePublished": r['date'], "inLanguage": "en-GB",
+               "publisher": {"@type": "Organization", "name": "Gold Souk", "url": SITE}, "mainEntityOfPage": SITE + path},
+              crumbs(('Gold Souk', '/'), ('Gold Report', '/report/'), (nice, path))]
+        open(os.path.join(PUB, 'report', r['date'] + '.html'), 'w').write(page(path, f'{r["headline"]} · The Gold Report, {nice}', r['summary'], body, current='/report/', ld=ld))
+        urls.append(path)
+    items = ''.join(f'<tr><td><a href="/report/{r["date"]}" style="text-decoration:none">{html.escape(r["headline"])}</a></td><td class="num" style="font-family:Jost;font-size:15px">{datetime.date.fromisoformat(r["date"]).strftime("%-d %b %Y")}</td></tr>' for r in reversed(reps))
+    body = ('<div class="hero g"><span class="k cap">Daily</span><h1>The Gold Report</h1><p class="lead">What moved the gold price, in a few paragraphs, with the figures and the sources. Published each morning, Dubai time.</p></div>'
+            f'<main class="g"><table class="t"><tbody>{items or "<tr><td>The first report is published on 7 December 2026.</td></tr>"}</tbody></table></main>')
+    open(os.path.join(PUB, 'report', 'index.html'), 'w').write(page('/report/', 'The Gold Report: the gold price explained, daily · Gold Souk',
+        'A short daily report on what moved the gold price, with the figures and sources. Independent, published each morning Dubai time.', body, current='/report/'))
+    urls.append('/report/')
+
+
+def main():
+    urls = ['/']
+    build_guides(urls); build_rate(urls); build_history(urls); build_about(urls); build_reports(urls)
+    today = datetime.date.today().isoformat()
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+        f'<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n'
+    open(os.path.join(PUB, 'sitemap.xml'), 'w').write(sm)
+    open(os.path.join(PUB, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /photos-cat/\nDisallow: /speed/\nDisallow: /social/\n\nSitemap: {SITE}/sitemap.xml\n')
+    print(len(urls), 'pages')
+
+
+if __name__ == '__main__':
+    main()
