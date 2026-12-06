@@ -1,18 +1,18 @@
 {
- "taken_utc": "2026-12-06T21:10",
+ "taken_utc": "2026-12-06T21:12",
  "tool": "Lighthouse (mobile emulation, simulated slow 4G), GitHub Actions runner, median of 3",
  "sites": {
   "https://goldsouk.com/": {
-   "perf": 85,
+   "perf": 88,
    "seo": 100,
    "a11y": 99,
    "bp": 96,
-   "fcp": 1.761,
-   "lcp": 2.839,
+   "fcp": 1.768,
+   "lcp": 2.684,
    "tbt": 0,
-   "cls": 0.196,
-   "si": 1.761,
-   "bytes": 907352
+   "cls": 0.106,
+   "si": 1.768,
+   "bytes": 907359
   },
   "https://www.kitco.com/": {
    "perf": 20,
@@ -139,12 +139,12 @@
   [
    "largest-contentful-paint",
    "Largest Contentful Paint",
-   "2.8\u00a0s"
+   "2.7\u00a0s"
   ],
   [
    "cumulative-layout-shift",
    "Cumulative Layout Shift",
-   "0.196"
+   "0.106"
   ],
   [
    "errors-in-console",
@@ -154,17 +154,17 @@
   [
    "mainthread-work-breakdown",
    "Minimize main-thread work",
-   "3.4\u00a0s"
+   "2.6\u00a0s"
   ],
   [
    "largest-contentful-paint-element",
    "Largest Contentful Paint element",
-   "2,840\u00a0ms"
+   "2,680\u00a0ms"
   ],
   [
    "layout-shifts",
    "Avoid large layout shifts",
-   "2 layout shifts found"
+   "3 layout shifts found"
   ],
   [
    "heading-order",
@@ -211,5 +211,68 @@
    "Network dependency tree",
    null
   ]
- ]
+ ],
+ "goldsouk_details": {
+  "layout-shifts": [
+   {
+    "node": "{'type': 'node', 'lhId': 'page-3-P', 'path': '1,HTML,1,BODY,8,SECTION,0,DIV,0,DIV,2,DIV,1,P', 'selector': 'div#slides > div.slide > div.stext > p', 'boundingRect': {'top': 531, 'bottom': 612, 'left': 16, 'right': 396, 'width': 379, 'height': 82}, 'snippet': '<p>', 'nodeLabel': 'An independent guide ",
+    "score": "0.07915604450129762",
+    "subItems": "{'type': 'subitems', 'items': [{'extra': {'type': 'node', 'lhId': 'page-8-IMG', 'path': '1,HTML,1,BODY,7,HEADER,0,A,0,IMG', 'selector': 'body > header.g > a.gs-ring > img', 'boundingRect': {'top': 71, 'bottom': 109, 'left': 358, 'right': 396, 'width': 38, 'height': 38}, 'snippet': '<img src=\"/logo-r"
+   },
+   {
+    "node": "{'type': 'node', 'lhId': 'page-2-DIV', 'path': '1,HTML,1,BODY,8,SECTION,0,DIV,0,DIV,2,DIV', 'selector': 'section#top > div#slides > div.slide > div.stext', 'boundingRect': {'top': 426, 'bottom': 770, 'left': 0, 'right': 412, 'width': 412, 'height': 344}, 'snippet': '<div class=\"stext g\">', 'nodeLabe",
+    "score": "0.02704511027875671",
+    "subItems": "{'type': 'subitems', 'items': [{'extra': {'type': 'node', 'lhId': 'page-8-IMG', 'path': '1,HTML,1,BODY,7,HEADER,0,A,0,IMG', 'selector': 'body > header.g > a.gs-ring > img', 'boundingRect': {'top': 71, 'bottom': 109, 'left': 358, 'right': 396, 'width': 38, 'height': 38}, 'snippet': '<img src=\"/logo-r"
+   },
+   {
+    "node": "{'type': 'node', 'lhId': 'page-1-SPAN', 'path': '1,HTML,1,BODY,7,HEADER,1,DIV,1,A,0,SPAN', 'selector': 'header.g > div.wrap > a.mark > span', 'boundingRect': {'top': 79, 'bottom': 113, 'left': 82, 'right': 330, 'width': 248, 'height': 34}, 'snippet': '<span style=\"position:relative;display:block\">',",
+    "score": "0.0001303055217447711",
+    "subItems": "{'type': 'subitems', 'items': [{'extra': {'type': 'node', 'lhId': 'page-8-IMG', 'path': '1,HTML,1,BODY,7,HEADER,0,A,0,IMG', 'selector': 'body > header.g > a.gs-ring > img', 'boundingRect': {'top': 71, 'bottom': 109, 'left': 358, 'right': 396, 'width': 38, 'height': 38}, 'snippet': '<img src=\"/logo-r"
+   }
+  ],
+  "errors-in-console": [
+   {
+    "source": "javascript",
+    "description": "Access to fetch at 'https://api.frankfurter.app/latest?from=USD' from origin 'https://goldsouk.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "sourceLocation": "{'type': 'source-location', 'url': 'https://goldsouk.com/', 'urlProvider': 'network', 'line': 0, 'column': 0}"
+   },
+   {
+    "source": "network",
+    "description": "Failed to load resource: net::ERR_FAILED",
+    "sourceLocation": "{'type': 'source-location', 'url': 'https://api.frankfurter.app/latest?from=USD', 'urlProvider': 'network', 'line': 0, 'column': 0}"
+   }
+  ],
+  "largest-contentful-paint-element": [
+   {
+    "type": "table",
+    "headings": "[{'key': 'node', 'valueType': 'node', 'label': 'Element'}]",
+    "items": "[{'node': {'type': 'node', 'lhId': 'page-0-IMG', 'path': '1,HTML,1,BODY,8,SECTION,0,DIV,0,DIV,0,IMG', 'selector': 'section#top > div#slides > div.slide > img.photo', 'boundingRect': {'top': 178, 'bottom': 770, 'left': 0, 'right': 412, 'width': 412, 'height': 593}, 'snippet': '<img class=\"photo\" src="
+   },
+   {
+    "type": "table",
+    "headings": "[{'key': 'phase', 'valueType': 'text', 'label': 'Phase'}, {'key': 'percent', 'valueType': 'text', 'label': '% of LCP'}, {'key': 'timing', 'valueType': 'ms', 'label': 'Timing'}]",
+    "items": "[{'phase': 'TTFB', 'timing': 461.349, 'percent': '17%'}, {'phase': 'Load Delay', 'timing': 984.0333467510304, 'percent': '37%'}, {'phase': 'Load Time', 'timing': 659.094912036712, 'percent': '25%'}, {'phase': 'Render Delay', 'timing': 579.8527412122576, 'percent': '22%'}]"
+   }
+  ],
+  "render-blocking-insight": [],
+  "render-blocking-resources": [],
+  "network-dependency-tree-insight": [
+   {
+    "type": "list-section",
+    "value": "{'type': 'network-tree', 'chains': {'C27730E5FA70989A6D44E11F122132DF': {'url': 'https://goldsouk.com/', 'navStartToEndTime': 143, 'transferSize': 41240, 'isLongest': True, 'children': {'2731.82': {'url': 'https://api.frankfurter.app/latest?from=USD', 'navStartToEndTime': 272, 'transferSize': 0, 'is"
+   },
+   {
+    "type": "list-section",
+    "title": "Preconnected origins",
+    "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
+    "value": "{'type': 'table', 'headings': [{'key': 'origin', 'valueType': 'text', 'subItemsHeading': {'key': 'warning'}, 'label': 'Origin'}, {'key': 'source', 'valueType': 'node', 'label': 'Source'}], 'items': [{'origin': 'https://fonts.gstatic.com/', 'source': {'type': 'node', 'lhId': 'page-9-LINK', 'path': '1"
+   },
+   {
+    "type": "list-section",
+    "title": "Preconnect candidates",
+    "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4.",
+    "value": "{'type': 'text', 'value': 'No additional origins are good candidates for preconnecting'}"
+   }
+  ]
+ }
 }
