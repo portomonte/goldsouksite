@@ -248,6 +248,7 @@ def build_credits(urls):
     cities = _re.findall(r"\[\s*'([^']+)','[^']*',\[.*?\],\s*'(https?://[^']+)'\]", idx)
     recs = _re.findall(r"\['[^']*','([^']+)','[^']*','(https?://[^']+)'\]", idx)
     _m = _re.search(r'const CGAL=(\{.*?\});', idx); used = [g for v in (json.loads(_m.group(1)).values() if _m else []) for g in v]
+    used += [m for m in _re.findall(r'cm/([a-z]+-\d+)', idx) if m not in used]
     cr = json.load(open(os.path.join(PUB, 'images', 'cm', 'credits.json'))) if os.path.exists(os.path.join(PUB, 'images', 'cm', 'credits.json')) else {}
     li = lambda a, b: f'<li>{html.escape(a)}: <a href="{html.escape(b)}" rel="nofollow noopener">{html.escape(_re.sub(r"^https?://(www\\.)?", "", b).split("/")[0])}</a></li>'
     photos = ''.join(f'<li>{html.escape(cr[k]["title"][5:])}, by {html.escape(cr[k]["artist"] or "unknown")}, {html.escape(cr[k]["lic"])}, via <a href="{html.escape(cr[k]["page"])}" rel="nofollow noopener">Wikimedia Commons</a></li>' for k in dict.fromkeys(used) if k in cr)
@@ -256,7 +257,7 @@ def build_credits(urls):
             '<section><h2>Central bank reserves</h2><p>IMF International Financial Statistics, as compiled by the World Gold Council.</p></section>'
             f'<section><h2>The souks</h2><ul>{"".join(li(a, b) for a, b in cities)}</ul></section>'
             f'<section><h2>Records</h2><ul>{"".join(li(a, b) for a, b in recs)}</ul></section>'
-            f'<section><h2>Photographs</h2><p>Most photographs are from contributors on Pixabay, Pexels and Unsplash under their free licences. Photographs of the souks marked below are from Wikimedia Commons and are used under the licence shown.</p><ul>{photos}</ul></section></main>')
+            f'<section><h2>Photographs</h2><p>Most photographs are from contributors on Pixabay, Pexels and Unsplash under their free licences. Photographs marked below are from Wikimedia Commons and are used under the licence shown.</p><ul>{photos}</ul></section></main>')
     open(os.path.join(PUB, 'credits.html'), 'w').write(page('/credits', 'Sources and credits · Gold Souk', 'The published sources behind Gold Souk prices, guides and records, and credits for the photographs.', body))
     urls.append('/credits')
 
