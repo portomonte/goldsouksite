@@ -1,18 +1,18 @@
 {
- "taken_utc": "2026-12-06T17:05",
+ "taken_utc": "2026-12-06T17:25",
  "tool": "Lighthouse (mobile emulation, simulated slow 4G), GitHub Actions runner, median of 3",
  "sites": {
   "https://goldsouk.com/": {
-   "perf": 71,
+   "perf": 96,
    "seo": 100,
    "a11y": 99,
-   "bp": 96,
-   "fcp": 2.711,
-   "lcp": 8.496,
+   "bp": 75,
+   "fcp": 1.941,
+   "lcp": 2.566,
    "tbt": 0,
-   "cls": 0.031,
-   "si": 2.711,
-   "bytes": 1669903
+   "cls": 0.032,
+   "si": 1.941,
+   "bytes": 553608
   },
   "https://www.kitco.com/": {
    "perf": 20,
@@ -139,12 +139,12 @@
   [
    "first-contentful-paint",
    "First Contentful Paint",
-   "2.6\u00a0s"
+   "2.0\u00a0s"
   ],
   [
    "largest-contentful-paint",
    "Largest Contentful Paint",
-   "8.5\u00a0s"
+   "2.6\u00a0s"
   ],
   [
    "errors-in-console",
@@ -152,14 +152,19 @@
    null
   ],
   [
-   "interactive",
-   "Time to Interactive",
-   "8.7\u00a0s"
+   "third-party-cookies",
+   "Uses third-party cookies",
+   "1 cookie found"
+  ],
+  [
+   "mainthread-work-breakdown",
+   "Minimize main-thread work",
+   "2.4\u00a0s"
   ],
   [
    "largest-contentful-paint-element",
    "Largest Contentful Paint element",
-   "8,500\u00a0ms"
+   "2,570\u00a0ms"
   ],
   [
    "heading-order",
@@ -172,24 +177,9 @@
    "1 resource found"
   ],
   [
-   "offscreen-images",
-   "Defer offscreen images",
-   "Est savings of 312\u00a0KiB"
-  ],
-  [
-   "render-blocking-resources",
-   "Eliminate render-blocking resources",
-   "Est savings of 910\u00a0ms"
-  ],
-  [
-   "modern-image-formats",
-   "Serve images in next-gen formats",
-   "Est savings of 278\u00a0KiB"
-  ],
-  [
    "uses-responsive-images",
    "Properly size images",
-   "Est savings of 988\u00a0KiB"
+   "Est savings of 87\u00a0KiB"
   ],
   [
    "legacy-javascript",
@@ -199,7 +189,12 @@
   [
    "dom-size",
    "Avoid an excessive DOM size",
-   "1,214 elements"
+   "1,216 elements"
+  ],
+  [
+   "inspector-issues",
+   "Issues were logged in the `Issues` panel in Chrome Devtools",
+   null
   ],
   [
    "cache-insight",
@@ -214,22 +209,12 @@
   [
    "image-delivery-insight",
    "Improve image delivery",
-   "Est savings of 295\u00a0KiB"
-  ],
-  [
-   "lcp-discovery-insight",
-   "LCP request discovery",
-   null
+   "Est savings of 198\u00a0KiB"
   ],
   [
    "network-dependency-tree-insight",
    "Network dependency tree",
    null
-  ],
-  [
-   "render-blocking-insight",
-   "Render blocking requests",
-   "Est savings of 910\u00a0ms"
   ]
  ]
 }
