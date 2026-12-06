@@ -43,6 +43,7 @@ select{font:inherit;border:1px solid var(--line);padding:10px;background:#fff}
 .chg{font-size:15px;color:var(--mute)}.up{color:#2f6b3a}.dn{color:#8a2d2d}
 details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-family:Marcellus,serif;font-size:20px}
 svg.chart{width:100%;height:auto;display:block}
+@keyframes tick{0%{background:rgba(184,154,98,.35)}100%{background:transparent}}.tick{animation:tick 1.6s ease-out}
 @media(max-width:600px){.pn{grid-template-columns:1fr}.pn .n{text-align:left}.letter form{flex-direction:column}}"""
 
 NAV = [('/gold-rate-dubai', 'Dubai gold rate'), ('/report/', 'Gold Report'), ('/gold-price-history', 'Price history'), ('/#pieces', 'Guides'), ('/#fake', 'Buy smart'), ('/#souks', 'The souks'), ('/about', 'About')]
@@ -71,7 +72,7 @@ def page(path, title, desc, body, current='', ld=None, extra_head='', scripts=''
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 <style>{CSS}</style>{extra_head}{lds}</head><body>
-<header class="g"><a class="mark" href="/">GOLD SOUK</a>
+<header class="g"><a class="mark" href="/" aria-label="Gold Souk home"><img src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:clamp(24px,2.8vw,32px);width:auto;display:inline-block"></a>
 <nav class="top cap" aria-label="Main">{navh}</nav></header>
 {body}
 {letter() if with_letter else ''}
@@ -125,7 +126,7 @@ RATE_FAQ = [
 ]
 
 RATE_JS = """<script>
-(async()=>{const OZ=31.1035,PEG=3.6725,TOLA=11.6638,K=[[24,.999],[22,.916],[21,.875],[18,.75]];
+const RUN=async()=>{const OZ=31.1035,PEG=3.6725,TOLA=11.6638,K=[[24,.999],[22,.916],[21,.875],[18,.75]];
 const $=id=>document.getElementById(id);const fmt=(v,c)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,maximumFractionDigits:2}).format(v);
 let spot,rates={USD:1},hist=[];
 try{const [d,fx,h]=await Promise.all([fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>r.json()),fetch('https://api.frankfurter.app/latest?from=USD').then(r=>r.json()).catch(()=>null),fetch('/data/prices.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>[])]);
@@ -142,7 +143,7 @@ const sel=$('cur');const show=()=>{const c=sel.value,r=rates[c]||(c==='AED'?PEG:
 $('conv').innerHTML=K.map(([k,f])=>`<div class="row"><span>${k} karat</span><span>${fmt(usdg*f*(c==='AED'?PEG:r),c)} a gram</span></div>`).join('')};
 const pref=['INR','PHP','GBP','EUR','USD','CNY','AUD','CAD','SGD','HKD','CHF','JPY','ZAR','TRY','IDR','MYR','THB','KRW','SEK','NOK','DKK','PLN','NZD','BRL','MXN','HUF','CZK','RON','ILS'];
 sel.innerHTML=pref.filter(c=>rates[c]).map(c=>`<option>${c}</option>`).join('');sel.addEventListener('change',show);show();
-}catch(e){$('when').innerHTML='Live prices are unavailable just now. Please try again in a moment.'}})();
+}catch(e){if(!spot)$('when').innerHTML='Live prices are unavailable just now. Please try again in a moment.'}};let prevBig='';const go=async()=>{const sel=document.getElementById('cur'),keep=sel&&sel.value;await RUN();if(keep&&sel.querySelector(`option[value=${keep}]`)){sel.value=keep;sel.dispatchEvent(new Event('change'))}const b=document.getElementById('big');if(prevBig&&prevBig!==b.textContent){b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}prevBig=b.textContent};go();setInterval(()=>{if(!document.hidden)go()},20000);
 </script>"""
 
 
@@ -155,7 +156,7 @@ def build_rate(urls):
 <p class="fine">The Pakistani rupee and the Bangladeshi taka are not published by the European Central Bank, so they are not shown yet.</p></section>
 <div class="checks"><h2>Before you buy</h2><ol><li>Ask the shop for its rate per gram for your karat today and compare it with the table above.</li><li>Ask for weight, gold value, making charge and VAT as separate lines on the invoice.</li><li>Bargain on the making charge, not the gold rate. Our <a href="/guides/making-charges">making-charges guide</a> explains how.</li><li>Check the hallmark. <a href="/guides/hallmarks">How to read it</a>.</li></ol></div>
 <section><h2>Questions</h2>{faq}</section>
-<p class="fine src">This page shows the international spot value of gold, not a shop's selling price. Prices are delayed by up to a minute and are for information only, not financial advice. Gold Souk is independent and does not sell gold. See also the <a href="/gold-price-history">price history</a> and today's <a href="/report/">Gold Report</a>.</p></main>"""
+<p class="fine src">This page shows the international spot value of gold, not a shop's selling price. Prices refresh every 20 seconds while the page is open and are for information only, not financial advice. Gold Souk is independent and does not sell gold. See also the <a href="/gold-price-history">price history</a> and today's <a href="/report/">Gold Report</a>.</p></main>"""
     ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in RATE_FAQ]},
           crumbs(('Gold Souk', '/'), ('Dubai gold rate', '/gold-rate-dubai'))]
     open(os.path.join(PUB, 'gold-rate-dubai.html'), 'w').write(page('/gold-rate-dubai', 'Gold rate in Dubai today: 24K, 22K, 21K and 18K per gram · Gold Souk',

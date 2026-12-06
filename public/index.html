@@ -69,6 +69,7 @@ nav a:hover{border-color:var(--ink)}
 .frost{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:2;opacity:0;transition:opacity 2.4s ease}
 .frost.on{opacity:1}
 .frost svg{width:100%;height:100%;display:block}
+@keyframes tick{0%{background:rgba(184,154,98,.35)}100%{background:transparent}}.tick{animation:tick 1.6s ease-out}
 .slide.ink .fade{display:none}.slide.ink .stext h2{color:var(--noir);text-shadow:none}.slide.ink .stext p{color:#67625C;text-shadow:none}.slide.ink .btn.w{background:var(--noir);color:#fff;border-color:var(--noir)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 32px;text-decoration:none;font:400 12px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border:1px solid currentColor;background:none;color:inherit}
 .btn.w{background:#f3eee6;color:#111010;border-color:#f3eee6}
@@ -229,7 +230,7 @@ footer a:hover{color:#f3eee6}
 <header class="g">
  <div class="wrap hrow">
   <div class="util cap"><a href="#souks">Find a souk</a><a href="#today">Gold prices</a></div>
-  <a class="mark" href="#top" aria-label="Gold Souk home"><span>GOLD SOUK</span></a>
+  <a class="mark" href="#top" aria-label="Gold Souk home"><img src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:clamp(26px,3vw,36px);width:auto;display:block"></a>
   <div class="util r cap"><a href="#verified">Verified dealers</a><a href="#letter">The letter</a></div>
  </div>
  <nav class="cap" aria-label="Main"><a href="/gold-rate-dubai">Dubai gold rate</a><a href="/report/">Gold Report</a><a href="#today">Prices</a><a href="#pieces">Guides</a><a href="#fake">Buy smart</a><a href="#invest">Investing</a><a href="#history">History</a><a href="#mine">Mine to market</a><a href="#future">The future</a><a href="#reserves">Reserves</a><a href="#tax">Tax</a><a href="#records">Records</a><a href="#glossary">Glossary</a><a href="#souks">The souks</a></nav>
@@ -642,7 +643,7 @@ let on=true;new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)requestAni
 const tick=t=>{if(!on)return;x.clearRect(0,0,W,H);for(const q of pts){const a=Math.pow(Math.max(0,Math.sin(t/1000*q.s+q.p)),3);if(a>.02)star(q.x,q.y,q.r*(.5+a*.5),a,q.g)}requestAnimationFrame(tick)};
 addEventListener('resize',size);size();requestAnimationFrame(tick)})();
 
-(async()=>{try{
+const LIVE=async()=>{try{
  const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
  const [au,ag,pt,pd]=await Promise.all(['XAU','XAG','XPT','XPD'].map(s=>get('https://api.gold-api.com/price/'+s)));
  if(!(au&&au.price>0))return;
@@ -653,7 +654,10 @@ addEventListener('resize',size);size();requestAnimationFrame(tick)})();
  document.getElementById('pag').textContent=fmt(mg('ag',.999,'AED'),'AED');document.getElementById('ppt').textContent=fmt(mg('pt',.95,'AED'),'AED');
  plist();if(typeof calc==='function')calc();
  const src=document.getElementById('psrc');if(src){src.textContent=`Live spot prices from gold-api.com, ${when} Dubai time: gold US$${SPOT.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce. Dirham at its fixed peg of 3.6725${eurNote}. The value of the metal alone, before any making charge or VAT.`}
-}catch(e){}})();
+}catch(e){}};
+const flashIds=['p24','p22','pag','ppt'];let lastVals={};
+const liveTick=async()=>{await LIVE();flashIds.forEach(id=>{const el=document.getElementById(id);if(!el)return;const v=el.textContent;if(lastVals[id]&&lastVals[id]!==v){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick')}lastVals[id]=v})};
+liveTick();setInterval(()=>{if(!document.hidden)liveTick()},20000);
 
 /* Seasonal touches on the opening carousel. Each season: date window (inclusive, MM-DD) and an effect. */
 (()=>{const SEASONS=[{name:'winter',from:'12-01',to:'01-15',fx:'snow'}];
