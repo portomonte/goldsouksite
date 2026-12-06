@@ -29,15 +29,15 @@ BAD = {'beer','drink','liquid','abstract','background','particles','particle','g
 def clips(query, n, tmp, anyof=None):
     anyof = [a.lower() for a in (anyof or query.split())]
     hits = []
-    for page in (1, 2):
-        q = urllib.parse.urlencode({'key': KEY, 'q': query, 'per_page': 100, 'page': page, 'safesearch': 'true', 'order': 'popular'})
+    for qq, page in [(query, 1), (query, 2), ('gold bullion', 1), ('gold ingot', 1), ('gold jewellery', 1), ('gold bar', 1)]:
+        q = urllib.parse.urlencode({'key': KEY, 'q': qq, 'per_page': 100, 'page': page, 'safesearch': 'true', 'order': 'popular', 'video_type': 'film'})
         try: hits += json.loads(get('https://pixabay.com/api/videos/?' + q)).get('hits', [])
         except Exception as e: print('search', e); break
     def ok(h):
         tags = {t.strip().lower() for t in h.get('tags', '').split(',')}
         words = set(' '.join(tags).split())
-        return h.get('duration', 0) >= 5 and 'gold' in words and any(a in words for a in anyof) and not (words & BAD)
-    hits = [h for h in hits if ok(h)]
+        return h.get('type', 'film') == 'film' and h.get('duration', 0) >= 5 and 'gold' in words and any(a in words for a in anyof) and not (words & BAD)
+    seen = set(); hits = [h for h in hits if ok(h) and not (h['id'] in seen or seen.add(h['id']))]
     print(query, 'usable clips', len(hits))
     random.shuffle(hits)
     out = []
