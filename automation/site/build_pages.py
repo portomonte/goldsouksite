@@ -81,7 +81,7 @@ def page(path, title, desc, body, current='', ld=None, extra_head='', scripts=''
 <nav class="top cap" aria-label="Main">{navh}</nav></header>
 {body}
 {letter() if with_letter else ''}
-<footer class="g">© {datetime.date.today().year} goldsouk.com · An independent guide. We do not sell gold, jewellery or watches.<br><a href="/fair-price-check">Fair-price check</a><a href="/gold-unit-converter">Unit converter</a><a href="/gold-resale-value">Resale value</a><a href="/is-gold-cheaper-in-dubai">Is it cheaper in Dubai?</a><a href="/dubai-gold-souk-map">Souk map</a><a href="/ask">Ask Gold Souk</a><br><a href="/about">About</a><a href="/credits">Sources and credits</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dealers/apply">For dealers</a><a href="/ar/" lang="ar">العربية</a><a href="mailto:info@goldsouk.com">info@goldsouk.com</a><a href="https://www.instagram.com/goldsouk.official/">Instagram</a><a href="https://www.tiktok.com/@goldsouk.official">TikTok</a><a href="https://www.youtube.com/@goldsouk.official">YouTube</a><a href="https://x.com/_GoldSouk">X</a></footer>
+<footer class="g">© {datetime.date.today().year} goldsouk.com · An independent guide. We do not sell gold, jewellery or watches.<br><a href="/fair-price-check">Fair-price check</a><a href="/gold-unit-converter">Unit converter</a><a href="/gold-resale-value">Resale value</a><a href="/is-gold-cheaper-in-dubai">Is it cheaper in Dubai?</a><a href="/dubai-gold-souk-map">Souk map</a><a href="/ask">Ask Gold Souk</a><br><a href="/gold-price-by-year">Gold by year</a><a href="/wedding-gold-budget">Wedding budget</a><a href="/gold-buying-festivals">Festivals 2027</a><a href="/souk-etiquette">Souk etiquette</a><a href="/gold-glossary">Glossary</a><a href="/gold-quiz">Quiz</a><a href="/embed">Gold rate for your site</a><br><a href="/about">About</a><a href="/credits">Sources and credits</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dealers/apply">For dealers</a><a href="/ar/" lang="ar">العربية</a><a href="mailto:info@goldsouk.com">info@goldsouk.com</a><a href="https://www.instagram.com/goldsouk.official/">Instagram</a><a href="https://www.tiktok.com/@goldsouk.official">TikTok</a><a href="https://www.youtube.com/@goldsouk.official">YouTube</a><a href="https://x.com/_GoldSouk">X</a></footer>
 {SUBJS}{scripts}
 <script src="/season.js" defer></script>
 </body></html>"""
@@ -258,6 +258,7 @@ def main():
     build_guides(urls); build_rate(urls); build_history(urls); build_about(urls); build_reports(urls); build_credits(urls)
     import build_tools; build_tools.build_all(urls)
     import build_more; build_more.build_all(urls)
+    import build_fun; build_fun.build_all(urls)
     import build_extra; build_extra.build_legal(urls); build_extra.build_ar(urls)
     today = datetime.date.today().isoformat()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
