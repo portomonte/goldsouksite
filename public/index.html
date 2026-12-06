@@ -93,6 +93,7 @@ nav a:hover{border-color:var(--ink)}
 .cat .ph{aspect-ratio:3/2;background:var(--studio);position:relative;overflow:hidden;display:grid;place-items:center;border-top:1px solid var(--ink)}
 .cat .fig{font-family:Marcellus,serif;font-size:clamp(40px,4.6vw,64px);letter-spacing:.04em;white-space:nowrap}
 .cat .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.cat .ph img{opacity:0;transition:opacity 1.8s ease,transform .8s ease}.cat .ph img.on{opacity:1}
 .cat:hover .ph img{transform:scale(1.03)}
 .cat .tag{position:absolute;left:0;bottom:0;background:var(--bg);font-family:Marcellus,serif;font-size:15px;letter-spacing:.06em;padding:7px 12px}
 .cat .k{display:block;margin-top:16px;color:var(--gold)}
@@ -567,18 +568,19 @@ new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(car);setInterval(
 
 const GSLUG=["hallmarks", "karats", "making-charges", "bars-and-coins", "silver", "platinum", "diamonds", "watches", "visitors"];
 const guides=[
- ['916','Reading a hallmark','The purity stamp on every piece, and what 999, 916, 875 and 750 mean.','','images/px-665722-800.webp'],
- ['24 · 22 · 18','Karats explained','How purity changes the colour, strength and value per gram of gold.','','https://images.pexels.com/photos/7314466/pexels-photo-7314466.jpeg?auto=compress&cs=tinysrgb&w=640'],
- ['AED/g','Making charges','The jeweller’s fee on top of the metal, and where there is room to bargain.','','https://images.pexels.com/photos/30557505/pexels-photo-30557505.jpeg?auto=compress&cs=tinysrgb&w=640'],
- ['','Gold bars and coins','Buying 24 karat gold to keep rather than to wear.','','images/px-295936-800.webp'],
- ['925','Silver and sterling','Fine and sterling silver, their marks, and why the making charge matters more.','','https://images.pexels.com/photos/8442431/pexels-photo-8442431.jpeg?auto=compress&cs=tinysrgb&w=640'],
- ['950','Platinum and palladium','The white metals: purity marks, weight and how they are priced.','','https://images.pexels.com/photos/265906/pexels-photo-265906.jpeg?auto=compress&cs=tinysrgb&w=640'],
- ['4C','Diamonds','Cut, colour, clarity and carat, and the lab certificate that should come with them.','diamonds','images/px-4073751-800.webp'],
- ['Ref.','Luxury watches','Reference and serial numbers, box and papers, and the grey market.','watches','images/own-watch-800.webp'],
- ['5% VAT','Buying as a visitor','Tax invoices, the tourist VAT refund and taking your purchase home.','','https://images.pexels.com/photos/7679824/pexels-photo-7679824.jpeg?auto=compress&cs=tinysrgb&w=640']
+ ['916','Reading a hallmark','The purity stamp on every piece, and what 999, 916, 875 and 750 mean.','',['images/px-217674-800.webp','images/px-2048277-800.webp','images/px-8218390-800.webp']],
+ ['24 · 22 · 18','Karats explained','How purity changes the colour, strength and value per gram of gold.','',['images/pexels-7314466-800.webp','images/px-2535774-800.webp','images/px-1808235-800.webp']],
+ ['per gram','Making charges','The jeweller’s fee on top of the metal, and where there is room to bargain.','',['images/pexels-30557505-800.webp','images/px-3748395-800.webp','images/px-3984152-800.webp']],
+ ['','Gold bars and coins','Buying 24 karat gold to keep rather than to wear.','',['images/px-295936-800.webp','images/px-8218390-800.webp','images/px-67725-800.webp']],
+ ['925','Silver and sterling','Fine and sterling silver, their marks, and why the making charge matters more.','',['images/pexels-8442431-800.webp','images/px-665720-800.webp']],
+ ['950','Platinum and palladium','The white metals: purity marks, weight and how they are priced.','',['images/pexels-265906-800.webp','images/px-3813522-800.webp','images/px-6768987-800.webp']],
+ ['4C','Diamonds','Cut, colour, clarity and carat, and the lab certificate that should come with them.','diamonds',['images/px-4073751-800.webp','images/px-2535677-800.webp','images/px-2093824-800.webp']],
+ ['Ref.','Luxury watches','Reference and serial numbers, box and papers, and the grey market.','watches',['images/own-watch-800.webp']],
+ ['5% VAT','Buying as a visitor','Tax invoices, the tourist VAT refund and taking your purchase home.','',['images/pexels-7679824-800.webp','images/px-2764065-800.webp','images/px-7767575-800.webp']]
 
 ];
-document.getElementById('cats').innerHTML=guides.map((g,i)=>`<a class="cat" href="/guides/${GSLUG[i]}"${g[3]?` id="${g[3]}"`:''}><div class="ph"><img src="${g[4]}" alt="" loading="lazy">${g[0]?`<span class="tag">${g[0]}</span>`:''}</div><span class="k cap">Guide ${String(i+1).padStart(2,'0')}</span><h3>${g[1]}</h3><p>${g[2]}</p><span class="r cap">Read the guide</span></a>`).join('');
+document.getElementById('cats').innerHTML=guides.map((g,i)=>`<a class="cat" href="/guides/${GSLUG[i]}"${g[3]?` id="${g[3]}"`:''}><div class="ph">${g[4].map((u,k)=>`<img src="${u}" alt="" loading="lazy"${k?'':' class="on"'}>`).join('')}${g[0]?`<span class="tag">${g[0]}</span>`:''}</div><span class="k cap">Guide ${String(i+1).padStart(2,'0')}</span><h3>${g[1]}</h3><p>${g[2]}</p><span class="r cap">Read the guide</span></a>`).join('');
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const tiles=[...document.querySelectorAll('#cats .ph')].filter(p=>p.children.length>2||p.querySelectorAll('img').length>1);let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(document.getElementById('cats'));let n=0;setInterval(()=>{if(!vis||document.hidden)return;n++;tiles.forEach((p,i)=>{if((n+i)%3)return;const im=[...p.querySelectorAll('img')];const k=im.findIndex(x=>x.classList.contains('on'));im[k].classList.remove('on');im[(k+1)%im.length].classList.add('on')})},1800)})();
 const pieces=[
  ['Chains','22K',(id)=>coil(id,150,150,20,105,70,9)+shadow(150,250,110)],
  ['Bangles','21K',(id)=>[0,1,2].map(i=>`<ellipse cx="${150+i*6}" cy="${170-i*22}" rx="92" ry="34" fill="none" stroke="url(#${id})" stroke-width="13"/>`).join('')+shadow(156,230,105)],
