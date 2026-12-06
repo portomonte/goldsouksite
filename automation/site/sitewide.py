@@ -122,6 +122,19 @@ def rules(path, s):
         s = re.sub(r'AED ([\d,]+(?:\.\d+)?)', lambda m: '$' + format(float(m.group(1).replace(',', '')) / 3.6725, ',.2f'), s)
     # 7. the logo reads as a logo: a little larger in the header
     s = re.sub(r'(src="/wordmark.svg" alt="GOLD SOUK" width="300" height="44" style="height:)clamp\([^)]*\)', r'\1clamp(34px,4.4vw,58px)', s)
+    # 8. one currency everywhere, also in comparisons and the Arabic visitors guide
+    s = s.replace('in your currency, with the dirham figure alongside.', 'in your currency.')
+    if rel == 'is-gold-cheaper-in-dubai.html':
+        s = s.replace('<th class="num">Local</th><th class="num">$</th>', '<th class="num">Price</th>')
+        s = s.replace("{const r=rates[c];return `<tr><td>${n}<br><span class=\"fine\" style=\"font-family:Jost,sans-serif\">${x}</span></td><td class=\"num\">${r?fmt(g*t*r,c):'–'}</td><td class=\"num\">${(g*t).toFixed(2)}</td></tr>`}",
+                      "{let vc='USD';try{vc=localStorage.getItem('gs-cur')||'USD'}catch(e){}const vr=rates[vc];if(!vr)vc='USD';return `<tr><td>${n}<br><span class=\"fine\" style=\"font-family:Jost,sans-serif\">${x}</span></td><td class=\"num\">${fmt(g*t*(vr||1),vc)}</td></tr>`}")
+        s = s.replace("'<tr><td colspan=\"3\">Live prices", "'<tr><td colspan=\"2\">Live prices")
+    if rel == 'ar/guides/visitors.html' and 'data-aed' not in s:
+        b = s.find('<body')
+        body = s[b:].replace('4.80 درهم', '4.80 درهم<span data-aed="4.80"></span>').replace('250 درهمًا', '250 درهمًا<span data-aed="250"></span>').replace('60,000 درهم', '60,000 درهم<span data-aed="60000"></span>')
+        s = s[:b] + body
+        if '/cur.js' not in s:
+            s = s.replace('<script src="/season.js" defer></script>', '<script src="/cur.js" defer></script><script src="/season.js" defer></script>')
     return s
 
 
