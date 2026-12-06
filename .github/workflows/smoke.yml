@@ -1,0 +1,16 @@
+name: Smoke test
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/smoke.yml']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -x
+          for u in / /gold-rate-dubai /guides/hallmarks /guides/visitors /report/ /gold-price-history /about /sitemap.xml /robots.txt /data/prices.json; do
+            echo "$u $(curl -s -o /dev/null -w '%{http_code} %{time_total}s %{size_download}B' https://goldsouk.com$u)"; done
+          curl -s -X POST https://goldsouk.com/api/subscribe -H 'content-type: application/json' -d '{"email":"info@goldsouk.com","source":"smoke-test"}'
+          echo; curl -s -o /dev/null -w 'export without token: %{http_code}\n' https://goldsouk.com/api/subscribers.csv
+          curl -sI https://goldsouk.com/images/dubai-souk-800.webp | grep -i cache-control
