@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="An independent guide to buying gold, silver, platinum, diamonds and fine watches in the great souks of the world, starting in Dubai.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Gold Souk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a jewellery maison's site, structured like Tiffany and Bulgari
+   IDEA the house website: promo bar, centred wordmark, campaign carousel, product tiles on a studio backdrop
+   PICTURE a full-bleed three-slide campaign carousel of drawn gold pieces on black velvet
+   COLOUR white, near-black, studio grey #f4f2ef, one champagne gold
+   TYPE Marcellus (display, wordmark) + Jost (text), per the Gold Souk brand guidelines
+   LAYOUT laptop: centred header, full-bleed carousel, 6 square tiles, 2 tall tiles; phone: same order stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0a0a);--ink:light-dark(#0b0a0a,#f4f1eb);--mute:light-dark(#67625c,#aaa39b);--line:light-dark(#e6e2dd,#2a2724);--studio:light-dark(#f4f2ef,#181614);--gold:light-dark(#86693a,#cdb07a);--ring:#b89a62;--noir:#0b0a0a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(32px,3.6vw,46px)}
+p{margin:0}
+a{color:inherit}
+.g{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+.cap{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
+.promo{background:var(--studio);color:var(--ink);text-align:center;font-size:13px;padding-block:9px}
+.promo b{font-weight:500;color:var(--gold-text,#86693A);white-space:nowrap}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-block:18px 6px}
+.util{display:flex;gap:22px;flex-wrap:wrap}
+.util a{text-decoration:none;color:var(--mute)}
+.util a:hover{color:var(--ink)}
+.util.r{justify-content:flex-end}
+.mark{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
+.mark svg{width:26px;height:30px}
+.mark span{font-family:Marcellus,serif;font-size:clamp(24px,2.8vw,34px);letter-spacing:.3em;padding-left:.3em;line-height:1}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:2px clamp(18px,2.6vw,40px);padding-block:14px 16px}
+nav a{text-decoration:none;padding-block:6px;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--ink)}
+.car{position:relative;background:var(--studio);color:#fff}
+.slides{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{scroll-snap-align:start;position:relative;height:min(78svh,740px);min-height:520px;overflow:hidden;display:grid;align-items:end}
+.slide svg{position:absolute;inset:0;width:100%;height:100%}
+.slide .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.slide .fade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,10,10,.62) 0%,rgba(11,10,10,.18) 38%,rgba(11,10,10,0) 60%)}
+.slide .photo.full{width:100%}
+.sparkle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.tall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.tall:hover img{transform:scale(1.03)}
+.stext{position:relative;z-index:3;padding-block:0 clamp(80px,8vw,104px);max-width:820px;margin:0 auto;text-align:center}
+.stext h1,.stext h2{font-size:clamp(42px,5.6vw,76px)}
+.stext p{margin:12px auto 26px;color:#f3eee6;font-size:17px;max-width:32em;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.stext h1,.stext h2{text-shadow:0 1px 18px rgba(0,0,0,.3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 32px;text-decoration:none;font:400 12px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border:1px solid currentColor;background:none;color:inherit}
+.btn.w{background:#f3eee6;color:#111010;border-color:#f3eee6}
+.btn.w:hover{background:transparent;color:#f3eee6}
+.btn.k{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.k:hover{background:transparent;color:var(--ink)}
+.cnav{position:absolute;z-index:4;right:max(4vw,16px);bottom:24px;display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.12em}
+.cnav button{width:44px;height:44px;border:1px solid rgba(243,238,230,.5);background:none;color:#f3eee6;cursor:pointer;font-size:18px}
+.cnav button:hover{border-color:#f3eee6}
+.sec{padding-block:clamp(56px,7vw,104px)}
+.head{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.head p{color:var(--mute);margin:12px auto 0;max-width:34em}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+.cat{text-decoration:none;display:block}
+.cat .ph{aspect-ratio:3/2;background:var(--studio);position:relative;overflow:hidden;display:grid;place-items:center;border-top:1px solid var(--ink)}
+.cat .fig{font-family:Marcellus,serif;font-size:clamp(40px,4.6vw,64px);letter-spacing:.04em;white-space:nowrap}
+.cat .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.cat:hover .ph img{transform:scale(1.03)}
+.cat .tag{position:absolute;left:0;bottom:0;background:var(--bg);font-family:Marcellus,serif;font-size:15px;letter-spacing:.06em;padding:7px 12px}
+.cat .k{display:block;margin-top:16px;color:var(--gold)}
+.cat h3{font-size:24px;margin-top:6px}
+.cat p{font-size:15px;color:var(--mute);margin:6px 0 12px}
+.cat .r{border-bottom:1px solid var(--ink);padding-bottom:2px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chart{position:relative;height:380px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart text{font:300 13px Jost,sans-serif;fill:var(--mute)}
+.chart .lab{fill:var(--ink);font-size:14px}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px}
+.tl li{border-top:1px solid var(--ink);padding-top:14px}
+.tl .d{font-family:Marcellus,serif;font-size:28px;display:block}
+.tl h3{font-size:20px;margin:6px 0}
+.tl p{color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps div{border-top:1px solid var(--ink);padding-top:14px}
+.steps .n{font-family:Marcellus,serif;font-size:40px;color:var(--gold);line-height:1}
+.steps h3{font-size:22px;margin:10px 0 6px}
+.steps p{color:var(--mute);font-size:15px}
+.ethics{margin-top:56px;background:var(--studio);padding:clamp(24px,3.4vw,48px)}
+.ethics h3{font-size:28px}
+.ethics ul{margin:16px 0 0;padding-left:20px;columns:2;column-gap:48px}
+.ethics li{margin-bottom:12px;break-inside:avoid;color:var(--ink)}
+.arts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.art{border-top:1px solid var(--ink);padding-top:16px}
+.art .big{font-family:Marcellus,serif;font-size:clamp(34px,3.4vw,46px);line-height:1;display:block;white-space:nowrap}
+.art .u{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.art h3{font-size:22px;margin:16px 0 6px}
+.art p{color:var(--mute);font-size:15px}
+.art a{font-size:13px;color:var(--gold)}
+.tax{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.tax th{text-align:left;font:400 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+.tax td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tax td:first-child{font-family:Marcellus,serif;font-size:18px;white-space:nowrap}
+.scroll{overflow-x:auto}
+.gloss{margin:0;columns:3;column-gap:40px}
+.gloss div{break-inside:avoid;padding:12px 0;border-top:1px solid var(--line)}
+.gloss dt{font-family:Marcellus,serif;font-size:20px}
+.gloss dd{margin:4px 0 0;color:var(--mute);font-size:15px}
+.tl .d:empty{display:none}
+.cities{margin-top:48px;border-top:1px solid var(--ink)}
+.cities details{border-bottom:1px solid var(--line)}
+.cities summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0}
+.cities summary::-webkit-details-marker{display:none}
+.cities summary h3{font-size:clamp(24px,2.6vw,32px)}
+.cities summary span{color:var(--mute);font-size:15px;text-align:right;margin-left:auto}
+.cities summary::after{content:"+";font-size:24px;color:var(--gold)}
+.cities details[open] summary::after{content:"\2212"}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:0 0 28px}
+.cg h4{margin:0 0 6px;font:400 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cg p{font-size:15px;color:var(--ink)}
+.cg a{font-size:13px;color:var(--gold)}
+@media(max-width:1000px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cg{grid-template-columns:minmax(0,1fr)}.cities summary span{display:none}}
+.bars{border-top:1px solid var(--ink)}
+.brow{display:grid;grid-template-columns:28px minmax(0,150px) minmax(0,1fr) 220px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.brow .r{color:var(--mute);font-variant-numeric:tabular-nums}
+.brow .c{font-family:Marcellus,serif;font-size:19px}
+.brow .t{height:14px;background:var(--line);position:relative}
+.brow .t i{position:absolute;inset:0 auto 0 0;background:var(--ring)}
+.brow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.brow .v small{display:block;color:var(--mute);font-size:13px}
+.more{margin-top:28px}
+.more summary{cursor:pointer;font:400 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:12px 0;border-bottom:1px solid var(--ink)}
+.rank{columns:3;column-gap:40px;margin-top:16px;font-size:15px}
+.rank div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.rank span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rec{background:var(--studio);padding:28px}
+.rec .big{font-family:Marcellus,serif;font-size:clamp(38px,4vw,54px);line-height:1;display:block;white-space:nowrap}
+.rec h3{font-size:22px;margin:14px 0 6px}
+.rec p{color:var(--mute);font-size:15px}
+.rec a{font-size:13px;color:var(--gold)}
+.tall{text-decoration:none;position:relative;display:block;aspect-ratio:4/5;overflow:hidden;color:#f3eee6}
+.tall svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s ease}
+.tall:hover svg{transform:scale(1.03)}
+.tall div{position:absolute;left:0;right:0;bottom:0;padding:clamp(60px,8vw,120px) clamp(22px,3vw,40px) clamp(22px,3vw,40px);background:linear-gradient(rgba(5,4,4,0),rgba(5,4,4,.92) 45%)}
+.tall h3{font-size:clamp(30px,3vw,40px)}
+.tall p{color:#ddd3c5;margin:6px 0 18px;max-width:26em}
+.tall .u{border-bottom:1px solid currentColor;padding-bottom:2px}
+.today{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.toggle{display:flex;gap:22px;margin:18px 0 6px}
+.toggle button{background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);font:400 12px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:8px 0;min-height:40px;cursor:pointer}
+.toggle button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.prow:first-child{border-top:1px solid var(--ink)}
+.prow span:first-child{font-family:Marcellus,serif;font-size:22px}
+.prow .v{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fine{color:var(--mute);font-size:13px;margin-top:14px}
+.calc{background:var(--studio);padding:clamp(24px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);border:1px solid var(--line);color:var(--ink);font:400 14px Jost,sans-serif;padding:9px 14px;min-height:44px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.field{display:block;margin-top:22px}
+.field span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.field input,.field select{width:100%;font:300 20px Jost,sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);padding:8px 0;border-radius:0}
+.field select{appearance:none;cursor:pointer}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.total{font-family:Marcellus,serif;font-size:clamp(46px,5vw,64px);line-height:1;white-space:nowrap;margin:10px 0 18px}
+.calc table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.calc td{padding:10px 0;border-top:1px solid var(--line)}
+.calc td:last-child{text-align:right;white-space:nowrap}
+.verdict{margin-top:14px;color:var(--mute);font-size:15px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,23%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.city{scroll-snap-align:start}
+.city .ph{aspect-ratio:3/4;position:relative;overflow:hidden}
+.city svg{position:absolute;inset:0;width:100%;height:100%}
+.city h3{font-size:22px;margin-top:14px}
+.city p{color:var(--mute);font-size:15px}
+.city .st{display:inline-block;margin-top:6px;color:var(--gold)}
+.promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);text-align:center}
+.promise svg{width:44px;height:44px;margin:0 auto 14px;display:block}
+.promise h3{font-size:24px}
+.promise p{color:var(--mute);margin:8px auto 12px;max-width:22em;font-size:15px}
+.promise a{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.news{background:var(--studio);text-align:center}
+.news form{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}
+.news input{flex:1 1 260px;max-width:420px;font:300 18px Jost,sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);padding:10px 0;border-radius:0}
+#thanks{margin-top:14px;color:var(--mute)}
+footer{background:var(--noir);color:#d8cfc2;padding-block:56px 32px;font-size:15px}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+footer h4{margin:0 0 14px;font:400 12px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3eee6}
+footer a{display:block;text-decoration:none;color:#b8ae9f;padding:3px 0}
+footer a:hover{color:#f3eee6}
+.social{display:flex;flex-wrap:wrap;gap:6px 16px}
+.social a{display:inline}
+.legal{margin-top:44px;padding-top:20px;border-top:1px solid #2b2826;color:#8f877c;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:1000px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.today,.calc{grid-template-columns:minmax(0,1fr)}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.rail{grid-auto-columns:minmax(220px,40%)}}
+@media(max-width:1000px){.tl,.steps,.arts{grid-template-columns:repeat(2,minmax(0,1fr))}.recs{grid-template-columns:repeat(2,minmax(0,1fr))}.ethics ul{columns:1}}
+.recs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.four .rec{background:var(--bg)}
+@media(max-width:1000px){.rank,.gloss{columns:2}.recs.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.gloss{columns:1}.recs.four{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.rank{columns:1}.brow{grid-template-columns:24px minmax(0,1fr) auto}.brow .t{grid-column:2/4;grid-row:2}.tl,.steps,.arts,.recs{grid-template-columns:minmax(0,1fr)}.chart{height:300px}.tax{min-width:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0}.stack td[data-l]::before{content:attr(data-l)": ";color:var(--mute)}.slide .photo{width:100%}.slide .fade{background:linear-gradient(0deg,rgba(11,10,10,.7) 0%,rgba(11,10,10,.2) 50%,rgba(11,10,10,0) 70%)}.cnav{left:0;right:0;justify-content:center;bottom:16px}.stext{padding-bottom:84px}.hrow{grid-template-columns:minmax(0,1fr)}.util{display:none}.duo,.promise{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.cnav{position:static;padding:0 max(4vw,16px) 20px;justify-content:flex-end}.rail{grid-auto-columns:76%}.slide{min-height:500px;height:72svh}}
+@media(prefers-reduced-motion:reduce){.cat svg,.tall svg{transition:none}}
+</style>
+
+<div class="promo g">Today, per gram · Gold 24K <b id="p24"></b> · 22K <b id="p22"></b> · Silver <b id="pag"></b> · Platinum <b id="ppt"></b> · <a href="#today">All prices</a></div>
+<header class="g">
+ <div class="wrap hrow">
+  <div class="util cap"><a href="#souks">Find a souk</a><a href="#today">Gold prices</a></div>
+  <a class="mark" href="#top" aria-label="Gold Souk home"><span>GOLD SOUK</span></a>
+  <div class="util r cap"><a href="#verified">Verified dealers</a><a href="#letter">The letter</a></div>
+ </div>
+ <nav class="cap" aria-label="Main"><a href="#today">Prices</a><a href="#pieces">Guides</a><a href="#fake">Buy smart</a><a href="#invest">Investing</a><a href="#history">History</a><a href="#mine">Mine to market</a><a href="#future">The future</a><a href="#reserves">Reserves</a><a href="#tax">Tax</a><a href="#records">Records</a><a href="#glossary">Glossary</a><a href="#souks">The souks</a></nav>
+</header>
+
+<section class="car" id="top" aria-label="Featured">
+ <div class="slides" id="slides">
+  <div class="slide"><img class="photo" src="images/dubai-souk.jpg" alt="A jeweller's window in the Dubai Gold Souk, filled with gold necklaces" style="object-position:35% 40%"><div class="fade"></div><div class="stext g"><h1>The art of buying gold</h1><p>An independent guide to gold, silver, platinum, diamonds and fine watches, and the great souks where they are traded.</p><a class="btn w" href="#pieces">Discover</a></div></div>
+  <div class="slide"><img class="photo" src="images/bar-rows.jpg" alt="Rows of one-kilo fine gold bars"><div class="fade"></div><div class="stext g"><h2>Gold Souk Verified</h2><p>Dealers we have tested, by scale, purity and price.</p><a class="btn w" href="#verified">The promise</a></div></div>
+  <div class="slide"><img class="photo" src="https://images.pexels.com/photos/15872345/pexels-photo-15872345.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="The lit arches of the Grand Bazaar in Istanbul" loading="lazy"><div class="fade"></div><div class="stext g"><h2>The world's gold souks</h2><p>Dubai, Istanbul, Mumbai, London, Antwerp, Hong Kong and Singapore, and how to buy well in each.</p><a class="btn w" href="#souks">Explore the souks</a></div></div>
+ </div>
+ <canvas class="sparkle" id="sparkle" aria-hidden="true"></canvas>
+ <div class="cnav"><button type="button" id="cp" aria-label="Previous slide">‹</button><span id="cc">1 — 3</span><button type="button" id="cn" aria-label="Next slide">›</button></div>
+</section>
+
+<section class="sec g" id="pieces">
+ <div class="wrap">
+  <div class="head"><h2>The guides</h2><p>Independent guides to buying gold, silver, platinum, diamonds and fine watches well. Gold Souk does not sell any of them.</p></div>
+  <div class="cats" id="cats"></div>
+ </div>
+</section>
+
+<section class="g" style="padding-bottom:clamp(56px,7vw,104px)">
+ <div class="wrap duo">
+  <a class="tall" href="#souks"><img src="images/dubai-souk.jpg" alt="" style="object-position:30% 50%"><div><h3>Inside the Dubai Gold Souk</h3><p>The lanes, the jewellers and the rhythm of a day in Deira.</p><span class="u cap">Discover</span></div></a>
+  <a class="tall" href="#today"><img src="images/bar-rows.jpg" alt="" style="object-position:60% 50%"><div><h3>The fair-price check</h3><p>Weight, purity and making charge. Know the right price before you ask.</p><span class="u cap">Check a piece</span></div></a>
+ </div>
+</section>
+
+<section class="sec g" id="today" style="border-top:1px solid var(--line)">
+ <div class="wrap today">
+  <div>
+   <h2>Precious metals today</h2>
+   <p style="color:var(--mute);margin-top:12px">The value of the metal alone, per gram at each common purity, before any making charge.</p>
+   <div class="toggle" role="group" aria-label="Currency"><button type="button" data-c="AED" aria-pressed="true">AED</button><button type="button" data-c="USD" aria-pressed="false">USD</button><button type="button" data-c="EUR" aria-pressed="false">EUR</button></div>
+   <div id="plist"></div>
+   <p class="fine">Indicative, from closing spot prices on 2 December 2026: gold US$3,660.96, silver US$44.53, platinum US$1,309.98 and palladium US$951.45 an ounce (<a href="https://metalcharts.org/market-report/2026-12-02">metalcharts.org</a>). Live at launch.</p>
+  </div>
+  <div class="calc" aria-live="polite">
+   <div>
+    <p class="cap" style="color:var(--mute)">Fair-price check</p>
+    <div class="chips" style="margin-top:12px"><button class="chip" type="button" data-w="20" data-k="22" data-m="18">22K chain, 20 g</button><button class="chip" type="button" data-w="30" data-k="21" data-m="15">21K bangle, 30 g</button><button class="chip" type="button" data-w="5" data-k="18" data-m="45">18K ring, 5 g</button></div>
+    <label class="field" for="w"><span>Weight, grams</span><input id="w" type="number" min="0" step="0.1" value="20" inputmode="decimal"></label>
+    <label class="field" for="k"><span>Purity</span><select id="k"><option value="24">24 karat · 999</option><option value="22" selected>22 karat · 916</option><option value="21">21 karat · 875</option><option value="18">18 karat · 750</option></select></label>
+    <label class="field" for="m"><span>Making charge, AED a gram</span><input id="m" type="number" min="0" step="1" value="18" inputmode="decimal"></label>
+   </div>
+   <div>
+    <p class="cap" style="color:var(--mute)">A fair UAE price</p>
+    <div class="total" id="tot"></div>
+    <table><tbody id="lines"></tbody></table>
+    <p class="verdict" id="verdict"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec g" id="fake" style="background:var(--studio)">
+ <div class="wrap">
+  <div class="head"><h2>How to spot fake gold</h2><p>No single home test proves gold is real, but together these checks catch most fakes. A reputable shop will test a piece in front of you.</p></div>
+  <div class="steps">
+   <div><span class="n">1</span><h3>Read the hallmark</h3><p>Look for a purity stamp (999, 916, 875, 750) and, in Dubai, the official assay mark. No stamp is a warning sign.</p></div>
+   <div><span class="n">2</span><h3>Try a magnet</h3><p>Gold is not magnetic. A piece that jumps to a magnet is not solid gold; one that doesn't still needs the other checks.</p></div>
+   <div><span class="n">3</span><h3>Check weight against size</h3><p>Gold is very dense, so fakes often feel light for their size. Ask for the weight on a calibrated scale.</p></div>
+   <div><span class="n">4</span><h3>Ask for an XRF test</h3><p>Good jewellers and assay offices scan metal with an X-ray (XRF) gun in seconds, without damage.</p></div>
+  </div>
+  <div class="ethics" style="background:var(--bg)"><h3>Scams to watch for</h3><ul>
+   <li>Gold-plated tungsten bars: tungsten weighs almost the same as gold, so only a scan or drill test reveals it.</li>
+   <li>Street sellers offering "found" or "inherited" gold well below the day's rate.</li>
+   <li>A low gold rate per gram with a hidden high making charge, or the reverse.</li>
+   <li>Bars and coins with no assay card, serial number or refiner's name.</li>
+   <li>No tax invoice, or an invoice without weight and purity on it.</li>
+   <li>Pressure to decide now: a fair price will still be fair tomorrow.</li>
+  </ul></div>
+ </div>
+</section>
+
+<section class="sec g" id="bargain">
+ <div class="wrap">
+  <div class="head"><h2>Bargaining in the souk</h2><p>The gold rate is fixed each day; the making charge is where the conversation happens. How it works, in five steps.</p></div>
+  <ol class="tl">
+   <li><span class="d">1</span><h3>Know the rate</h3><p>Check today's price per gram before you go. Every shop posts the same daily rate.</p></li>
+   <li><span class="d">2</span><h3>Ask for the breakdown</h3><p>Weight, purity, gold value and making charge, separately. A shop that won't split them is telling you something.</p></li>
+   <li><span class="d">3</span><h3>Negotiate the making charge</h3><p>Start at about half what is asked on plain machine-made pieces; handmade work earns more.</p></li>
+   <li><span class="d">4</span><h3>Compare three shops</h3><p>Similar pieces sit in many windows. Walking on is the strongest move you have.</p></li>
+   <li><span class="d">5</span><h3>Close politely</h3><p>Agree the final figure, then ask for the tax invoice and, as a visitor, the VAT refund form.</p></li>
+   <li><span class="d">e.g.</span><h3>A 20 g, 22K chain</h3><p>Gold at about AED 396 a gram is fixed. A making charge of AED 18 a gram might settle at AED 12: a saving of about AED 126 including VAT.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sec g" id="invest" style="background:var(--studio)">
+ <div class="wrap">
+  <div class="head"><h2>Gold as an investment</h2><p>The main ways people own gold, and what each costs and asks of you. Education only: this is not investment advice.</p></div>
+  <div class="scroll"><table class="tax stack"><thead><tr><th>Way to own it</th><th>What you hold</th><th>Costs</th><th>Things to know</th></tr></thead><tbody>
+   <tr><td>Bars</td><td data-l="Hold">Physical 24K bars, from 1 g to 1 kg</td><td data-l="Costs">A premium over spot, lowest on bigger bars; storage and insurance</td><td data-l="Know">Buy LBMA-accredited brands with an assay card; resale is easy</td></tr>
+   <tr><td>Coins</td><td data-l="Hold">Bullion coins such as Sovereigns, Krugerrands, Maple Leafs</td><td data-l="Costs">Higher premium than bars</td><td data-l="Know">Easy to sell in small amounts; some are tax-free in some countries</td></tr>
+   <tr><td>Jewellery</td><td data-l="Hold">Wearable gold</td><td data-l="Costs">Making charge and VAT are usually lost on resale</td><td data-l="Know">Bought for love first, value second</td></tr>
+   <tr><td>Gold ETFs</td><td data-l="Hold">Shares in a fund that holds gold</td><td data-l="Costs">A small annual fee; broker charges</td><td data-l="Know">No storage; you don't hold the metal yourself</td></tr>
+   <tr><td>Mining shares</td><td data-l="Hold">Shares in gold miners</td><td data-l="Costs">Broker charges</td><td data-l="Know">Moves with the company as well as the gold price, often more sharply</td></tr>
+  </tbody></table></div>
+  <p class="fine">Prices can fall as well as rise: gold dropped from about US$5,589 in January 2026 to about US$3,661 in December. Speak to a regulated adviser before investing.</p>
+ </div>
+</section>
+
+<section class="sec g" id="price-history">
+ <div class="wrap">
+  <div class="head"><h2>The gold price, 1970 to today</h2><p>Annual average price of an ounce of gold in US dollars. From $36 in 1970 to $3,432 in 2025.</p></div>
+  <div class="chart" id="pchart" role="img" aria-label="Line chart of the annual average gold price from 1970 to 2025, rising from 36 to 3,432 US dollars an ounce"></div>
+  <p class="fine">2026 so far: a record high of about US$5,589 on 28 January, then a fall to US$3,660.96 at the close on 2 December. Annual averages: LBMA via <a href="https://metalcharts.org/gold-price-history">metalcharts.org</a>; 2026 figures: <a href="https://www.moneymagpie.com/?p=238583">Moneymagpie</a>, <a href="https://metalcharts.org/market-report/2026-12-02">metalcharts.org</a>.</p>
+ </div>
+</section>
+
+<section class="sec g" id="history" style="background:var(--studio)">
+ <div class="wrap">
+  <div class="head"><h2>Six thousand years of gold</h2><p>Gold was worked into jewellery long before it was money. The story, from the oldest pieces ever found to the souks of today.</p></div>
+  <ol class="tl" id="timeline"></ol>
+ </div>
+</section>
+
+<section class="sec g" id="culture">
+ <div class="wrap">
+  <div class="head"><h2>Gold around the world</h2><p>Gold marks the biggest moments of life in much of the world, and those moments set the rhythm of demand.</p></div>
+  <div class="arts">
+   <article class="art"><span class="big">India</span><h3>Weddings and festivals</h3><p>Brides receive gold as both adornment and security, and buying peaks at Dhanteras, Diwali and Akshaya Tritiya. India is the world's largest market for gold jewellery.</p></article>
+   <article class="art"><span class="big">China</span><h3>New Year and the young</h3><p>Gold is given at Chinese New Year and weddings, and younger buyers have taken to light, pure 24K pieces.</p></article>
+   <article class="art"><span class="big">The Gulf</span><h3>Bridal gold</h3><p>Sets of necklace, bangles and earrings are a centrepiece of weddings across the Gulf, and often part of the gift to the bride.</p></article>
+   <article class="art"><span class="big">Turkey</span><h3>Coins as gifts</h3><p>Small gold coins are pinned on or given to couples at weddings and to newborns: savings and celebration in one.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec g" id="houses" style="background:var(--studio)">
+ <div class="wrap">
+  <div class="head"><h2>The great jewellery houses</h2><p>The names that set the standard, and where they began.</p></div>
+  <div class="recs four">
+   <article class="rec"><span class="big">1837</span><h3>Tiffany &amp; Co.</h3><p>Founded in New York by Charles Lewis Tiffany; its robin's-egg blue box is among the best-known packaging in the world.</p></article>
+   <article class="rec"><span class="big">1847</span><h3>Cartier</h3><p>Founded in Paris by Louis-François Cartier; later jeweller to royal courts and maker of some of the first wristwatches.</p></article>
+   <article class="rec"><span class="big">1884</span><h3>Bulgari</h3><p>Founded in Rome by the Greek silversmith Sotirios Voulgaris, known for bold colour and the Serpenti.</p></article>
+   <article class="rec"><span class="big">1906</span><h3>Van Cleef &amp; Arpels</h3><p>Founded in Paris on Place Vendôme; famous for the Alhambra clover and the invisible setting.</p></article>
+  </div>
+  <p class="fine">Gold Souk is independent and is not connected with any of these houses.</p>
+ </div>
+</section>
+
+<section class="sec g" id="mine">
+ <div class="wrap">
+  <div class="head"><h2>From mine to market</h2><p>How gold is mined, refined and made, and the questions every buyer should ask about where it came from.</p></div>
+  <div class="steps" id="steps"></div>
+  <div class="ethics">
+   <h3>The ethics of gold</h3>
+   <ul id="ethics"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec g" id="future" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <div class="head"><h2>Precious metals and the future</h2><p>Gold, silver and the platinum metals are working metals too: in AI chips, solar panels, cars and hydrogen. Where the industrial demand is heading.</p></div>
+  <div class="arts" id="arts"></div>
+  <p class="fine" style="text-align:center">A note on batteries: the lithium-ion batteries in electric cars run on lithium, nickel and cobalt, not precious metals. The precious metals sit in the car's electronics, sensors and, for hydrogen cars, the fuel cell.</p>
+ </div>
+</section>
+
+<section class="sec g" id="reserves">
+ <div class="wrap">
+  <div class="head"><h2>Who holds the gold</h2><p>Official gold holdings worldwide total about 36,535 tonnes. The United States alone holds more than twice as much as any other country.</p></div>
+  <div class="bars" id="topten"></div>
+  <p class="fine">Official holdings as of Q2/August 2026, from IMF data as compiled by the World Gold Council (via <a href="https://en.wikipedia.org/wiki/Gold_reserve">Wikipedia</a>). Share = gold as a percentage of each country's total reserves. Value at US$3,660.96 an ounce, the close on 2 December 2026. The IMF also holds 2,814 tonnes and the European Central Bank 508 tonnes.</p>
+  <details class="more"><summary>Countries ranked 11 to 50</summary><div class="rank" id="rank50"></div></details>
+ </div>
+</section>
+
+<section class="sec g" id="tax" style="background:var(--studio)">
+ <div class="wrap">
+  <div class="head"><h2>Tax and VAT, country by country</h2><p>Investment bars and coins are often tax-free; jewellery usually is not. The main rules where people buy most.</p></div>
+  <div class="scroll"><table class="tax stack"><thead><tr><th>Country</th><th>Jewellery</th><th>Investment bars and coins</th><th>Good to know</th></tr></thead><tbody id="taxrows"></tbody></table></div>
+  <p class="fine">General information as of December 2026, not tax advice. Rules change and have conditions; confirm with the seller or the tax authority before you buy.</p>
+ </div>
+</section>
+
+<section class="sec g" id="records">
+ <div class="wrap">
+  <div class="head"><h2>Records and curiosities</h2><p>The biggest, longest and most expensive. Several of them were made in Dubai.</p></div>
+  <div class="recs" id="recs"></div>
+ </div>
+</section>
+
+<section class="sec g" id="glossary">
+ <div class="wrap">
+  <div class="head"><h2>Glossary</h2><p>The words you will hear across the counter.</p></div>
+  <dl class="gloss">
+   <div><dt>Troy ounce</dt><dd>The unit gold is priced in: 31.1035 grams.</dd></div>
+   <div><dt>Tola</dt><dd>A traditional South Asian and Gulf unit: 11.66 grams.</dd></div>
+   <div><dt>Karat (K)</dt><dd>Purity in 24ths: 24K is pure, 22K is 22 parts gold in 24.</dd></div>
+   <div><dt>Fineness</dt><dd>Purity in thousandths: 999, 916, 875, 750.</dd></div>
+   <div><dt>Hallmark</dt><dd>A stamp guaranteeing purity, applied by an assay office.</dd></div>
+   <div><dt>Assay</dt><dd>Testing metal to confirm what it contains.</dd></div>
+   <div><dt>Spot price</dt><dd>The price for gold delivered now, quoted per troy ounce.</dd></div>
+   <div><dt>Premium</dt><dd>What a bar or coin costs above the spot price.</dd></div>
+   <div><dt>Making charge</dt><dd>The jeweller's fee for craftsmanship, per gram or per piece.</dd></div>
+   <div><dt>Bullion</dt><dd>Gold in bars or coins, valued by weight and purity.</dd></div>
+   <div><dt>LBMA</dt><dd>The London Bullion Market Association, which sets standards for refiners and bars.</dd></div>
+   <div><dt>Doré</dt><dd>Semi-pure gold poured at the mine, before refining.</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="sec g" id="souks" style="background:var(--studio)">
+ <div class="wrap">
+  <div class="head"><h2>The souks and their stories</h2><p>Seven great markets for gold and diamonds: their history, where to go, how to buy and what to know.</p></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Gold souks"></div>
+  <div class="cities" id="cities"></div>
+ </div>
+</section>
+
+<section class="sec g" id="guide">
+ <div class="wrap">
+  <div class="head"><h2>The Gold Souk promise</h2></div>
+  <div class="promise" id="verified">
+   <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="currentColor"/><path d="M15 31V21Q15 13 22 10Q29 13 29 21V31" fill="none" stroke="currentColor"/></svg><h3>Verified dealers</h3><p>Licence confirmed, scales and purity tested by a mystery purchase, written pricing, renewed every year.</p><a class="cap" href="#letter">Dealers, apply</a></div>
+   <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 36h32M22 36V10M10 14h24M10 14l-5 11h10zM34 14l-5 11h10z" fill="none" stroke="currentColor"/></svg><h3>The fair price</h3><p>Today's rate per gram and a clear check of any quote: gold, making charge and tax, in writing.</p><a class="cap" href="#today">Check a piece</a></div>
+   <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="6" width="28" height="32" fill="none" stroke="currentColor"/><path d="M14 14h16M14 20h16M14 26h10" stroke="currentColor"/></svg><h3>The buyer's guide</h3><p>Read the hallmark, watch the scale, separate the price, keep the invoice. Visitors may reclaim VAT.</p><a class="cap" href="#pieces">Read the guide</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec g news" id="letter">
+ <div class="wrap">
+  <h2>The Gold Souk letter</h2>
+  <p style="color:var(--mute);margin-top:12px">The gold price, the souk of the week and new verified dealers, every Sunday.</p>
+  <form id="sub"><input id="email" type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn k" type="submit">Subscribe</button></form>
+  <p id="thanks" hidden>Thank you. This preview is not yet connected to a mailing list; subscriptions open at launch.</p>
+ </div>
+</section>
+
+<footer class="g">
+ <div class="wrap">
+  <div class="fcols">
+   <div><h4>Gold Souk</h4><a href="#today">Metal prices</a><a href="#today">Fair-price check</a><a href="#pieces">The guides</a><a href="#diamonds">Diamonds</a><a href="#watches">Watches</a></div>
+   <div><h4>The souks</h4><a href="#souks">Dubai</a><a href="#souks">Istanbul</a><a href="#souks">Mumbai</a><a href="#souks">London</a><a href="#souks">Hong Kong</a></div>
+   <div><h4>Dealers</h4><a href="#verified">Gold Souk Verified</a><a href="#verified">How we test</a><span style="color:#b8ae9f;display:block;padding:3px 0">info@goldsouk.com</span></div>
+   <div><h4>Follow @goldsouk</h4><div class="social"><a href="#top">Instagram</a><a href="#top">TikTok</a><a href="#top">YouTube</a><a href="#top">Facebook</a><a href="#top">Pinterest</a><a href="#top">Threads</a><a href="#top">X</a><a href="#top">Snapchat</a><a href="#top">WhatsApp</a><a href="#top">LinkedIn</a><a href="#top">Xiaohongshu</a></div></div>
+  </div>
+  <div class="legal"><span>© 2026 goldsouk.com · info@goldsouk.com</span><span>Prices are indicative and not investment advice. Photographs: Scottsdale Mint, Andrej Sachov and Sarim K on Unsplash, and photographers on Pexels. Some content is AI-assisted.</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const SPOT=3660.96,MET={ag:44.53,pt:1309.98,pd:951.45},OZ=31.1035,FX={AED:3.6725,USD:1,EUR:.86},KAR={24:.999,22:.916,21:.875,18:.75};
+const pg=(k,c)=>SPOT/OZ*KAR[k]*FX[c];
+const fmt=(v,c)=>{const d=c==='AED'&&v>=100?0:2;return ({AED:'AED ',USD:'US$',EUR:'€'}[c])+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+['24','22'].forEach(k=>document.getElementById('p'+k).textContent=fmt(pg(k,'AED'),'AED'));
+let cur='AED';
+const mg=(m,p,c)=>MET[m]/OZ*p*FX[c];
+document.getElementById('pag').textContent=fmt(mg('ag',.999,'AED'),'AED');
+document.getElementById('ppt').textContent=fmt(mg('pt',.95,'AED'),'AED');
+function plist(){const rows=[24,22,21,18].map(k=>[`Gold ${k} karat`,pg(k,cur)]).concat([['Silver 999',mg('ag',.999,cur)],['Sterling silver 925',mg('ag',.925,cur)],['Platinum 950',mg('pt',.95,cur)],['Palladium 999',mg('pd',.999,cur)]]);document.getElementById('plist').innerHTML=rows.map(r=>`<div class="prow"><span>${r[0]}</span><span class="v">${fmt(r[1],cur)}</span></div>`).join('')}
+document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.c;document.querySelectorAll('.toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));plist()}));
+plist();
+
+const w=document.getElementById('w'),k=document.getElementById('k'),m=document.getElementById('m');
+const A=v=>'AED '+Math.round(v).toLocaleString('en-US');
+function calc(){const g=Math.max(0,+w.value||0),kk=k.value,mc=Math.max(0,+m.value||0),gold=g*pg(kk,'AED'),make=g*mc,vat=(gold+make)*.05,t=gold+make+vat;
+ document.getElementById('tot').textContent=A(t);
+ document.getElementById('lines').innerHTML=[[`Gold, ${g} g at ${kk} karat`,gold],[`Making, AED ${mc} a gram`,make],['VAT at 5%',vat]].map(r=>`<tr><td>${r[0]}</td><td>${A(r[1])}</td></tr>`).join('');
+ document.getElementById('verdict').textContent=g?`A quote well above ${A(t*1.05)} is worth questioning. Ask for the weight and making charge in writing.`:'Enter a weight to see the estimate.';}
+[w,k,m].forEach(e=>e.addEventListener('input',calc));
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{w.value=b.dataset.w;k.value=b.dataset.k;m.value=b.dataset.m;calc()}));
+calc();
+
+const G=id=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2cf"/><stop offset=".32" stop-color="#e0bd70"/><stop offset=".68" stop-color="#a5772e"/><stop offset="1" stop-color="#f0d38f"/></linearGradient>`;
+const link=(x,y,a,s,id,i)=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${s}" ry="${(i%2?s*.38:s*.62).toFixed(1)}" transform="rotate(${a.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="none" stroke="url(#${id})" stroke-width="${(s*.34).toFixed(1)}"/>`;
+function hang(id,x0,x1,y0,sag,n,s){let o='';for(let i=0;i<=n;i++){const t=i/n,x=x0+(x1-x0)*t,y=y0+sag*4*t*(1-t),a=Math.atan(sag*4*(1-2*t)/(x1-x0))*180/Math.PI;o+=link(x,y,a,s,id,i)}return o}
+function coil(id,cx,cy,r0,r1,n,s){let o='';for(let i=0;i<n;i++){const t=i/n,ang=t*Math.PI*5,r=r0+(r1-r0)*t,x=cx+r*Math.cos(ang),y=cy+r*Math.sin(ang)*.6;o+=link(x,y,ang*180/Math.PI+90,s,id,i)}return o}
+const velvet=(id,cx,cy)=>`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r=".8"><stop offset="0" stop-color="#2a2220"/><stop offset=".55" stop-color="#110e0d"/><stop offset="1" stop-color="#050404"/></radialGradient>`;
+const shadow=(cx,cy,rx)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx*.12}" fill="#000" opacity=".12"/>`;
+
+const stillLife=`<defs>${G('a')}${velvet('v1','.62','.38')}</defs><rect width="1400" height="800" fill="url(#v1)"/>${hang('a',620,1180,40,300,60,10)}<circle cx="900" cy="362" r="30" fill="url(#a)"/><circle cx="900" cy="362" r="22" fill="none" stroke="#7a5822" stroke-width="1.4"/><circle cx="900" cy="328" r="7" fill="none" stroke="url(#a)" stroke-width="4"/><ellipse cx="1060" cy="560" rx="120" ry="42" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="22" transform="translate(12 16)"/><ellipse cx="1060" cy="560" rx="120" ry="42" fill="none" stroke="url(#a)" stroke-width="20"/><path d="M950 552q110-42 220 0" fill="none" stroke="#fff6dc" stroke-opacity=".5" stroke-width="3"/><ellipse cx="800" cy="600" rx="40" ry="15" fill="none" stroke="url(#a)" stroke-width="9"/><path d="M800 572l14 15-14 11-14-11z" fill="#f6f0e2" stroke="#d3c4a2"/>`;
+let ar='';for(let i=0;i<7;i++){const s=1-i*.13,cx=960,wd=260*s,h=560*s,b=800-i*34;ar+=`<path d="M${cx-wd} ${b}V${b-h+wd}Q${cx-wd} ${b-h} ${cx} ${b-h-50*s}Q${cx+wd} ${b-h} ${cx+wd} ${b-h+wd}V${b}" fill="none" stroke="url(#b)" stroke-opacity="${(1-i*.12).toFixed(2)}" stroke-width="${(1+2.5*s).toFixed(1)}"/>`}
+const soukNight=`<defs>${G('b')}${velvet('v2','.68','.55')}<radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd88a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd88a" stop-opacity="0"/></radialGradient></defs><rect width="1400" height="800" fill="url(#v2)"/><ellipse cx="960" cy="560" rx="230" ry="200" fill="url(#lamp)"/>${ar}`;
+const sealArt=`<defs>${G('c')}${velvet('v3','.68','.45')}<path id="ring" d="M960 360m-190 0a190 190 0 1 1 380 0a190 190 0 1 1-380 0"/></defs><rect width="1400" height="800" fill="url(#v3)"/><circle cx="960" cy="360" r="230" fill="none" stroke="url(#c)" stroke-width="2"/><circle cx="960" cy="360" r="160" fill="none" stroke="url(#c)" stroke-width="1"/><text font-family="Marcellus" font-size="28" letter-spacing="12" fill="url(#c)"><textPath href="#ring">GOLD SOUK · VERIFIED DEALER · GOLD SOUK · VERIFIED DEALER ·</textPath></text><path d="M906 470V350Q906 284 960 258Q1014 284 1014 350V470" fill="none" stroke="url(#c)" stroke-width="5"/><text x="960" y="412" text-anchor="middle" font-family="Marcellus" font-size="56" fill="url(#c)">916</text>`;
+
+const slides=document.getElementById('slides'),cc=document.getElementById('cc');
+const go=d=>slides.scrollBy({left:d*slides.clientWidth,behavior:'smooth'});
+document.getElementById('cp').addEventListener('click',()=>go(-1));document.getElementById('cn').addEventListener('click',()=>go(1));
+slides.addEventListener('scroll',()=>{cc.textContent=`${Math.round(slides.scrollLeft/slides.clientWidth)+1} — 3`},{passive:true});
+
+const guides=[
+ ['916','Reading a hallmark','The purity stamp on every piece, and what 999, 916, 875 and 750 mean.','','https://images.pexels.com/photos/6262835/pexels-photo-6262835.jpeg?auto=compress&cs=tinysrgb&w=1000'],
+ ['24 · 22 · 18','Karats explained','How purity changes the colour, strength and value per gram of gold.','','https://images.pexels.com/photos/7314466/pexels-photo-7314466.jpeg?auto=compress&cs=tinysrgb&w=1000'],
+ ['AED/g','Making charges','The jeweller’s fee on top of the metal, and where there is room to bargain.','','https://images.pexels.com/photos/30557505/pexels-photo-30557505.jpeg?auto=compress&cs=tinysrgb&w=1000'],
+ ['','Gold bars and coins','Buying 24 karat gold to keep rather than to wear.','','images/kilo-bars.jpg'],
+ ['925','Silver and sterling','Fine and sterling silver, their marks, and why the making charge matters more.','','https://images.pexels.com/photos/8442431/pexels-photo-8442431.jpeg?auto=compress&cs=tinysrgb&w=1000'],
+ ['950','Platinum and palladium','The white metals: purity marks, weight and how they are priced.','','https://images.pexels.com/photos/265906/pexels-photo-265906.jpeg?auto=compress&cs=tinysrgb&w=1000'],
+ ['4C','Diamonds','Cut, colour, clarity and carat, and the lab certificate that should come with them.','diamonds','https://images.pexels.com/photos/39017189/pexels-photo-39017189.jpeg?auto=compress&cs=tinysrgb&w=1000'],
+ ['Ref.','Luxury watches','Reference and serial numbers, box and papers, and the grey market.','watches','https://images.pexels.com/photos/7627873/pexels-photo-7627873.jpeg?auto=compress&cs=tinysrgb&w=1000'],
+ ['5% VAT','Buying as a visitor','Tax invoices, the tourist VAT refund and taking your purchase home.','','https://images.pexels.com/photos/7679824/pexels-photo-7679824.jpeg?auto=compress&cs=tinysrgb&w=1000']
+
+];
+document.getElementById('cats').innerHTML=guides.map((g,i)=>`<a class="cat" href="#guide"${g[3]?` id="${g[3]}"`:''}><div class="ph"><img src="${g[4]}" alt="" loading="lazy">${g[0]?`<span class="tag">${g[0]}</span>`:''}</div><span class="k cap">Guide ${String(i+1).padStart(2,'0')}</span><h3>${g[1]}</h3><p>${g[2]}</p><span class="r cap">Read the guide</span></a>`).join('');
+const pieces=[
+ ['Chains','22K',(id)=>coil(id,150,150,20,105,70,9)+shadow(150,250,110)],
+ ['Bangles','21K',(id)=>[0,1,2].map(i=>`<ellipse cx="${150+i*6}" cy="${170-i*22}" rx="92" ry="34" fill="none" stroke="url(#${id})" stroke-width="13"/>`).join('')+shadow(156,230,105)],
+ ['Rings','18K',(id)=>`<ellipse cx="150" cy="172" rx="66" ry="26" fill="none" stroke="url(#${id})" stroke-width="12"/><path d="M150 124l22 22-22 18-22-18z" fill="#fbf8f1" stroke="#cdbd98"/><path d="M128 146h44" stroke="#cdbd98"/>`+shadow(150,215,80)],
+ ['Earrings','18K',(id)=>`<circle cx="110" cy="160" r="44" fill="none" stroke="url(#${id})" stroke-width="7"/><circle cx="190" cy="160" r="44" fill="none" stroke="url(#${id})" stroke-width="7"/>`+shadow(150,222,90)],
+ ['Coins and bars','24K',(id)=>`<path d="M70 190l20-54h96l20 54z" fill="url(#${id})"/><path d="M90 136h96l-12 30h-72z" fill="#fff1c8" opacity=".45"/><circle cx="214" cy="190" r="40" fill="url(#${id})"/><circle cx="214" cy="190" r="31" fill="none" stroke="#7a5822" stroke-width="1.2"/>`+shadow(150,236,110)],
+ ['Bridal sets','22K',(id)=>hang(id,60,240,60,90,26,6)+hang(id,48,252,70,130,32,6)+`<circle cx="150" cy="208" r="16" fill="url(#${id})"/>`+shadow(150,250,100)]
+];
+const PIECEIMG=['https://images.pexels.com/photos/4889719/pexels-photo-4889719.jpeg?auto=compress&cs=tinysrgb&w=1000', 'https://images.pexels.com/photos/28933800/pexels-photo-28933800.jpeg?auto=compress&cs=tinysrgb&w=1000', 'https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg?auto=compress&cs=tinysrgb&w=1000', 'https://images.pexels.com/photos/12753202/pexels-photo-12753202.jpeg?auto=compress&cs=tinysrgb&w=1000', 'images/kilo-bars.jpg', 'https://images.pexels.com/photos/7509916/pexels-photo-7509916.jpeg?auto=compress&cs=tinysrgb&w=1000'];
+const piecesArt=pieces.map((p,i)=>`<a class="cat" href="#today"><div class="ph"><img src="${PIECEIMG[i]}" alt="" loading="lazy"></div><h3>${p[0]}</h3><p>${p[1]} · ${fmt(pg(p[1].slice(0,2),'AED'),'AED')}/g today</p></a>`).join('');
+
+const archArt=`<defs>${G('d')}${velvet('v4','.5','.6')}</defs><rect width="640" height="800" fill="url(#v4)"/>${[0,1,2,3,4].map(i=>{const s=1-i*.16,wd=200*s,h=520*s,b=800-i*40;return `<path d="M${320-wd} ${b}V${b-h+wd}Q${320-wd} ${b-h} 320 ${b-h-40*s}Q${320+wd} ${b-h} ${320+wd} ${b-h+wd}V${b}" fill="none" stroke="url(#d)" stroke-opacity="${1-i*.15}" stroke-width="${1+2*s}"/>`}).join('')}`;
+const scaleArt=`<defs>${G('e')}${velvet('v5','.5','.4')}</defs><rect width="640" height="800" fill="url(#v5)"/><path d="M200 470h240M320 470V200M190 230h260" stroke="url(#e)" stroke-width="3"/><path d="M190 230l-54 120h108zM450 230l-54 120h108z" fill="none" stroke="url(#e)" stroke-width="2"/><path d="M136 350q54 34 108 0M396 350q54 34 108 0" fill="none" stroke="url(#e)" stroke-width="2"/><ellipse cx="190" cy="338" rx="34" ry="10" fill="url(#e)"/><rect x="424" y="324" width="52" height="16" fill="url(#e)"/><circle cx="320" cy="190" r="10" fill="url(#e)"/>`;
+
+const CITYIMG=['images/dubai-souk.jpg', 'https://images.pexels.com/photos/15872345/pexels-photo-15872345.jpeg?auto=compress&cs=tinysrgb&w=800', 'https://images.pexels.com/photos/16005628/pexels-photo-16005628.jpeg?auto=compress&cs=tinysrgb&w=800', 'https://images.pexels.com/photos/11130839/pexels-photo-11130839.jpeg?auto=compress&cs=tinysrgb&w=800', 'https://images.pexels.com/photos/18427946/pexels-photo-18427946.jpeg?auto=compress&cs=tinysrgb&w=800', 'https://images.pexels.com/photos/30322631/pexels-photo-30322631.jpeg?auto=compress&cs=tinysrgb&w=800', 'https://images.pexels.com/photos/34035027/pexels-photo-34035027.jpeg?auto=compress&cs=tinysrgb&w=800'];
+const souks=[['Dubai','How creek-side trading in Deira grew into the city of gold.','Read the guide'],['Istanbul','The Grand Bazaar, trading since the fifteenth century.','Read the guide'],['Mumbai','Zaveri Bazaar, old heart of India’s gold and diamond trade.','Read the guide'],['London','Hatton Garden, London’s diamond and jewellery quarter.','Read the guide'],['Antwerp','The diamond district beside Centraal station.','Read the guide'],['Hong Kong','The 999.9 gold counters of Kowloon.','Read the guide'],['Singapore','The goldsmiths of Little India.','Read the guide']];
+const CITIES=[
+ ['Dubai','Deira Gold Souk and Gold Souk Extension',['The story','Traders on Dubai Creek built Deira’s gold souk into one of the world’s great gold markets. The Gold Souk Extension opened alongside it in 2022, and in January 2026 Dubai launched the Dubai Gold District, which welcomed shoppers from more than 147 nationalities in 2025.'],['Where to go','The covered lanes of the old Gold Souk in Deira, then the Gold Souk Extension across the road. Cross the Creek by abra from Bur Dubai for the classic arrival.'],['How to buy','More than 300 retailers sell 18, 21, 22 and 24 karat gold at the posted daily rate. The government checks scales and purity. Bargain on the making charge, never the gold rate.'],['Good to know','5% VAT on jewellery; 0% on investment gold of 99% purity or more. Visitors can reclaim VAT on departure through the Tax Refund for Tourists scheme.'],'https://www.mediaoffice.ae/en/news/2026/january/27-01/dubai-gold-district'],
+ ['Istanbul','The Grand Bazaar (Kapalıçarşı)',['The story','Work on the Grand Bazaar began in 1455–56 under Sultan Mehmed II, as a hall for textiles and jewels. In 1591, 30,000 gold coins were stolen from its old Bedesten, and later found hidden under floor matting.'],['Where to go','Kalpakçılar Caddesi, the gold jewellers’ road, is one of 61 covered streets lined with some 4,000 shops. The Zincirli Hanı still houses jewellery workshops.'],['How to buy','Gold bracelets (bilezik) and coins are traditional buys. Ask for the purity mark, the weight and the day’s rate, and compare a few shops before agreeing.'],['Good to know','Open every day except Sundays and bank holidays, 9:00 to 19:00. Prices are usually in Turkish lira; ask whether the quote includes tax.'],'https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul'],
+ ['Mumbai','Zaveri Bazaar, Bhuleshwar',['The story','A maze of lanes just north of Crawford Market in South Mumbai, home to jewellers such as Tribhovandas Bhimji Zaveri, founded in 1864. An estimated 65% of India’s gold trading is said to originate here.'],['Where to go','The lanes of Zaveri Bazaar for traditional 22 karat bridal and temple jewellery, with wholesalers and retailers side by side.'],['How to buy','Insist on the BIS hallmark with its six-character HUID code, which identifies each piece. Ask for the gold rate, making charge and GST to be shown separately.'],['Good to know','3% GST on the gold and 5% on the making charge. Busiest at Dhanteras, Diwali and Akshaya Tritiya, when prices and crowds both rise.'],'https://en.wikipedia.org/wiki/Zaveri_Bazaar'],
+ ['London','Hatton Garden',['The story','London’s jewellery quarter grew here in the early 19th century and became the centre of the UK diamond trade. In 2015 a safe deposit vault beneath it was the scene of one of Britain’s most famous burglaries.'],['Where to go','Nearly 300 jewellery businesses and over 90 shops, the largest cluster in the UK, a short walk from Farringdon station.'],['How to buy','Look for a UK hallmark from an assay office, the oldest consumer-protection system in the country. For diamonds, ask for a GIA or IGI certificate.'],['Good to know','Jewellery carries 20% VAT; investment gold bars of 99.5% purity and qualifying coins are VAT-exempt.'],'https://en.wikipedia.org/wiki/Hatton_Garden'],
+ ['Antwerp','The diamond district',['The story','Antwerp has been a centre of the diamond trade since the 15th century. In 2012 about 84% of the world’s rough diamonds passed through the district.'],['Where to go','The few streets beside Antwerp Centraal station, home to four diamond bourses, some 1,500 companies and 380 workshops.'],['How to buy','Buy loose stones or set pieces only with an independent lab certificate. Compare cut, colour, clarity and carat, not just the price.'],['Good to know','Belgium’s standard VAT applies to jewellery. Most trading floors are closed to the public; buy from retail jewellers in the district.'],'https://en.wikipedia.org/wiki/Antwerp_diamond_district'],
+ ['Hong Kong','Kowloon and Central',['The story','Hong Kong’s jewellers are known for pure gold: 999.9, or “four nines”, is the local standard for traditional pieces given at weddings and births.'],['Where to go','The jewellery stores along Nathan Road and in Mong Kok, and the older goldsmiths of Central and Sheung Wan.'],['How to buy','Gold is often priced by the tael, about 37.4 grams. Check the purity stamp and whether the quote is per tael or per gram.'],['Good to know','Hong Kong has no sales tax or VAT, one reason it draws gold shoppers from across the region.'],'https://en.wikipedia.org/wiki/Tael'],
+ ['Singapore','Little India',['The story','The goldsmiths of Serangoon Road serve Singapore’s Indian community with 22 karat jewellery in South Indian and North Indian styles.'],['Where to go','The shops along Serangoon Road in Little India, busiest before Deepavali and the wedding season.'],['How to buy','Check the karat stamp and ask for the gold value and workmanship charge separately.'],['Good to know','Investment gold bars of 99.5% purity or more are GST-exempt; jewellery is not. Tourists can claim GST refunds on eligible purchases.'],'https://www.customs.gov.sg/individuals/GST-exemption-for-investment-precious-metals']
+];
+document.getElementById('cities').innerHTML=CITIES.map((c,i)=>`<details id="city-${i}"${i===0?' open':''}><summary><h3>${c[0]}</h3><span>${c[1]}</span></summary><div class="cg">${[c[2],c[3],c[4],c[5]].map(p=>`<div><h4>${p[0]}</h4><p>${p[1]}</p></div>`).join('')}</div><p style="padding-bottom:24px"><a href="${c[6]}" style="font-size:13px;color:var(--gold)">Source</a></p></details>`).join('');
+document.getElementById('rail').innerHTML=souks.map((s,i)=>`<article class="city"><div class="ph"><img src="${CITYIMG[i]}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${i?'center':'28% 50%'}"><svg hidden viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${G('r'+i)}${velvet('rv'+i,'.5','.6')}</defs><rect width="300" height="400" fill="url(#rv${i})"/>${[0,1,2].map(j=>{const s2=1-j*.2,wd=100*s2,h=260*s2,b=400-j*22;return `<path d="M${150-wd} ${b}V${b-h+wd}Q${150-wd} ${b-h} 150 ${b-h-20*s2}Q${150+wd} ${b-h} ${150+wd} ${b-h+wd}V${b}" fill="none" stroke="url(#r${i})" stroke-opacity="${i?.55-j*.12:1-j*.2}" stroke-width="${1+1.5*s2}"/>`}).join('')}</svg></div><h3>${s[0]}</h3><p>${s[1]}</p><a class="st cap" href="#city-${i}" onclick="document.getElementById('city-${i}').open=true">${s[2]}</a></article>`).join('');
+
+const esc=s=>String(s);
+const AVG=[[1970,36],[1971,41],[1972,58],[1973,97],[1974,159],[1975,161],[1976,125],[1977,148],[1978,193],[1979,307],[1980,615],[1981,460],[1982,376],[1983,424],[1984,361],[1985,317],[1986,368],[1987,447],[1988,437],[1989,381],[1990,383],[1991,362],[1992,344],[1993,360],[1994,384],[1995,384],[1996,388],[1997,331],[1998,294],[1999,279],[2000,279],[2001,271],[2002,310],[2003,363],[2004,409],[2005,444],[2006,604],[2007,695],[2008,872],[2009,972],[2010,1225],[2011,1572],[2012,1669],[2013,1411],[2014,1266],[2015,1160],[2016,1251],[2017,1257],[2018,1269],[2019,1393],[2020,1770],[2021,1799],[2022,1800],[2023,1941],[2024,2386],[2025,3432]];
+const NOTES=[[1971,'1971: the dollar’s link to gold ends'],[1980,'1980: inflation peak, $615'],[2011,'2011: after the financial crisis, $1,572'],[2025,'2025: $3,432']];
+const pc=document.getElementById('pchart');
+function drawChart(){const W=pc.clientWidth,H=pc.clientHeight,l=56,r=W<560?24:120,t=24,b=34,x0=AVG[0][0],x1=AVG.at(-1)[0],ym=3600;
+ const X=y=>l+(y-x0)/(x1-x0)*(W-l-r),Y=v=>H-b-v/ym*(H-t-b);
+ const pts=AVG.map(d=>`${X(d[0]).toFixed(1)},${Y(d[1]).toFixed(1)}`).join(' ');
+ let g='';[0,1000,2000,3000].forEach(v=>{g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">$${v.toLocaleString('en-US')}</text>`});
+ const ticks=W<560?[1970,1990,2010,2025]:[1970,1980,1990,2000,2010,2020,2025];ticks.forEach(y=>{g+=`<text x="${X(y)}" y="${H-10}" text-anchor="middle">${y}</text>`});
+ const area=`${X(x0)},${Y(0)} ${pts} ${X(x1)},${Y(0)}`;
+ let n='';NOTES.forEach(([y,s],i)=>{const v=AVG.find(d=>d[0]===y)[1],px=X(y),py=Y(v);const last=i===NOTES.length-1;const tx=last?px+10:(i===2?px-6:px+6),ty=last?py+4:py-(i===0?40:22);if(W<560&&!last&&i!==2)return;n+=`<circle cx="${px}" cy="${py}" r="4" fill="var(--gold)"/>${last?'':`<line x1="${px}" x2="${px}" y1="${py-6}" y2="${ty+4}" stroke="var(--mute)"/>`}<text class="lab" x="${tx}" y="${ty}" text-anchor="${i===2?'end':'start'}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${W<560&&last?'$3,432':s}</text>`});
+ pc.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}<polygon points="${area}" fill="var(--ring)" opacity=".14"/><polyline points="${pts}" fill="none" stroke="var(--ring)" stroke-width="2.5"/>${n}</svg>`}
+const pro=new ResizeObserver(drawChart);pro.observe(pc);
+
+const TL=[['c. 4600–4200 BC','Varna, Bulgaria','The oldest worked gold jewellery yet found, buried in a Copper Age cemetery on the Black Sea coast.'],['c. 2600 BC','Ur, Mesopotamia','Royal tombs filled with gold headdresses, leaves and cups.'],['c. 1323 BC','Egypt','Tutankhamun is buried in a solid gold inner coffin and gold death mask.'],['c. 550 BC','Lydia','King Croesus strikes the first coins of refined gold and silver.'],['1848','California','The gold rush draws some 300,000 people west.'],['1971','Bretton Woods ends','The US stops exchanging dollars for gold at $35 an ounce, and gold floats.'],['20th century','Deira, Dubai','Creek-side traders build the gold souk into one of the world’s great markets.'],['2024','Dubai','A 300.12 kg gold bar sets the world record.']];
+document.getElementById('timeline').innerHTML=TL.map(t=>`<li><span class="d">${t[0]}</span><h3>${t[1]}</h3><p>${t[2]}</p></li>`).join('');
+
+const ST=[['Mining','About 3,672 tonnes of gold were mined in 2025, from open pits, deep underground mines and small-scale workings.'],['Refining','Ore and doré are refined to 99.5% purity or more and cast into bars; large refiners are accredited by the LBMA.'],['Making','Refined gold is minted into bars and coins, or alloyed to 22, 21 or 18 karat and made into jewellery and electronics.'],['Recycling','About 1,404 tonnes came back from old jewellery and scrap in 2025: more than a quarter of all supply.']];
+document.getElementById('steps').innerHTML=ST.map((s,i)=>`<div><span class="n">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+document.getElementById('ethics').innerHTML=['Ask where it came from. Reputable refiners follow the LBMA Responsible Gold Guidance, which screens for conflict, abuse and money laundering.','Small-scale mining supports millions of livelihoods, but mercury used to extract gold there is one of the largest sources of mercury pollution worldwide (UNEP).','Recycled gold has the lowest footprint; ask whether a piece or bar is made from it.','Certified small-scale gold, such as Fairmined, pays miners a premium for safer, mercury-free work.','For diamonds, ask for a conflict-free assurance under the Kimberley Process and a lab certificate.','For watches, papers and serial numbers protect you against stolen and counterfeit pieces.'].map(e=>`<li>${e}</li>`).join('');
+
+const ART=[['270 t','of gold went into electronics in 2025','Gold in AI and electronics','Bonding wire and contacts in chips and data-centre hardware; AI demand kept electronics use steady as consumer gadgets slowed.','World Gold Council','https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/technology'],['−19%','expected fall in solar-panel silver use in 2026','Silver in solar and electric cars','Silver conducts better than any metal, so it is in every solar cell and EV. Makers are now thrifting it as the price climbs.','pv magazine, citing the Silver Institute','https://www.pv-magazine.com/2026/04/15/silver-demand-from-pv-industry-expected-to-drop-19-this-year/'],['400 koz','platinum for hydrogen by 2030, from about 90 koz now','Platinum and hydrogen','Fuel cells and electrolysers use platinum as a catalyst; the market is forecast to run a fourth straight deficit in 2026.','WPIC via Kitco','https://www.kitco.com/news/article/2026-05-22/hydrogen-economy-could-quietly-reshape-platinum-demand-over-next-decade'],['2.94 Moz','platinum for cars in 2026, down 3%','Palladium, platinum and the car','Both clean exhaust in catalytic converters. Each battery car sold needs none, which is the biggest risk to their demand.','WPIC via Kitco','https://www.kitco.com/news/article/2026-03-04/platinum-market-set-fourth-consecutive-annual-deficit-tight-supply-supports']];
+document.getElementById('arts').innerHTML=ART.map(a=>`<article class="art"><span class="big">${a[0]}</span><span class="u">${a[1]}</span><h3>${a[2]}</h3><p>${a[3]}</p><a href="${a[5]}">Source: ${a[4]}</a></article>`).join('');
+
+const TAX=[['UAE','5% VAT','0% on gold of 99% purity or more','Tourists can reclaim VAT through the Tax Refund for Tourists scheme when they leave.'],['Saudi Arabia','15% VAT','Ask the dealer','The higher rate has pushed buyers towards investment products.'],['India','3% GST on the gold, plus 5% on making charges','3% GST','Import duty also applies to gold brought into India.'],['United Kingdom','20% VAT','Exempt: bars of 99.5% or more and qualifying coins','Silver and platinum bullion carry 20% VAT.'],['European Union','Standard VAT, varies by country','Exempt across the EU','Silver bullion carries VAT.'],['Singapore','GST applies','Exempt: gold 99.5%+, silver 99.9%+, platinum 99%+ bars','Jewellery does not qualify for the exemption.'],['United States','State sales tax, varies','Exempt in many states','There is no national VAT.']];
+document.getElementById('taxrows').innerHTML=TAX.map(t=>`<tr><td>${t[0]}</td><td data-l="Jewellery">${t[1]}</td><td data-l="Investment">${t[2]}</td><td data-l="Note">${t[3]}</td></tr>`).join('');
+
+const RES=[['United States',8133.54,'83.8%'],['Germany',3350.3,'84.0%'],['Italy',2451.8,'80.6%'],['France',2437.0,'81.8%'],['China',2386.5,'10.2%'],['Russia',2283.8,'40.6%'],['Switzerland',1039.9,'15.1%'],['India',880.5,'18.1%'],['Japan',845.9,'9.1%'],['Poland',640.6,'29.2%'],['Netherlands',612.5],['Turkey',530.6],['Uzbekistan',431.7],['Taiwan',423.9],['Portugal',382.4],['Kazakhstan',368.6],['Saudi Arabia',323.3],['United Kingdom',310.3],['Lebanon',286.3],['Spain',281.0],['Austria',280.2],['Thailand',234.2],['Belgium',227.2],['Singapore',203.2],['Azerbaijan',178.1],['Iraq',175.0],['Algeria',173.6],['Brazil',172.4],['Libya',146.6],['Philippines',133.5],['Egypt',129.5],['Sweden',125.7],['South Africa',125.5],['Mexico',120.1],['Qatar',115.2],['Greece',114.7],['Hungary',110.0],['South Korea',104.4],['Romania',103.6],['Indonesia',87.1],['Czech Republic',82.4],['Australia',79.8],['Kuwait',79.0],['United Arab Emirates',74.5],['Jordan',73.1],['Denmark',66.5],['Pakistan',64.8],['Argentina',61.7],['Serbia',55.0],['Cambodia',54.4]];
+const tmax=RES[0][1],ozT=32150.7466,bn=t=>t*ozT*SPOT/1e9;
+document.getElementById('topten').innerHTML=RES.slice(0,10).map((r,i)=>`<div class="brow"><span class="r">${i+1}</span><span class="c">${r[0]}</span><span class="t"><i style="width:${(r[1]/tmax*100).toFixed(1)}%"></i></span><span class="v">${Math.round(r[1]).toLocaleString('en-US')} t<small>${r[2]} of reserves · US$${Math.round(bn(r[1])).toLocaleString('en-US')} bn</small></span></div>`).join('');
+document.getElementById('rank50').innerHTML=RES.slice(10).map((r,i)=>`<div><span>${i+11}. ${r[0]}</span><span>${r[1].toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})} t</span></div>`).join('');
+
+const REC=[['300.12 kg','Largest gold bar','Cast by Emirates Minting Factory in Dubai and verified by Guinness World Records in 2024, beating a 2005 record by about 50 kg.','https://www.guinnessworldrecords.com/news/commercial/2024/12/city-of-gold-verifies-largest-ever-bar-of-gold-thats-20-times-heavier-than-a-normal-one'],['5,522 m','Longest gold chain','A 22 karat handmade chain by the Dubai Gold & Jewellery Group, January 2015.','https://www.guinnessworldrecords.com/world-records/88933-longest-gold-chain'],['64 kg','Largest gold ring','Najmat Taiba, the Star of Taiba: 21 karat gold set with more than 5 kg of gems, made in the UAE around 2000.','https://thenationalnews.com/lifestyle/largest-gold-ring-in-the-world-weighing-64kg-on-display-in-the-uae-1.699473'],['$71.2 m','Most expensive diamond at auction','The Pink Star, 59.60 carats, sold at Sotheby’s Hong Kong in April 2017.','https://www.guinnessworldrecords.com/world-records/most-expensive-diamond'],['3,106 ct','Largest gem diamond ever found','The Cullinan, found in South Africa in 1905 and cut into stones for the British Crown Jewels.','https://en.wikipedia.org/wiki/Cullinan_Diamond'],['24K','A gold-plated Cybertruck','A Tesla Cybertruck plated in 24 karat gold went on show at the Dubai Gold Souk Extension in 2024, as a shoppers’ raffle prize.','https://www.thenationalnews.com/lifestyle/motoring/2024/11/15/tesla-cybertruck-gold-souk-dubai']];
+document.getElementById('recs').innerHTML=REC.map(r=>`<article class="rec"><span class="big">${r[0]}</span><h3>${r[1]}</h3><p>${r[2]}</p><a href="${r[3]}">Source</a></article>`).join('');
+
+document.getElementById('sub').addEventListener('submit',e=>{e.preventDefault();document.getElementById('thanks').hidden=false});
+}
+
+(()=>{const c=document.getElementById('sparkle');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const x=c.getContext('2d');let W,H,D=Math.min(devicePixelRatio||1,2),pts=[];
+const size=()=>{W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);const n=Math.round(Math.min(46,W*H/26000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H*.85,r:3+Math.random()*7,p:Math.random()*6.28,s:.6+Math.random()*1.4,g:Math.random()<.55}))};
+const star=(px,py,r,a,gold)=>{const col=gold?'232,207,150':'255,255,255';const gr=x.createRadialGradient(px,py,0,px,py,r*1.6);gr.addColorStop(0,`rgba(${col},${a*.9})`);gr.addColorStop(1,`rgba(${col},0)`);x.fillStyle=gr;x.beginPath();x.arc(px,py,r*1.6,0,6.28);x.fill();x.strokeStyle=`rgba(${col},${a})`;x.lineWidth=.8;x.beginPath();x.moveTo(px-r*2.2,py);x.lineTo(px+r*2.2,py);x.moveTo(px,py-r*2.2);x.lineTo(px,py+r*2.2);x.stroke()};
+let on=true;new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)requestAnimationFrame(tick)}).observe(c);
+const tick=t=>{if(!on)return;x.clearRect(0,0,W,H);for(const q of pts){const a=Math.pow(Math.max(0,Math.sin(t/1000*q.s+q.p)),6);if(a>.02)star(q.x,q.y,q.r*(.5+a*.5),a,q.g)}requestAnimationFrame(tick)};
+addEventListener('resize',size);size();requestAnimationFrame(tick)})();
+</script>
+
+</body>
+</html>
