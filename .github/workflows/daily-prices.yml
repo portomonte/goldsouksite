@@ -15,6 +15,10 @@ jobs:
       - if: github.event_name != 'push'
         run: python3 automation/prices.py
       - run: python3 automation/site/build_pages.py
+      - name: Daily price card (PNG)
+        run: |
+          sudo apt-get install -y -qq librsvg2-bin >/dev/null && mkdir -p ~/.fonts && cp automation/assets/Marcellus-Regular.ttf ~/.fonts/ && fc-cache -f >/dev/null
+          rsvg-convert -w 1080 -h 1080 public/social/price-today.svg -o public/social/price-today.png
       - run: |
           git config user.name "GoldSouk"; git config user.email "info@goldsouk.com"
           git add public && (git diff --cached --quiet || (git commit -m "Daily prices and pages" && git pull --rebase && git push))
