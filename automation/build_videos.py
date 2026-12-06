@@ -109,9 +109,20 @@ def build(job):
     items = [(job['hook'], durs[0], 78, 18)] + [(l, durs[i + 1], 66, 20) for i, l in enumerate(lines)]
     for k, (s, dur, size, wrap) in enumerate(items):
         tf = textfile(tmp, f't{k}.txt', s, wrap)
-        draw.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:line_spacing=14:box=1:boxcolor=0x0B0A0A@0.62:boxborderw=40:x=(w-text_w)/2:y=h*0.62:enable='between(t,{t:.2f},{t+dur:.2f})'")
+        # no box: white Marcellus with a soft shadow over a gentle noir gradient, fading in and out
+        fi = f"if(lt(t-{t:.2f},0.35),(t-{t:.2f})/0.35,if(gt(t,{t+dur-0.35:.2f}),({t+dur:.2f}-t)/0.35,1))"
+        draw.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:line_spacing=16:shadowcolor=0x0B0A0A@0.55:shadowx=0:shadowy=3:x=(w-text_w)/2:y=h*0.70-text_h/2:alpha='{fi}':enable='between(t,{t:.2f},{t+dur:.2f})'")
         t += dur
-    f.append('[body]' + ','.join(draw) + '[txt]')
+    from PIL import Image as _I, ImageDraw as _D
+    gpath = os.path.join(tmp, 'grad.png'); gi = _I.new('RGBA', (1080, 1920), (0, 0, 0, 0)); gd = _D.Draw(gi)
+    for yy in range(860, 1920):
+        k = (yy - 860) / 1060; gd.line([(0, yy), (1080, yy)], fill=(11, 10, 10, int(175 * k ** 1.4)))
+    gi.save(gpath)
+    inputs += ['-loop', '1', '-framerate', '30', '-t', str(body), '-i', gpath]
+    gidx = len([a for a in inputs if a == '-i']) - 1
+    f.append(f'[{gidx}:v]format=rgba[grad]')
+    f.append('[body][grad]overlay=0:0:shortest=1[bodyg]')
+    f.append('[bodyg]' + ','.join(draw) + '[txt]')
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import season_overlay
     m_d = re.search(r'(\d{4}-\d{2}-\d{2})', job['out'])
@@ -121,7 +132,8 @@ def build(job):
     if season and season_overlay.render(season, total, sdir):
         inputs += ['-framerate', '30', '-i', os.path.join(sdir, '%05d.png')]
         f.append('[txt][end]concat=n=2:v=1:a=0[vb]')
-        f.append(f'[{e+2}:v]scale=1080:1920,format=rgba[sn]')
+        sidx = len([a for a in inputs if a == '-i']) - 1
+        f.append(f'[{sidx}:v]scale=1080:1920,format=rgba[sn]')
         f.append('[vb][sn]overlay=0:0:shortest=1:format=auto,format=yuv420p[v]')
         print('season overlay', season)
     else:
