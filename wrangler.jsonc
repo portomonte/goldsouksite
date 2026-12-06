@@ -4,5 +4,6 @@
   "main": "src/worker.js",
   "assets": { "directory": "./public", "binding": "ASSETS", "html_handling": "auto-trailing-slash" },
   "kv_namespaces": [{ "binding": "SUBSCRIBERS" }],
+  "triggers": { "crons": ["*/15 * * * *"] },
   "vars": { "ADMIN_TOKEN_SHA256": "cb0fa2210016f14ebdc7898c712bdc69eccc93711e1b35844c5843aa1f641b2c" }
 }

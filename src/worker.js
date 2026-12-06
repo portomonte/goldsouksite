@@ -47,7 +47,55 @@ export default {
       do { const l = await env.SUBSCRIBERS.list({ prefix: 'dealer:', cursor }); for (const k of l.keys) { const v = JSON.parse(await env.SUBSCRIBERS.get(k.name) || '{}'); rows.push(cols.map(c => '"' + String(v[c] || '').replace(/"/g, '""') + '"').join(',')); } cursor = l.list_complete ? null : l.cursor; } while (cursor);
       return new Response(rows.join('\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'cache-control': 'no-store' } });
     }
+    if (url.pathname === '/api/alert') {
+      if (req.method !== 'POST') return json({ ok: false, error: 'Use POST.' }, 405);
+      let b = {};
+      try { b = await req.json(); } catch (e) { return json({ ok: false, error: 'Please check the form and try again.' }, 400); }
+      if (b.website) return json({ ok: true });
+      const email = String(b.email || '').trim().toLowerCase(), dir = b.dir === 'below' ? 'below' : 'above', price = Number(b.price);
+      const cur = /^[A-Z]{3}$/.test(String(b.cur || '')) ? String(b.cur) : 'USD', unit = b.unit === 'oz' ? 'oz' : 'g', karat = [24, 22, 21, 18].includes(+b.karat) ? +b.karat : 24;
+      if (!EMAIL.test(email)) return json({ ok: false, error: 'Please enter a valid email address.' }, 400);
+      if (!(price > 0 && price < 1e9)) return json({ ok: false, error: 'Please enter a target price.' }, 400);
+      if (!env.SUBSCRIBERS) return json({ ok: false, error: 'Alerts are briefly unavailable. Please try again later.' }, 503);
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), tok = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+      await env.SUBSCRIBERS.put('alert:' + id, JSON.stringify({ id, tok, email, dir, price, cur, unit, karat, at: new Date().toISOString(), fired: false, country: (req.cf && req.cf.country) || '' }));
+      if (b.letter && !(await env.SUBSCRIBERS.get('sub:' + email))) await env.SUBSCRIBERS.put('sub:' + email, JSON.stringify({ email, at: new Date().toISOString(), source: 'price-alert', country: (req.cf && req.cf.country) || '' }));
+      return json({ ok: true });
+    }
+    if (url.pathname === '/api/alert/off') {
+      const id = url.searchParams.get('id') || '', t = url.searchParams.get('t') || '';
+      const v = env.SUBSCRIBERS && JSON.parse(await env.SUBSCRIBERS.get('alert:' + id) || 'null');
+      if (v && v.tok === t) await env.SUBSCRIBERS.delete('alert:' + id);
+      return new Response('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><body style="font-family:Georgia,serif;text-align:center;padding:60px 20px">Your Gold Souk price alert has been removed. <a href="/">goldsouk.com</a></body>', { headers: { 'content-type': 'text/html; charset=utf-8' } });
+    }
     if (url.pathname === '/api/health') return json({ ok: true, kv: !!env.SUBSCRIBERS });
     return env.ASSETS.fetch(req);
+  },
+  // Every 15 minutes: check gold against each alert; email through Resend once RESEND_API_KEY and ALERT_FROM are set.
+  async scheduled(ev, env, ctx) {
+    if (!env.SUBSCRIBERS) return;
+    let spot; try { spot = (await (await fetch('https://api.gold-api.com/price/XAU')).json()).price; } catch (e) { return; }
+    if (!(spot > 0)) return;
+    const PEG = { USD: 1, AED: 3.6725, SAR: 3.75, QAR: 3.64, BHD: 0.376, OMR: 0.3845 }; let fx = null;
+    const rate = async c => { if (PEG[c]) return PEG[c]; if (!fx) { try { fx = (await (await fetch('https://api.frankfurter.app/latest?from=USD')).json()).rates || {}; } catch (e) { fx = {}; } } return fx[c]; };
+    const KAR = { 24: 0.999, 22: 0.916, 21: 0.875, 18: 0.75 };
+    let cursor;
+    do {
+      const l = await env.SUBSCRIBERS.list({ prefix: 'alert:', cursor });
+      for (const k of l.keys) {
+        const a = JSON.parse(await env.SUBSCRIBERS.get(k.name) || 'null'); if (!a || a.fired) continue;
+        const r = await rate(a.cur); if (!r) continue;
+        const now = (a.unit === 'oz' ? spot : spot / 31.1035 * KAR[a.karat]) * r;
+        const hit = a.dir === 'above' ? now >= a.price : now <= a.price; if (!hit) continue;
+        if (!env.RESEND_API_KEY || !env.ALERT_FROM) continue; // stored until email sending is switched on
+        const what = a.unit === 'oz' ? 'Gold spot, per troy ounce' : `${a.karat} karat gold, per gram`;
+        const fmt = v => new Intl.NumberFormat('en-GB', { style: 'currency', currency: a.cur, maximumFractionDigits: 2 }).format(v);
+        const off = `https://goldsouk.com/api/alert/off?id=${a.id}&t=${a.tok}`;
+        const html = `<div style="font-family:Georgia,serif;color:#0B0A0A;max-width:520px"><p style="letter-spacing:.3em">GOLD SOUK</p><p>${what} is now <b>${fmt(now)}</b>, ${a.dir} your alert of ${fmt(a.price)}.</p><p style="color:#67625C;font-size:13px">Spot price from gold-api.com at ${new Date().toUTCString()}${a.cur !== 'USD' ? ', converted at the ECB or pegged rate' : ''}. Shop prices add a making charge and, in the UAE, 5% VAT. This is information, not investment advice.</p><p><a href="https://goldsouk.com/gold-rate-dubai">Today's rates on goldsouk.com</a></p><p style="font-size:12px;color:#67625C">This alert has now been used. <a href="${off}">Remove it</a>.</p></div>`;
+        const res = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from: env.ALERT_FROM, to: [a.email], subject: `Gold ${a.dir} ${fmt(a.price)}: your Gold Souk alert`, html }) });
+        if (res.ok) { a.fired = true; a.firedAt = new Date().toISOString(); a.firedPrice = now; await env.SUBSCRIBERS.put(k.name, JSON.stringify(a)); }
+      }
+      cursor = l.list_complete ? null : l.cursor;
+    } while (cursor);
   }
 };
