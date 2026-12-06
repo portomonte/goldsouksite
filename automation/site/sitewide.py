@@ -138,9 +138,9 @@ def rules(path, s):
     # 9. every value on the site is an indicative valuation, never a quote or an offer (owner's decision, 6 December 2026)
     if '<footer' in s and 'class="valnote"' not in s:
         if rel.startswith('ar/'):
-            vn = 'جميع الأسعار والقيم على Gold Souk تقديرية، محسوبة من سعر السوق العالمي. ليست عرضًا للشراء أو البيع، وليست ملزمة، وليست نصيحة مالية. Gold Souk لا يبيع الذهب ولا يشتريه.'
+            vn = 'جميع الأسعار والقيم على Gold Souk تقديرية، محسوبة من سعر السوق العالمي. ليست عرضًا للشراء أو البيع، وليست ملزمة، وليست نصيحة مالية، ولا يتحمل Gold Souk أي مسؤولية عن القرارات المبنية عليها. Gold Souk لا يبيع الذهب ولا يشتريه.'
         else:
-            vn = 'All prices and values on Gold Souk are indicative valuations worked out from the international spot price. They are not binding, not a quote, and not an offer by Gold Souk to buy or sell. Information only, not financial advice. Gold Souk does not buy or sell gold.'
+            vn = 'All prices and values on Gold Souk are indicative valuations worked out from the international spot price. They are not binding, not a quote, and not an offer by Gold Souk to buy or sell. Gold prices are live and change all the time. Information only, not financial advice, and Gold Souk accepts no liability for decisions made on it. Gold Souk does not buy or sell gold.'
         s = s.replace('</footer>', f'<p class="valnote" style="margin-top:14px;font-size:12px;opacity:.75;max-width:760px;margin-left:auto;margin-right:auto;line-height:1.5">{vn}</p></footer>', 1)
     # 10. the hallmarks guide explains what an XRF test is (owner's request, 6 December 2026)
     if rel == 'guides/hallmarks.html' and 'id="xrf"' not in s:
