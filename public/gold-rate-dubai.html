@@ -66,7 +66,7 @@ $('when').innerHTML=`Spot gold US$${d.price.toLocaleString('en-US',{maximumFract
 const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'});
 const past=hist.filter(x=>x.date<today);const ch=(p,lbl)=>{if(!p)return '';const v=(d.price-p.xau)/p.xau*100;return `<span class="${v>=0?'up':'dn'}">${v>=0?'+':''}${v.toFixed(2)}%</span> ${lbl}`};
 const y=past[past.length-1],w=past.find(x=>x.date>=new Date(Date.now()-7*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'}));
-$('chg').innerHTML=[ch(y,'since yesterday'),ch(w&&w!==y?w:null,'over the week')].filter(Boolean).join(' · ')||'Daily history begins on 7 December 2026.';
+$('chg').innerHTML=[ch(y,'since yesterday'),ch(w&&w!==y?w:null,'over the week')].filter(Boolean).join(' · ')||'Daily history begins on 6 December 2026.';
 const sel=$('cur');const show=()=>{const c=sel.value,r=rates[c]||(c==='AED'?PEG:null);if(!r)return;const usdg=d.price/OZ;
 $('conv').innerHTML=K.map(([k,f])=>`<div class="row"><span>${k} karat</span><span>${fmt(usdg*f*(c==='AED'?PEG:r),c)} a gram</span></div>`).join('')};
 const pref=['INR','PHP','GBP','EUR','USD','CNY','AUD','CAD','SGD','HKD','CHF','JPY','ZAR','TRY','IDR','MYR','THB','KRW','SEK','NOK','DKK','PLN','NZD','BRL','MXN','HUF','CZK','RON','ILS'];
