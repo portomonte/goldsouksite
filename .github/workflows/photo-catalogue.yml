@@ -1,0 +1,19 @@
+name: Photo catalogue
+on:
+  push:
+    paths: ['automation/photo_queries.json', 'automation/photo_catalogue.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python3 automation/photo_catalogue.py
+      - run: |
+          git config user.name "GoldSouk"; git config user.email "info@goldsouk.com"
+          git add public/photos-cat && git commit -m "Photo catalogue" && git pull --rebase && git push
