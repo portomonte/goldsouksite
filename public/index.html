@@ -780,7 +780,7 @@ x.fillStyle=ink;x.fill(SL.body);x.strokeStyle='#B89A62';x.lineWidth=1.6;x.stroke
 x.lineWidth=2.2;x.lineCap='round';x.beginPath();x.moveTo(70,46);x.lineTo(2,46);x.bezierCurveTo(-7,46,-9,38,-3,35.5);x.bezierCurveTo(0,34.5,2,37,0,39);x.moveTo(16,36);x.lineTo(13,46);x.moveTo(52,37);x.lineTo(55,46);x.stroke();
 x.restore()};
 const SANTA=new Image();SANTA.decoding='async';SANTA.src='/images/santa-sleigh.webp';
-const sleighImg=t=>{const P=60000,u=(t%P)/P;if(u>.24)return true;const k=u/.24,m=W<700,w=Math.min(W*(m?.9:.56),980),h=w*SANTA.height/SANTA.width;
+const sleighImg=t=>{const P=60000,u=(t%P)/P;if(u>.24)return true;const k=u/.24,m=W<700,w=Math.min(W*(m?.72:.4),720),h=w*SANTA.height/SANTA.width;
 const X=W+20-k*(W+w+40),Y=H*(m?.06:.07)-Math.sin(k*Math.PI)*H*.04+Math.sin(t/520)*4;
 x.save();x.globalAlpha=Math.min(1,k*14,(1-k)*14);
 for(let j=0;j<16;j++){const tx=X+w*.97+j*14+Math.sin(t/90+j*7)*4,ty=Y+h*.62+j*1.6+Math.sin(t/230+j)*3;x.fillStyle=`rgba(255,244,214,${(.75-j*.045)*x.globalAlpha})`;x.beginPath();x.arc(tx,ty,Math.max(.4,2.2-j*.12),0,6.28);x.fill()}
