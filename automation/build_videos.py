@@ -9,7 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, 'automation', 'assets')
 FONT = os.path.join(A, 'Marcellus-Regular.ttf')
 KEY = os.environ.get('PIXABAY_API_KEY', '')
-TRACKS = ['Inspired', 'Pamgaea', 'Cipher', 'Deliberate Thought', 'Funkorama', 'Local Forecast - Elevator']
+# Calm, premium-sounding piano and strings only (no lift music, no funk); unknown names are skipped
+TRACKS = ['Clean Soul', 'Dreamer', 'Inspired', 'Deliberate Thought', 'Gymnopedie No 1', 'Fireflies and Stardust', 'Night in Venice', 'Healing']
 UA = {'User-Agent': 'GoldSouk video builder (info@goldsouk.com)'}
 
 def get(url, path=None):
@@ -140,7 +141,7 @@ def build(job):
         print('season overlay', season)
     else:
         f.append('[txt][end]concat=n=2:v=1:a=0[v]')
-    f.append(f'[{e+1}:a]atrim=duration={total},afade=t=in:d=0.5,afade=t=out:st={total-1.5}:d=1.5,volume=0.8[a]')
+    f.append(f'[{e+1}:a]atrim=duration={total},afade=t=in:d=0.5,afade=t=out:st={total-1.5}:d=1.5,volume=0.65[a]')
     run(['ffmpeg', '-y', '-loglevel', 'error'] + inputs + ['-filter_complex', ';'.join(f), '-map', '[v]', '-map', '[a]',
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-c:a', 'aac', '-b:a', '160k', '-t', str(total), '-movflags', '+faststart', out])
     json.dump({'music_credit': credit, 'footage': 'Pixabay (Pixabay Content Licence)', 'seconds': total, 'clips': used_ids}, open(out[:-4] + '.json', 'w'))
