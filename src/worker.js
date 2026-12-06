@@ -5,8 +5,20 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i;
 
+// New sign-up: email info@goldsouk.com and add the address to the Resend newsletter audience.
+// Inert until RESEND_API_KEY (secret) and ALERT_FROM (verified sender) are set; NOTIFY_TO defaults to info@goldsouk.com.
+async function notifySignup(env, r) {
+  if (!env.RESEND_API_KEY || !env.ALERT_FROM) return;
+  const h = { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' };
+  const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  try {
+    await fetch('https://api.resend.com/emails', { method: 'POST', headers: h, body: JSON.stringify({ from: env.ALERT_FROM, to: [env.NOTIFY_TO || 'info@goldsouk.com'], reply_to: r.email, subject: 'New Gold Souk letter subscriber: ' + r.email, html: `<div style="font-family:Georgia,serif;color:#0B0A0A"><p style="letter-spacing:.3em">GOLD SOUK</p><p>New subscriber to the Gold Souk letter.</p><p><b>${esc(r.email)}</b><br>Page: ${esc(r.source) || '/'}<br>Country: ${esc(r.country) || 'unknown'}<br>Time: ${esc(r.at)}</p></div>` }) });
+    if (env.RESEND_SEGMENT_ID) await fetch('https://api.resend.com/contacts', { method: 'POST', headers: h, body: JSON.stringify({ email: r.email, unsubscribed: false, segments: [{ id: env.RESEND_SEGMENT_ID }] }) });
+  } catch (e) {}
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === '/api/subscribe') {
       if (req.method !== 'POST') return json({ ok: false, error: 'Use POST.' }, 405);
@@ -17,7 +29,11 @@ export default {
       if (!EMAIL.test(email)) return json({ ok: false, error: 'Please enter a valid email address.' }, 400);
       if (!env.SUBSCRIBERS) return json({ ok: false, error: 'Sign-up is briefly unavailable. Please try again later.' }, 503);
       const key = 'sub:' + email, had = await env.SUBSCRIBERS.get(key);
-      if (!had) await env.SUBSCRIBERS.put(key, JSON.stringify({ email, at: new Date().toISOString(), source: String(b.source || '').slice(0, 120), country: (req.cf && req.cf.country) || '' }));
+      if (!had) {
+        const rec = { email, at: new Date().toISOString(), source: String(b.source || '').slice(0, 120), country: (req.cf && req.cf.country) || '' };
+        await env.SUBSCRIBERS.put(key, JSON.stringify(rec));
+        ctx.waitUntil(notifySignup(env, rec));
+      }
       return json({ ok: true });
     }
     if (url.pathname === '/api/subscribers.csv') {
