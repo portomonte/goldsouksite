@@ -142,6 +142,10 @@ def rules(path, s):
         else:
             vn = 'All prices and values on Gold Souk are indicative valuations worked out from the international spot price. They are not binding, not a quote, and not an offer by Gold Souk to buy or sell. Information only, not financial advice. Gold Souk does not buy or sell gold.'
         s = s.replace('</footer>', f'<p class="valnote" style="margin-top:14px;font-size:12px;opacity:.75;max-width:760px;margin-left:auto;margin-right:auto;line-height:1.5">{vn}</p></footer>', 1)
+    # 10. the hallmarks guide explains what an XRF test is (owner's request, 6 December 2026)
+    if rel == 'guides/hallmarks.html' and 'id="xrf"' not in s:
+        k = 'ask for an XRF test before paying.</li></ol></div>'
+        s = s.replace(k, k + '<h2 id="xrf">What is an XRF test?</h2><p>XRF stands for X-ray fluorescence. A handheld or bench analyser aims a small X-ray beam at the metal, and each element in it gives back light at its own signature energy. In a few seconds the screen shows the make-up: for example 91.6% gold, with the rest silver and copper, which is 22 karat. Nothing is scratched, melted or marked.</p><p>Many souk jewellers and every assay office have one. Ask to watch the reading and compare it with the stamp and the invoice. Its limit: it reads only the surface, so heavy plating over another metal, or a hollow or filled piece, can give a misleading result. For a bar or a large purchase with doubts, an assay office can do a full test.</p>', 1)
     return s
 
 
