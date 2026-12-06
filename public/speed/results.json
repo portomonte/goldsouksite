@@ -1,18 +1,18 @@
 {
- "taken_utc": "2026-12-06T21:04",
+ "taken_utc": "2026-12-06T21:10",
  "tool": "Lighthouse (mobile emulation, simulated slow 4G), GitHub Actions runner, median of 3",
  "sites": {
   "https://goldsouk.com/": {
-   "perf": 84,
+   "perf": 85,
    "seo": 100,
    "a11y": 99,
    "bp": 96,
-   "fcp": 1.735,
-   "lcp": 2.956,
-   "tbt": 86.557,
+   "fcp": 1.761,
+   "lcp": 2.839,
+   "tbt": 0,
    "cls": 0.196,
-   "si": 1.735,
-   "bytes": 1850336
+   "si": 1.761,
+   "bytes": 907352
   },
   "https://www.kitco.com/": {
    "perf": 20,
@@ -139,12 +139,7 @@
   [
    "largest-contentful-paint",
    "Largest Contentful Paint",
-   "3.0\u00a0s"
-  ],
-  [
-   "max-potential-fid",
-   "Max Potential First Input Delay",
-   "290\u00a0ms"
+   "2.8\u00a0s"
   ],
   [
    "cumulative-layout-shift",
@@ -159,17 +154,17 @@
   [
    "mainthread-work-breakdown",
    "Minimize main-thread work",
-   "5.7\u00a0s"
+   "3.4\u00a0s"
   ],
   [
    "largest-contentful-paint-element",
    "Largest Contentful Paint element",
-   "2,960\u00a0ms"
+   "2,840\u00a0ms"
   ],
   [
    "layout-shifts",
    "Avoid large layout shifts",
-   "1 layout shift found"
+   "2 layout shifts found"
   ],
   [
    "heading-order",
@@ -184,7 +179,7 @@
   [
    "uses-responsive-images",
    "Properly size images",
-   "Est savings of 87\u00a0KiB"
+   "Est savings of 64\u00a0KiB"
   ],
   [
    "legacy-javascript",
@@ -207,14 +202,9 @@
    null
   ],
   [
-   "forced-reflow-insight",
-   "Forced reflow",
-   null
-  ],
-  [
    "image-delivery-insight",
    "Improve image delivery",
-   "Est savings of 406\u00a0KiB"
+   "Est savings of 183\u00a0KiB"
   ],
   [
    "network-dependency-tree-insight",
