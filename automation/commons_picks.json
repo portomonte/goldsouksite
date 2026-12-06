@@ -358,5 +358,39 @@
    "desc": "This is a photo of the Gold Souk in Deira, Dubai, United Arab Emirates on 9 May 2007.",
    "page": "https://commons.wikimedia.org/wiki/File:Dubai_Gold_Souk_on_9_May_2007_Pict_3.jpg"
   }
+ ],
+ "fut": [
+  {
+   "title": "File:ChipScaleClock2 HR.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/ChipScaleClock2_HR.jpg/960px-ChipScaleClock2_HR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lic": "Public domain",
+   "artist": "NIST",
+   "desc": "Chip-Scale Atomic Clock Unveiled by NIST. Original caption: \"The physics package of the NIST chip-scale atomic clock includes (from the bottom) a laser, a lens, an optical attenuator to reduce the las",
+   "page": "https://commons.wikimedia.org/wiki/File:ChipScaleClock2_HR.jpg"
+  },
+  {
+   "title": "File:Ground mounted solar panels.gk.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Ground_mounted_solar_panels.gk.jpg/960px-Ground_mounted_solar_panels.gk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lic": "CC BY-SA 4.0",
+   "artist": "Grendelkhan",
+   "desc": "Ground-mounted solar panels in Storrs, CT. The panels are SolarWorld Sunmodule SW265 Mono panels, manufactured in the second quarter of 2013 according to stickers on the back.",
+   "page": "https://commons.wikimedia.org/wiki/File:Ground_mounted_solar_panels.gk.jpg"
+  },
+  {
+   "title": "File:Fuel cell NASA p48600ac.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Fuel_cell_NASA_p48600ac.jpg/960px-Fuel_cell_NASA_p48600ac.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lic": "Public domain",
+   "artist": "",
+   "desc": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Fuel_cell_NASA_p48600ac.jpg"
+  },
+  {
+   "title": "File:Catalytic converter (4292886769).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Catalytic_converter_%284292886769%29.jpg/960px-Catalytic_converter_%284292886769%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lic": "CC BY 2.0",
+   "artist": "Oak Ridge National Laboratory",
+   "desc": "ORNL's Fuels Engines and Emissions Research Center develops advanced catalyst technologies to control vehicle emissions of unburned fuel, nitrogen oxides and particulates, like soot. In this picture,",
+   "page": "https://commons.wikimedia.org/wiki/File:Catalytic_converter_(4292886769).jpg"
+  }
  ]
 }
