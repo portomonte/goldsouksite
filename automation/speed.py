@@ -23,5 +23,7 @@ for url in [u for u in json.load(open(os.path.join(ROOT, 'automation', 'speed_si
         res['sites'][url] = {k: round(statistics.median(r[k] for r in runs), 3) for k in runs[0]}
         if url.startswith('https://goldsouk'):
             res['goldsouk_audits'] = [(k, v['title'], v.get('displayValue')) for k, v in a.items() if v.get('score') is not None and v['score'] < 0.9 and v.get('scoreDisplayMode') in ('numeric', 'binary', 'metricSavings')]
+            det = lambda k: [{kk: (str(vv)[:300]) for kk, vv in it.items()} for it in (a.get(k, {}).get('details', {}) or {}).get('items', [])[:8]]
+            res['goldsouk_details'] = {k: det(k) for k in ('layout-shifts', 'errors-in-console', 'largest-contentful-paint-element', 'render-blocking-insight', 'render-blocking-resources', 'network-dependency-tree-insight')}
     print(url, res['sites'].get(url))
 json.dump(res, open(os.path.join(out, 'results.json'), 'w'), indent=1)
