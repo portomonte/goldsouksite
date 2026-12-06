@@ -74,8 +74,11 @@ def build(job):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     tmp = tempfile.mkdtemp()
     lines = job.get('lines', [])
-    HOOK, LINE, END, CUT = 2.6, 2.8, 2.2, 1.8
-    body = HOOK + LINE * len(lines)
+    # Each caption stays on screen long enough to read: about 2.2 words a second plus a beat, never under 3 s
+    rd = lambda s: round(max(3.0, 1.4 + len(s.split()) / 2.2), 2)
+    END, CUT = 2.6, 2.4
+    durs = [rd(job['hook'])] + [rd(l) for l in lines]
+    body = sum(durs)
     total = body + END
     n = max(3, int(body / CUT + 0.999))
     lib = json.load(open(os.path.join(ROOT, 'automation', 'clips.json')))
@@ -103,7 +106,7 @@ def build(job):
     inputs += ['-stream_loop', '-1', '-i', m]
     # captions: hook then each line, on a translucent noir band
     draw, t = [], 0.0
-    items = [(job['hook'], HOOK, 78, 18)] + [(l, LINE, 66, 20) for l in lines]
+    items = [(job['hook'], durs[0], 78, 18)] + [(l, durs[i + 1], 66, 20) for i, l in enumerate(lines)]
     for k, (s, dur, size, wrap) in enumerate(items):
         tf = textfile(tmp, f't{k}.txt', s, wrap)
         draw.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:line_spacing=14:box=1:boxcolor=0x0B0A0A@0.62:boxborderw=40:x=(w-text_w)/2:y=h*0.62:enable='between(t,{t:.2f},{t+dur:.2f})'")
