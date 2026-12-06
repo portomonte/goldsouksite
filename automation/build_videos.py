@@ -83,11 +83,11 @@ def build(job):
     n = max(3, int(body / CUT + 0.999))
     lib = json.load(open(os.path.join(ROOT, 'automation', 'clips.json')))
     pool = [c for p in job.get('pools', ['gold']) for c in lib.get(p, [])]
-    random.shuffle(pool); seen = set(); cs = []
+    random.shuffle(pool); seen = set(); cs = []; used_ids = []
     for c in pool:
         if c['id'] in seen: continue
         seen.add(c['id']); f = os.path.join(tmp, f"c{c['id']}.mp4")
-        try: get(c['url'], f); cs.append((f, c['dur']))
+        try: get(c['url'], f); cs.append((f, c['dur'])); used_ids.append(c['id'])
         except Exception as e: print('clip', c['id'], e)
         if len(cs) >= n: break
     if not cs: raise SystemExit('no footage')
@@ -143,7 +143,7 @@ def build(job):
     f.append(f'[{e+1}:a]atrim=duration={total},afade=t=in:d=0.5,afade=t=out:st={total-1.5}:d=1.5,volume=0.8[a]')
     run(['ffmpeg', '-y', '-loglevel', 'error'] + inputs + ['-filter_complex', ';'.join(f), '-map', '[v]', '-map', '[a]',
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-c:a', 'aac', '-b:a', '160k', '-t', str(total), '-movflags', '+faststart', out])
-    json.dump({'music_credit': credit, 'footage': 'Pixabay (Pixabay Content Licence)', 'seconds': total}, open(out[:-4] + '.json', 'w'))
+    json.dump({'music_credit': credit, 'footage': 'Pixabay (Pixabay Content Licence)', 'seconds': total, 'clips': used_ids}, open(out[:-4] + '.json', 'w'))
     print('built', job['out'], total, credit)
 
 if __name__ == '__main__':
