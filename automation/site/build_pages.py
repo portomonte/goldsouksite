@@ -253,9 +253,26 @@ def build_credits(urls):
     urls.append('/credits')
 
 
+def build_links(urls):
+    """Link-in-bio page for the social profiles: one tap to today's rate, alerts, the letter and the guides."""
+    items = [('/gold-rate-dubai', "Today's gold rate in Dubai", '24, 22, 21 and 18 karat, per gram'),
+             ('/#alerts', 'Set a gold price alert', 'One email when gold crosses your price'),
+             ('/report/', 'The Gold Report', 'What moved gold, every morning'),
+             ('/#today', 'Fair-price check', 'Work out what a piece should cost'),
+             ('/guides/hallmarks', 'Reading a hallmark', 'What 999, 916, 875 and 750 mean'),
+             ('/guides/making-charges', 'Making charges', 'Where there is room to bargain'),
+             ('/#souks', 'The great souks', 'Dubai, Istanbul, Mumbai, London and more')]
+    lis = ''.join(f'<a class="lk" href="{u}"><b>{html.escape(t)}</b><span>{html.escape(d)}</span></a>' for u, t, d in items)
+    body = ('<style>.lk{display:block;border:1px solid var(--line);padding:18px 20px;margin:12px 0;text-decoration:none;color:var(--ink)}.lk b{display:block;font:400 20px Marcellus,serif}.lk span{color:var(--mute);font-size:14px}.lk:hover{border-color:var(--ink)}</style>'
+            '<div class="hero g"><span class="k cap">@goldsouk.official</span><h1>The world’s gold souks, priced and explained</h1><p class="lead">An independent guide. Start here.</p></div>'
+            f'<main class="g" style="max-width:640px">{lis}</main>')
+    open(os.path.join(PUB, 'links.html'), 'w').write(page('/links', 'Gold Souk: start here', 'Today’s gold rate, price alerts, the Gold Report and the buying guides, in one place.', body))
+    urls.append('/links')
+
+
 def main():
     urls = ['/']
-    build_guides(urls); build_rate(urls); build_history(urls); build_about(urls); build_reports(urls); build_credits(urls)
+    build_guides(urls); build_rate(urls); build_history(urls); build_about(urls); build_reports(urls); build_credits(urls); build_links(urls)
     import build_tools; build_tools.build_all(urls)
     import build_more; build_more.build_all(urls)
     import build_fun; build_fun.build_all(urls)
