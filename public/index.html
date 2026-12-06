@@ -1,11 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="An independent guide to buying gold, silver, platinum, diamonds and fine watches in the great souks of the world, starting in Dubai.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.band{position:relative;height:clamp(280px,46vw,560px);overflow:hidden;margin:0;background:var(--noir)}
+.band img{width:100%;height:100%;object-fit:cover;display:block}
+.band figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(24px,4vw,48px) max(4vw,16px);color:#fff;background:linear-gradient(0deg,rgba(11,10,10,.6),rgba(11,10,10,0));font-family:Marcellus,serif;font-size:clamp(26px,3.4vw,46px);line-height:1.1}
+.band figcaption small{display:block;font:300 13px Jost,sans-serif;letter-spacing:.04em;color:#e9e2d6;margin-top:10px}
+@media(max-width:720px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;gap:2px 22px;padding-bottom:12px}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap}}
+</style>
 </head>
 <body>
 <title>Gold Souk</title>
@@ -248,6 +253,7 @@ footer a:hover{color:#f3eee6}
  </div>
 </section>
 
+<figure class="band"><img src="images/gold-bars.jpg" alt="" loading="lazy"><figcaption>The price of gold, today<small>Live spot prices, converted to the gram</small></figcaption></figure>
 <section class="sec g" id="today" style="border-top:1px solid var(--line)">
  <div class="wrap today">
   <div>
@@ -255,7 +261,7 @@ footer a:hover{color:#f3eee6}
    <p style="color:var(--mute);margin-top:12px">The value of the metal alone, per gram at each common purity, before any making charge.</p>
    <div class="toggle" role="group" aria-label="Currency"><button type="button" data-c="AED" aria-pressed="true">AED</button><button type="button" data-c="USD" aria-pressed="false">USD</button><button type="button" data-c="EUR" aria-pressed="false">EUR</button></div>
    <div id="plist"></div>
-   <p class="fine">Indicative, from closing spot prices on 2 December 2026: gold US$3,660.96, silver US$44.53, platinum US$1,309.98 and palladium US$951.45 an ounce (<a href="https://metalcharts.org/market-report/2026-12-02">metalcharts.org</a>). Live at launch.</p>
+   <p class="fine" id="psrc">Indicative, from closing spot prices on 2 December 2026: gold US$3,660.96, silver US$44.53, platinum US$1,309.98 and palladium US$951.45 an ounce (<a href="https://metalcharts.org/market-report/2026-12-02">metalcharts.org</a>). Live at launch.</p>
   </div>
   <div class="calc" aria-live="polite">
    <div>
@@ -275,6 +281,7 @@ footer a:hover{color:#f3eee6}
  </div>
 </section>
 
+<figure class="band"><img src="https://images.pexels.com/photos/30557505/pexels-photo-30557505.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="" loading="lazy"><figcaption>Know what you are buying<small>The checks every buyer can make</small></figcaption></figure>
 <section class="sec g" id="fake" style="background:var(--studio)">
  <div class="wrap">
   <div class="head"><h2>How to spot fake gold</h2><p>No single home test proves gold is real, but together these checks catch most fakes. A reputable shop will test a piece in front of you.</p></div>
@@ -331,6 +338,7 @@ footer a:hover{color:#f3eee6}
  </div>
 </section>
 
+<figure class="band"><img src="https://images.pexels.com/photos/15872345/pexels-photo-15872345.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="" loading="lazy"><figcaption>Six thousand years of gold<small>From the first coins to the great souks</small></figcaption></figure>
 <section class="sec g" id="history" style="background:var(--studio)">
  <div class="wrap">
   <div class="head"><h2>Six thousand years of gold</h2><p>Gold was worked into jewellery long before it was money. The story, from the oldest pieces ever found to the souks of today.</p></div>
@@ -363,6 +371,7 @@ footer a:hover{color:#f3eee6}
  </div>
 </section>
 
+<figure class="band"><img src="images/kilo-bars.jpg" alt="" loading="lazy"><figcaption>From mine to market<small>How gold is mined, refined and made</small></figcaption></figure>
 <section class="sec g" id="mine">
  <div class="wrap">
   <div class="head"><h2>From mine to market</h2><p>How gold is mined, refined and made, and the questions every buyer should ask about where it came from.</p></div>
@@ -382,6 +391,7 @@ footer a:hover{color:#f3eee6}
  </div>
 </section>
 
+<figure class="band"><img src="images/bar-rows.jpg" alt="" loading="lazy"><figcaption>Who holds the gold<small>The world's official reserves</small></figcaption></figure>
 <section class="sec g" id="reserves">
  <div class="wrap">
   <div class="head"><h2>Who holds the gold</h2><p>Official gold holdings worldwide total about 36,535 tonnes. The United States alone holds more than twice as much as any other country.</p></div>
@@ -426,6 +436,7 @@ footer a:hover{color:#f3eee6}
  </div>
 </section>
 
+<figure class="band"><img src="images/dubai-souk.jpg" alt="" loading="lazy"><figcaption>The great souks<small>Where the world buys its gold</small></figcaption></figure>
 <section class="sec g" id="souks" style="background:var(--studio)">
  <div class="wrap">
   <div class="head"><h2>The souks and their stories</h2><p>Seven great markets for gold and diamonds: their history, where to go, how to buy and what to know.</p></div>
@@ -468,7 +479,7 @@ footer a:hover{color:#f3eee6}
 
 <script>
 {
-const SPOT=3660.96,MET={ag:44.53,pt:1309.98,pd:951.45},OZ=31.1035,FX={AED:3.6725,USD:1,EUR:.86},KAR={24:.999,22:.916,21:.875,18:.75};
+let SPOT=3660.96,MET={ag:44.53,pt:1309.98,pd:951.45},OZ=31.1035,FX={AED:3.6725,USD:1,EUR:.86},KAR={24:.999,22:.916,21:.875,18:.75};
 const pg=(k,c)=>SPOT/OZ*KAR[k]*FX[c];
 const fmt=(v,c)=>{const d=c==='AED'&&v>=100?0:2;return ({AED:'AED ',USD:'US$',EUR:'€'}[c])+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 ['24','22'].forEach(k=>document.getElementById('p'+k).textContent=fmt(pg(k,'AED'),'AED'));
@@ -562,7 +573,7 @@ function drawChart(){const W=pc.clientWidth,H=pc.clientHeight,l=56,r=W<560?24:12
  pc.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}<polygon points="${area}" fill="var(--ring)" opacity=".14"/><polyline points="${pts}" fill="none" stroke="var(--ring)" stroke-width="2.5"/>${n}</svg>`}
 const pro=new ResizeObserver(drawChart);pro.observe(pc);
 
-const TL=[['c. 4600–4200 BC','Varna, Bulgaria','The oldest worked gold jewellery yet found, buried in a Copper Age cemetery on the Black Sea coast.'],['c. 2600 BC','Ur, Mesopotamia','Royal tombs filled with gold headdresses, leaves and cups.'],['c. 1323 BC','Egypt','Tutankhamun is buried in a solid gold inner coffin and gold death mask.'],['c. 550 BC','Lydia','King Croesus strikes the first coins of refined gold and silver.'],['1848','California','The gold rush draws some 300,000 people west.'],['1971','Bretton Woods ends','The US stops exchanging dollars for gold at $35 an ounce, and gold floats.'],['20th century','Deira, Dubai','Creek-side traders build the gold souk into one of the world’s great markets.'],['2024','Dubai','A 300.12 kg gold bar sets the world record.']];
+const TL=[['c. 4600–4200 BC','Varna, Bulgaria','The oldest worked gold jewellery yet found, buried in a Copper Age cemetery on the Black Sea coast.'],['c. 2600 BC','Ur, Mesopotamia','Royal tombs filled with gold headdresses, leaves and cups.'],['c. 1323 BC','Egypt','Tutankhamun is buried in a solid gold inner coffin and gold death mask.'],['c. 550 BC','Lydia','King Croesus strikes the first coins of refined gold and silver.'],['1848','California','The gold rush draws some 300,000 people west.'],['1971','Bretton Woods ends','The US stops exchanging dollars for gold at $35 an ounce, and gold floats.'],['20th century','Deira, Dubai','Creek-side traders build the gold souk into one of the world’s great markets.'],['2024','Dubai','A 300.12 kg gold bar sets a world record, overtaken by a 521.2 kg Perth Mint bar in 2026.']];
 document.getElementById('timeline').innerHTML=TL.map(t=>`<li><span class="d">${t[0]}</span><h3>${t[1]}</h3><p>${t[2]}</p></li>`).join('');
 
 const ST=[['Mining','About 3,672 tonnes of gold were mined in 2025, from open pits, deep underground mines and small-scale workings.'],['Refining','Ore and doré are refined to 99.5% purity or more and cast into bars; large refiners are accredited by the LBMA.'],['Making','Refined gold is minted into bars and coins, or alloyed to 22, 21 or 18 karat and made into jewellery and electronics.'],['Recycling','About 1,404 tonnes came back from old jewellery and scrap in 2025: more than a quarter of all supply.']];
@@ -580,7 +591,7 @@ const tmax=RES[0][1],ozT=32150.7466,bn=t=>t*ozT*SPOT/1e9;
 document.getElementById('topten').innerHTML=RES.slice(0,10).map((r,i)=>`<div class="brow"><span class="r">${i+1}</span><span class="c">${r[0]}</span><span class="t"><i style="width:${(r[1]/tmax*100).toFixed(1)}%"></i></span><span class="v">${Math.round(r[1]).toLocaleString('en-US')} t<small>${r[2]} of reserves · US$${Math.round(bn(r[1])).toLocaleString('en-US')} bn</small></span></div>`).join('');
 document.getElementById('rank50').innerHTML=RES.slice(10).map((r,i)=>`<div><span>${i+11}. ${r[0]}</span><span>${r[1].toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})} t</span></div>`).join('');
 
-const REC=[['300.12 kg','Largest gold bar','Cast by Emirates Minting Factory in Dubai and verified by Guinness World Records in 2024, beating a 2005 record by about 50 kg.','https://www.guinnessworldrecords.com/news/commercial/2024/12/city-of-gold-verifies-largest-ever-bar-of-gold-thats-20-times-heavier-than-a-normal-one'],['5,522 m','Longest gold chain','A 22 karat handmade chain by the Dubai Gold & Jewellery Group, January 2015.','https://www.guinnessworldrecords.com/world-records/88933-longest-gold-chain'],['64 kg','Largest gold ring','Najmat Taiba, the Star of Taiba: 21 karat gold set with more than 5 kg of gems, made in the UAE around 2000.','https://thenationalnews.com/lifestyle/largest-gold-ring-in-the-world-weighing-64kg-on-display-in-the-uae-1.699473'],['$71.2 m','Most expensive diamond at auction','The Pink Star, 59.60 carats, sold at Sotheby’s Hong Kong in April 2017.','https://www.guinnessworldrecords.com/world-records/most-expensive-diamond'],['3,106 ct','Largest gem diamond ever found','The Cullinan, found in South Africa in 1905 and cut into stones for the British Crown Jewels.','https://en.wikipedia.org/wiki/Cullinan_Diamond'],['24K','A gold-plated Cybertruck','A Tesla Cybertruck plated in 24 karat gold went on show at the Dubai Gold Souk Extension in 2024, as a shoppers’ raffle prize.','https://www.thenationalnews.com/lifestyle/motoring/2024/11/15/tesla-cybertruck-gold-souk-dubai']];
+const REC=[['521.2 kg','Largest gold bar','Cast by the Perth Mint in Australia in 99.999% gold and recognised by Guinness World Records in July 2026. It beat the 300.12 kg bar made in Dubai in 2024.','https://www.perthmint.com/news/investor/refinery/world-record-for-gold-bar/'],['5,522 m','Longest gold chain','A 22 karat handmade chain by the Dubai Gold & Jewellery Group, January 2015.','https://www.guinnessworldrecords.com/world-records/88933-longest-gold-chain'],['64 kg','Largest gold ring','Najmat Taiba, the Star of Taiba: 21 karat gold set with more than 5 kg of gems, made in the UAE around 2000.','https://thenationalnews.com/lifestyle/largest-gold-ring-in-the-world-weighing-64kg-on-display-in-the-uae-1.699473'],['$71.2 m','Most expensive diamond at auction','The Pink Star, 59.60 carats, sold at Sotheby’s Hong Kong in April 2017.','https://www.guinnessworldrecords.com/world-records/most-expensive-diamond'],['3,106 ct','Largest gem diamond ever found','The Cullinan, found in South Africa in 1905 and cut into stones for the British Crown Jewels.','https://en.wikipedia.org/wiki/Cullinan_Diamond'],['24K','A gold-plated Cybertruck','A Tesla Cybertruck plated in 24 karat gold went on show at the Dubai Gold Souk Extension in 2024, as a shoppers’ raffle prize.','https://www.thenationalnews.com/lifestyle/motoring/2024/11/15/tesla-cybertruck-gold-souk-dubai']];
 document.getElementById('recs').innerHTML=REC.map(r=>`<article class="rec"><span class="big">${r[0]}</span><h3>${r[1]}</h3><p>${r[2]}</p><a href="${r[3]}">Source</a></article>`).join('');
 
 document.getElementById('sub').addEventListener('submit',e=>{e.preventDefault();document.getElementById('thanks').hidden=false});
@@ -592,6 +603,19 @@ const star=(px,py,r,a,gold)=>{const col=gold?'255,222,150':'255,255,255';const g
 let on=true;new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)requestAnimationFrame(tick)}).observe(c);
 const tick=t=>{if(!on)return;x.clearRect(0,0,W,H);for(const q of pts){const a=Math.pow(Math.max(0,Math.sin(t/1000*q.s+q.p)),3);if(a>.02)star(q.x,q.y,q.r*(.5+a*.5),a,q.g)}requestAnimationFrame(tick)};
 addEventListener('resize',size);size();requestAnimationFrame(tick)})();
+
+(async()=>{try{
+ const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+ const [au,ag,pt,pd]=await Promise.all(['XAU','XAG','XPT','XPD'].map(s=>get('https://api.gold-api.com/price/'+s)));
+ if(!(au&&au.price>0))return;
+ SPOT=+au.price;MET={ag:+ag.price,pt:+pt.price,pd:+pd.price};
+ let eurNote='';try{const fx=await get('https://api.frankfurter.app/latest?from=USD&to=EUR');if(fx.rates&&fx.rates.EUR){FX.EUR=fx.rates.EUR;eurNote=`, euro rate from the European Central Bank via Frankfurter (${fx.date})`}}catch(e){}
+ const t=new Date(au.updatedAt||Date.now());const when=t.toLocaleString('en-GB',{timeZone:'Asia/Dubai',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+ ['24','22'].forEach(k=>document.getElementById('p'+k).textContent=fmt(pg(k,'AED'),'AED'));
+ document.getElementById('pag').textContent=fmt(mg('ag',.999,'AED'),'AED');document.getElementById('ppt').textContent=fmt(mg('pt',.95,'AED'),'AED');
+ plist();if(typeof calc==='function')calc();
+ const src=document.getElementById('psrc');if(src){src.textContent=`Live spot prices from gold-api.com, ${when} Dubai time: gold US$${SPOT.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce. Dirham at its fixed peg of 3.6725${eurNote}. The value of the metal alone, before any making charge or VAT.`}
+}catch(e){}})();
 </script>
 
 </body>
