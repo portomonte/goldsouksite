@@ -25,10 +25,20 @@ def run(cmd):
     if p.returncode:
         print(p.stderr[-3000:]); raise SystemExit('ffmpeg failed')
 
-def clips(query, n, tmp):
-    q = urllib.parse.urlencode({'key': KEY, 'q': query, 'per_page': 40, 'safesearch': 'true', 'order': 'popular'})
-    hits = json.loads(get('https://pixabay.com/api/videos/?' + q)).get('hits', [])
-    hits = [h for h in hits if h.get('duration', 0) >= 5]
+BAD = {'beer','drink','liquid','abstract','background','particles','particle','glitter','star','stars','christmas','bokeh','light','lights','wine','juice','honey','oil','sun','sunset','fire','animation','loop','3d','render','text','logo','money','coin cryptocurrency','bitcoin','crypto','woman','man','girl','person','people','face'}
+def clips(query, n, tmp, anyof=None):
+    anyof = [a.lower() for a in (anyof or query.split())]
+    hits = []
+    for page in (1, 2):
+        q = urllib.parse.urlencode({'key': KEY, 'q': query, 'per_page': 100, 'page': page, 'safesearch': 'true', 'order': 'popular'})
+        try: hits += json.loads(get('https://pixabay.com/api/videos/?' + q)).get('hits', [])
+        except Exception as e: print('search', e); break
+    def ok(h):
+        tags = {t.strip().lower() for t in h.get('tags', '').split(',')}
+        words = set(' '.join(tags).split())
+        return h.get('duration', 0) >= 5 and 'gold' in words and any(a in words for a in anyof) and not (words & BAD)
+    hits = [h for h in hits if ok(h)]
+    print(query, 'usable clips', len(hits))
     random.shuffle(hits)
     out = []
     for h in hits:
@@ -68,7 +78,7 @@ def build(job):
     body = HOOK + LINE * len(lines)
     total = body + END
     n = max(3, int(body / CUT + 0.999))
-    cs = clips(job['query'], n, tmp) or clips('gold', n, tmp)
+    cs = clips(job['query'], n, tmp, job.get('any')) or clips('gold bars', n, tmp, ['bar','bars','bullion','ingot'])
     if not cs: raise SystemExit('no footage')
     while len(cs) < n: cs += cs
     cs = cs[:n]
@@ -85,10 +95,10 @@ def build(job):
     inputs += ['-stream_loop', '-1', '-i', m]
     # captions: hook then each line, on a translucent noir band
     draw, t = [], 0.0
-    items = [(job['hook'], HOOK, 66, 22)] + [(l, LINE, 54, 26) for l in lines]
+    items = [(job['hook'], HOOK, 78, 18)] + [(l, LINE, 66, 20) for l in lines]
     for k, (s, dur, size, wrap) in enumerate(items):
         tf = textfile(tmp, f't{k}.txt', s, wrap)
-        draw.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:line_spacing=14:box=1:boxcolor=0x0B0A0A@0.55:boxborderw=34:x=(w-text_w)/2:y=h*0.62:enable='between(t,{t:.2f},{t+dur:.2f})'")
+        draw.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:line_spacing=14:box=1:boxcolor=0x0B0A0A@0.62:boxborderw=40:x=(w-text_w)/2:y=h*0.62:enable='between(t,{t:.2f},{t+dur:.2f})'")
         t += dur
     f.append('[body]' + ','.join(draw) + '[txt]')
     f.append('[txt][end]concat=n=2:v=1:a=0[v]')
