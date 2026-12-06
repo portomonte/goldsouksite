@@ -60,9 +60,9 @@ const live=async()=>{try{const [d,fx]=await Promise.all([fetch('https://api.gold
 if(d.price>0){spot=d.price;at=d.updatedAt}if(fx&&fx.rates)for(const k in fx.rates)if(!PEG[k])rates[k]=fx.rates[k];}catch(e){}
 if(!spot){try{const h=await fetch('/data/prices.json').then(r=>r.json());const l=h[h.length-1];spot=l.xau;at=l.taken_utc+'Z';for(const k of['eur','gbp','inr','php'])if(l[k])rates[k.toUpperCase()]=l[k]}catch(e){}}};
 const fmt=(v,c)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:'code',maximumFractionDigits:2}).format(v);
-const stamp=()=>spot?`Spot gold US$${spot.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(at).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'})} Dubai time, from gold-api.com. Exchange rates from the European Central Bank via Frankfurter; Gulf currencies at their dollar pegs.`:'Live prices are unavailable just now.';
-const CUR=['AED','USD','EUR','GBP','INR','HKD','SGD','SAR','QAR','TRY','CNY','PHP'];
-$('c').innerHTML=CUR.map(c=>`<option>${c}</option>`).join('');await live();
+const stamp=()=>spot?`Spot gold US$${spot.toLocaleString('en-US',{maximumFractionDigits:2})} an ounce at ${new Date(at).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'})} your time, from gold-api.com. Exchange rates from the European Central Bank via Frankfurter; Gulf currencies at their dollar pegs.`:'Live prices are unavailable just now.';
+const CUR=['USD','AED','EUR','GBP','INR','HKD','SGD','SAR','QAR','TRY','CNY','PHP'];
+$('c').innerHTML=CUR.map(c=>`<option>${c}</option>`).join('');{let sc='USD';try{sc=localStorage.getItem('gs-cur')||'USD'}catch(e){}if(CUR.includes(sc))$('c').value=sc;$('c').addEventListener('change',()=>{try{localStorage.setItem('gs-cur',$('c').value)}catch(e){}})}await live();
 const run=()=>{const w=+$('w').value,k=+$('k').value,c=$('c').value,r=rates[c],p=+$('p').value,d=+$('d').value||0;$('src').textContent=stamp();
 if(!spot||!r||!(w>0)){$('out').innerHTML='<p class="fine">Enter the weight.</p>';return}
 const g=spot/OZ*KF[k]*r*w,net=g*(1-d/100);const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;
