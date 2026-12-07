@@ -5,7 +5,7 @@ import build_pages as B
 
 LIVE = """const OZ=31.1035,KF={24:.999,22:.916,21:.875,18:.75},PEG={USD:1,AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845};
 const $=id=>document.getElementById(id);let rates=Object.assign({},PEG),spot=null,at=null;
-const live=async()=>{try{const [d,fx]=await Promise.all([fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>r.json()),fetch('https://api.frankfurter.app/latest?from=USD').then(r=>r.json()).catch(()=>null)]);
+const live=async()=>{try{const [d,fx]=await Promise.all([fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>r.json()),fetch('/api/fx?from=USD').then(r=>r.json()).catch(()=>null)]);
 if(d.price>0){spot=d.price;at=d.updatedAt}if(fx&&fx.rates)for(const k in fx.rates)if(!PEG[k])rates[k]=fx.rates[k];}catch(e){}
 if(!spot){try{const h=await fetch('/data/prices.json').then(r=>r.json());const l=h[h.length-1];spot=l.xau;at=l.taken_utc+'Z';for(const k of['eur','gbp','inr','php'])if(l[k])rates[k.toUpperCase()]=l[k]}catch(e){}}};
 const fmt=(v,c)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:'code',maximumFractionDigits:2}).format(v);

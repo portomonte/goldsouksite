@@ -11,7 +11,7 @@ const $=id=>document.getElementById(id),q=new URLSearchParams(location.search);
 const CUR=['AED','USD','EUR','GBP','INR','SAR','QAR','HKD','SGD','TRY','CNY','PHP'];let rates=Object.assign({},PEG),spot=null,at=null;
 $('c').innerHTML=CUR.map(c=>`<option>${c}</option>`).join('');
 ['w','k','c','p','v'].forEach(id=>{if(q.get(id))$(id).value=q.get(id)});
-try{const [d,fx]=await Promise.all([fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>r.json()),fetch('https://api.frankfurter.app/latest?from=USD').then(r=>r.json()).catch(()=>null)]);
+try{const [d,fx]=await Promise.all([fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(r=>r.json()),fetch('/api/fx?from=USD').then(r=>r.json()).catch(()=>null)]);
 if(d.price>0){spot=d.price;at=d.updatedAt}if(fx&&fx.rates)for(const k in fx.rates)if(!PEG[k])rates[k]=fx.rates[k];}catch(e){}
 if(!spot){try{const h=await fetch('/data/prices.json').then(r=>r.json());const l=h[h.length-1];spot=l.xau;at=l.taken_utc+'Z'}catch(e){}}
 const fmt=(v,c)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:'code',maximumFractionDigits:2}).format(v);

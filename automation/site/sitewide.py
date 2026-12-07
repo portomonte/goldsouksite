@@ -70,7 +70,7 @@ def rules(path, s):
         s = s.replace('<div class="h">Dubai gold rate · AED a gram</div>', '<div class="h">Dubai gold rate · <span id="cc">$</span> a gram</div>')
         old = "const g=d.price/31.1035*3.6725;"
         if old in s:
-            s = s.replace(old, "const P={USD:1,AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845};let c=(new URLSearchParams(location.search).get('cur')||'USD').toUpperCase(),r=P[c];if(!r){try{const fx=await fetch('https://api.frankfurter.app/latest?from=USD&to='+c).then(x=>x.json());r=fx.rates&&fx.rates[c]}catch(e){}}if(!r){c='USD';r=1}document.getElementById('cc').textContent=c==='USD'?'$':c;const g=d.price/31.1035*r;")
+            s = s.replace(old, "const P={USD:1,AED:3.6725,SAR:3.75,QAR:3.64,BHD:.376,OMR:.3845};let c=(new URLSearchParams(location.search).get('cur')||'USD').toUpperCase(),r=P[c];if(!r){try{const fx=await fetch('/api/fx?from=USD&to='+c).then(x=>x.json());r=fx.rates&&fx.rates[c]}catch(e){}}if(!r){c='USD';r=1}document.getElementById('cc').textContent=c==='USD'?'$':c;const g=d.price/31.1035*r;")
     # 4. guides: photo backdrop, currency-aware figures
     if rel.startswith(('guides/', 'ar/guides/')):
         key = rel.rsplit('/', 1)[1][:-5]
@@ -146,6 +146,18 @@ def rules(path, s):
     if rel == 'guides/hallmarks.html' and 'id="xrf"' not in s:
         k = 'ask for an XRF test before paying.</li></ol></div>'
         s = s.replace(k, k + '<h2 id="xrf">What is an XRF test?</h2><p>XRF stands for X-ray fluorescence. A handheld or bench analyser aims a small X-ray beam at the metal, and each element in it gives back light at its own signature energy. In a few seconds the screen shows the make-up: for example 91.6% gold, with the rest silver and copper, which is 22 karat. Nothing is scratched, melted or marked.</p><p>Many souk jewellers and every assay office have one. Ask to watch the reading and compare it with the stamp and the invoice. Its limit: it reads only the surface, so heavy plating over another metal, or a hollow or filled piece, can give a misleading result. For a bar or a large purchase with doubts, an assay office can do a full test.</p>', 1)
+    # 11. self-hosted brand fonts (faster, no third-party connection, less layout shift); Arabic pages keep their own fonts
+    if 'family=Marcellus&family=Jost' in s:
+        import re as _r
+        s = _r.sub(r'<link[^>]*fonts\.googleapis\.com/css2\?family=Marcellus&family=Jost[^>]*>\s*', '', s)
+        s = _r.sub(r'<link rel="preconnect" href="https://fonts\.(gstatic|googleapis)\.com"[^>]*>\s*', '', s)
+        ff = ('<link rel="preload" href="/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>'
+              '<link rel="preload" href="/fonts/jost-300.woff2" as="font" type="font/woff2" crossorigin>'
+              '<style>@font-face{font-family:Marcellus;src:url(/fonts/marcellus-400.woff2) format("woff2");font-weight:400;font-display:swap}'
+              '@font-face{font-family:Jost;src:url(/fonts/jost-300.woff2) format("woff2");font-weight:300;font-display:swap}'
+              '@font-face{font-family:Jost;src:url(/fonts/jost-400.woff2) format("woff2");font-weight:400;font-display:swap}'
+              '@font-face{font-family:Jost;src:url(/fonts/jost-500.woff2) format("woff2");font-weight:500;font-display:swap}</style>')
+        s = s.replace('</title>', '</title>' + ff, 1)
     return s
 
 

@@ -104,6 +104,21 @@ export default {
       do { const l = await env.SUBSCRIBERS.list({ prefix: 'ask:', cursor }); for (const k of l.keys) { const v = JSON.parse(await env.SUBSCRIBERS.get(k.name) || '{}'); rows.push([v.at, v.q, v.email, v.country].map(x => '"' + String(x || '').replace(/"/g, '""') + '"').join(',')); } cursor = l.list_complete ? null : l.cursor; } while (cursor);
       return new Response(rows.join('\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'cache-control': 'no-store' } });
     }
+    if (url.pathname === '/api/fx') {
+      // Euro reference rates from the European Central Bank (via Frankfurter), cached for an hour, same origin so no CORS failures
+      const cache = caches.default, key = new Request('https://goldsouk.com/api/fx-cache');
+      let hit = await cache.match(key);
+      if (!hit) {
+        let body = null;
+        for (const u of ['https://api.frankfurter.dev/v1/latest?base=USD', 'https://api.frankfurter.app/latest?from=USD']) {
+          try { const r = await fetch(u, { headers: { 'User-Agent': 'GoldSouk/1.0 (goldsouk.com)' } }); if (r.ok) { const j = await r.json(); if (j && j.rates) { body = JSON.stringify({ base: 'USD', date: j.date, rates: j.rates, source: 'European Central Bank via Frankfurter' }); break; } } } catch (e) {}
+        }
+        if (!body) return json({ error: 'fx unavailable' }, 503);
+        hit = new Response(body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } });
+        ctx.waitUntil(cache.put(key, hit.clone()));
+      }
+      return hit;
+    }
     if (url.pathname === '/api/health') return json({ ok: true, kv: !!env.SUBSCRIBERS });
     return env.ASSETS.fetch(req);
   },
@@ -113,7 +128,7 @@ export default {
     let spot; try { spot = (await (await fetch('https://api.gold-api.com/price/XAU')).json()).price; } catch (e) { return; }
     if (!(spot > 0)) return;
     const PEG = { USD: 1, AED: 3.6725, SAR: 3.75, QAR: 3.64, BHD: 0.376, OMR: 0.3845 }; let fx = null;
-    const rate = async c => { if (PEG[c]) return PEG[c]; if (!fx) { try { fx = (await (await fetch('https://api.frankfurter.app/latest?from=USD')).json()).rates || {}; } catch (e) { fx = {}; } } return fx[c]; };
+    const rate = async c => { if (PEG[c]) return PEG[c]; if (!fx) { try { fx = (await (await fetch('https://api.frankfurter.dev/v1/latest?base=USD')).json()).rates || {}; } catch (e) { fx = {}; } } return fx[c]; };
     const KAR = { 24: 0.999, 22: 0.916, 21: 0.875, 18: 0.75 };
     let cursor;
     do {

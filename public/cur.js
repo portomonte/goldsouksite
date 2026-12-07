@@ -11,7 +11,7 @@
   function fmt(v,c){try{return new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:['USD','EUR','GBP','JPY'].indexOf(c)>-1?'symbol':'code',maximumFractionDigits:v>=100?0:2}).format(v).replace(/^US\$/,'$')}catch(e){return c+' '+v.toFixed(2)}}
   var rate=null,rateFor=null;
   function withRate(c,cb){if(PEG[c])return cb(PEG[c]);if(rateFor===c&&rate)return cb(rate);
-    fetch('https://api.frankfurter.app/latest?from=USD&to='+c).then(function(r){return r.json()}).then(function(j){if(j&&j.rates&&j.rates[c]){rate=j.rates[c];rateFor=c;cb(rate)}}).catch(function(){})}
+    fetch('/api/fx?from=USD&to='+c).then(function(r){return r.json()}).then(function(j){if(j&&j.rates&&j.rates[c]){rate=j.rates[c];rateFor=c;cb(rate)}}).catch(function(){})}
   function paint(){var c=get();
     document.querySelectorAll('[data-cur]').forEach(function(el){el.textContent=c==='USD'?'$':c});
     var els=document.querySelectorAll('[data-aed]');if(!els.length)return;
