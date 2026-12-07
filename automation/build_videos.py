@@ -73,6 +73,13 @@ def build(job):
     out = os.path.join(ROOT, job['out'])
     if os.path.exists(out): return
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    if job.get('style', 'premium') == 'premium':
+        # Brand standard from 7 December 2026: one matched photo, ivory panel, readable type, music (premium_video.py)
+        import premium_video
+        tmp = tempfile.mkdtemp(); m, credit = music(tmp)
+        T, photo = premium_video.build(job, m)
+        json.dump({'music_credit': credit, 'photo': photo, 'style': 'premium', 'seconds': T}, open(out[:-4] + '.json', 'w'))
+        print('built premium', out, T, photo); return
     tmp = tempfile.mkdtemp()
     lines = job.get('lines', [])
     # Each caption stays on screen long enough to read: about 2.2 words a second plus a beat, never under 3 s
@@ -148,6 +155,8 @@ def build(job):
     print('built', job['out'], total, credit)
 
 if __name__ == '__main__':
-    if not KEY: sys.exit('PIXABAY_API_KEY missing')
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     for j in sorted(glob.glob(os.path.join(ROOT, 'automation', 'jobs', '*.json'))):
-        build(json.load(open(j)))
+        jb = json.load(open(j))
+        if jb.get('style') == 'stock' and not KEY: print('skip (no PIXABAY_API_KEY)', j); continue
+        build(jb)
