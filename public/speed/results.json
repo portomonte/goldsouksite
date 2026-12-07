@@ -1,155 +1,155 @@
 {
- "taken_utc": "2026-12-06T21:12",
+ "taken_utc": "2026-12-07T13:44",
  "tool": "Lighthouse (mobile emulation, simulated slow 4G), GitHub Actions runner, median of 3",
  "sites": {
   "https://goldsouk.com/": {
-   "perf": 88,
+   "perf": 90,
    "seo": 100,
    "a11y": 99,
-   "bp": 96,
-   "fcp": 1.768,
-   "lcp": 2.684,
-   "tbt": 0,
-   "cls": 0.106,
-   "si": 1.768,
-   "bytes": 907359
+   "bp": 100,
+   "fcp": 1.872,
+   "lcp": 3.052,
+   "tbt": 1.5,
+   "cls": 0.1,
+   "si": 1.872,
+   "bytes": 849874
   },
   "https://www.kitco.com/": {
    "perf": 20,
    "seo": 92,
    "a11y": 85,
    "bp": 71,
-   "fcp": 3.482,
-   "lcp": 16.087,
-   "tbt": 5189.5,
-   "cls": 0.189,
-   "si": 14.589,
-   "bytes": 7105042
+   "fcp": 3.439,
+   "lcp": 18.82,
+   "tbt": 7765.0,
+   "cls": 0.185,
+   "si": 18.438,
+   "bytes": 7557219
   },
   "https://www.gold.org/": {
-   "perf": 37,
+   "perf": 42,
    "seo": 100,
    "a11y": 98,
    "bp": 61,
-   "fcp": 1.426,
-   "lcp": 4.525,
-   "tbt": 907,
-   "cls": 1.791,
-   "si": 4.186,
-   "bytes": 2438428
+   "fcp": 1.394,
+   "lcp": 5.101,
+   "tbt": 973,
+   "cls": 0.236,
+   "si": 3.534,
+   "bytes": 2622482
   },
   "https://goldprice.org/": {
-   "perf": 13,
+   "perf": 12,
    "seo": 92,
    "a11y": 81,
    "bp": 54,
-   "fcp": 2.963,
-   "lcp": 10.41,
-   "tbt": 12034.0,
-   "cls": 0.359,
-   "si": 19.683,
-   "bytes": 8718276
+   "fcp": 2.662,
+   "lcp": 9.985,
+   "tbt": 9625.0,
+   "cls": 0.46,
+   "si": 18.563,
+   "bytes": 7753640
   },
   "https://www.bullionvault.com/": {
-   "perf": 99,
+   "perf": 98,
    "seo": 100,
    "a11y": 92,
    "bp": 96,
-   "fcp": 1.711,
-   "lcp": 1.899,
-   "tbt": 12,
+   "fcp": 1.752,
+   "lcp": 1.965,
+   "tbt": 14.5,
    "cls": 0,
-   "si": 1.711,
-   "bytes": 499372
+   "si": 1.761,
+   "bytes": 499235
   },
   "https://www.apmex.com/": {
-   "perf": 47,
+   "perf": 37,
    "seo": 83,
    "a11y": 87,
-   "bp": 71,
-   "fcp": 5.532,
-   "lcp": 10.326,
-   "tbt": 581.5,
-   "cls": 0.001,
-   "si": 5.532,
-   "bytes": 10869123
+   "bp": 50,
+   "fcp": 5.435,
+   "lcp": 9.544,
+   "tbt": 1047,
+   "cls": 0,
+   "si": 6.364,
+   "bytes": 11441862
   },
   "https://www.jmbullion.com/": {
-   "perf": 29,
+   "perf": 33,
    "seo": 100,
-   "a11y": 88,
+   "a11y": 89,
    "bp": 57,
-   "fcp": 5.176,
-   "lcp": 15.027,
-   "tbt": 1128.0,
-   "cls": 0.13,
-   "si": 12.376,
-   "bytes": 6646227
+   "fcp": 3.664,
+   "lcp": 14.703,
+   "tbt": 1411.011,
+   "cls": 0.008,
+   "si": 13.188,
+   "bytes": 6793655
   },
   "https://goldsilver.com/": {
-   "perf": 33,
+   "perf": 32,
    "seo": 92,
-   "a11y": 87,
+   "a11y": 86,
    "bp": 54,
-   "fcp": 3.403,
-   "lcp": 10.548,
-   "tbt": 2025.5,
-   "cls": 0.0,
-   "si": 10.697,
-   "bytes": 7828892
+   "fcp": 3.583,
+   "lcp": 6.891,
+   "tbt": 2573.943,
+   "cls": 0.01,
+   "si": 11.526,
+   "bytes": 8021711
   },
   "https://www.khaleejtimes.com/gold-forex": {
-   "perf": 16,
+   "perf": 37,
    "seo": 100,
-   "a11y": 96,
+   "a11y": 85,
    "bp": 50,
-   "fcp": 1.186,
-   "lcp": 5.091,
-   "tbt": 9117.5,
-   "cls": 1.38,
-   "si": 16.354,
-   "bytes": 10443565
+   "fcp": 1.228,
+   "lcp": 5.167,
+   "tbt": 9115.5,
+   "cls": 0.055,
+   "si": 14.593,
+   "bytes": 6725357
   },
   "https://www.dubaicityofgold.com/": {
-   "perf": 54,
+   "perf": 56,
    "seo": 92,
    "a11y": 95,
    "bp": 79,
-   "fcp": 4.999,
-   "lcp": 6.94,
-   "tbt": 327,
+   "fcp": 4.129,
+   "lcp": 6.038,
+   "tbt": 325,
    "cls": 0,
-   "si": 6.273,
-   "bytes": 16501727
+   "si": 7.451,
+   "bytes": 18207868
   },
   "https://rapaport.com/": {
-   "perf": 74,
+   "perf": 71,
    "seo": 45,
    "a11y": 93,
    "bp": 96,
-   "fcp": 0.769,
-   "lcp": 3.29,
-   "tbt": 769,
+   "fcp": 0.775,
+   "lcp": 3.348,
+   "tbt": 953,
    "cls": 0.004,
-   "si": 0.773,
-   "bytes": 2426758
+   "si": 0.848,
+   "bytes": 2211563
   }
  },
  "goldsouk_audits": [
   [
+   "first-contentful-paint",
+   "First Contentful Paint",
+   "1.9\u00a0s"
+  ],
+  [
    "largest-contentful-paint",
    "Largest Contentful Paint",
-   "2.7\u00a0s"
+   "3.6\u00a0s"
   ],
   [
    "cumulative-layout-shift",
    "Cumulative Layout Shift",
-   "0.106"
-  ],
-  [
-   "errors-in-console",
-   "Browser errors were logged to the console",
-   null
+   "0.207"
   ],
   [
    "mainthread-work-breakdown",
@@ -157,14 +157,19 @@
    "2.6\u00a0s"
   ],
   [
+   "uses-rel-preconnect",
+   "Preconnect to required origins",
+   "Est savings of 70\u00a0ms"
+  ],
+  [
    "largest-contentful-paint-element",
    "Largest Contentful Paint element",
-   "2,680\u00a0ms"
+   "3,570\u00a0ms"
   ],
   [
    "layout-shifts",
    "Avoid large layout shifts",
-   "3 layout shifts found"
+   "2 layout shifts found"
   ],
   [
    "heading-order",
@@ -179,7 +184,7 @@
   [
    "uses-responsive-images",
    "Properly size images",
-   "Est savings of 64\u00a0KiB"
+   "Est savings of 58\u00a0KiB"
   ],
   [
    "legacy-javascript",
@@ -189,7 +194,7 @@
   [
    "dom-size",
    "Avoid an excessive DOM size",
-   "1,505 elements"
+   "1,744 elements"
   ],
   [
    "cache-insight",
@@ -204,7 +209,7 @@
   [
    "image-delivery-insight",
    "Improve image delivery",
-   "Est savings of 183\u00a0KiB"
+   "Est savings of 199\u00a0KiB"
   ],
   [
    "network-dependency-tree-insight",
@@ -215,43 +220,27 @@
  "goldsouk_details": {
   "layout-shifts": [
    {
-    "node": "{'type': 'node', 'lhId': 'page-3-P', 'path': '1,HTML,1,BODY,8,SECTION,0,DIV,0,DIV,2,DIV,1,P', 'selector': 'div#slides > div.slide > div.stext > p', 'boundingRect': {'top': 531, 'bottom': 612, 'left': 16, 'right': 396, 'width': 379, 'height': 82}, 'snippet': '<p>', 'nodeLabel': 'An independent guide ",
-    "score": "0.07915604450129762",
-    "subItems": "{'type': 'subitems', 'items': [{'extra': {'type': 'node', 'lhId': 'page-8-IMG', 'path': '1,HTML,1,BODY,7,HEADER,0,A,0,IMG', 'selector': 'body > header.g > a.gs-ring > img', 'boundingRect': {'top': 71, 'bottom': 109, 'left': 358, 'right': 396, 'width': 38, 'height': 38}, 'snippet': '<img src=\"/logo-r"
+    "node": "{'type': 'node', 'lhId': 'page-5-DIV', 'path': '1,HTML,1,BODY,9,SECTION,0,DIV,0,DIV,2,DIV', 'selector': 'section#top > div#slides > div.slide > div.stext', 'boundingRect': {'top': 426, 'bottom': 770, 'left': 0, 'right': 412, 'width': 412, 'height': 344}, 'snippet': '<div class=\"stext g\">', 'nodeLabe",
+    "score": "0.1825414279499944",
+    "subItems": "{'type': 'subitems', 'items': [{'extra': {'type': 'node', 'lhId': 'page-8-IMG', 'path': '1,HTML,1,BODY,8,HEADER,0,A,0,IMG', 'selector': 'body > header.g > a.gs-ring > img', 'boundingRect': {'top': 71, 'bottom': 109, 'left': 358, 'right': 396, 'width': 38, 'height': 38}, 'snippet': '<img src=\"/logo-r"
    },
    {
-    "node": "{'type': 'node', 'lhId': 'page-2-DIV', 'path': '1,HTML,1,BODY,8,SECTION,0,DIV,0,DIV,2,DIV', 'selector': 'section#top > div#slides > div.slide > div.stext', 'boundingRect': {'top': 426, 'bottom': 770, 'left': 0, 'right': 412, 'width': 412, 'height': 344}, 'snippet': '<div class=\"stext g\">', 'nodeLabe",
-    "score": "0.02704511027875671",
-    "subItems": "{'type': 'subitems', 'items': [{'extra': {'type': 'node', 'lhId': 'page-8-IMG', 'path': '1,HTML,1,BODY,7,HEADER,0,A,0,IMG', 'selector': 'body > header.g > a.gs-ring > img', 'boundingRect': {'top': 71, 'bottom': 109, 'left': 358, 'right': 396, 'width': 38, 'height': 38}, 'snippet': '<img src=\"/logo-r"
-   },
-   {
-    "node": "{'type': 'node', 'lhId': 'page-1-SPAN', 'path': '1,HTML,1,BODY,7,HEADER,1,DIV,1,A,0,SPAN', 'selector': 'header.g > div.wrap > a.mark > span', 'boundingRect': {'top': 79, 'bottom': 113, 'left': 82, 'right': 330, 'width': 248, 'height': 34}, 'snippet': '<span style=\"position:relative;display:block\">',",
-    "score": "0.0001303055217447711",
-    "subItems": "{'type': 'subitems', 'items': [{'extra': {'type': 'node', 'lhId': 'page-8-IMG', 'path': '1,HTML,1,BODY,7,HEADER,0,A,0,IMG', 'selector': 'body > header.g > a.gs-ring > img', 'boundingRect': {'top': 71, 'bottom': 109, 'left': 358, 'right': 396, 'width': 38, 'height': 38}, 'snippet': '<img src=\"/logo-r"
+    "node": "{'type': 'node', 'lhId': 'page-1-CANVAS', 'path': '1,HTML,1,BODY,9,SECTION,1,CANVAS', 'selector': 'body > section#top > canvas#sparkle', 'boundingRect': {'top': 178, 'bottom': 834, 'left': 0, 'right': 412, 'width': 412, 'height': 657}, 'snippet': '<canvas class=\"sparkle\" id=\"sparkle\" aria-hidden=\"tr",
+    "score": "0.02413683472138355",
+    "subItems": "{'type': 'subitems', 'items': [{'extra': {'type': 'node', 'lhId': 'page-8-IMG', 'path': '1,HTML,1,BODY,8,HEADER,0,A,0,IMG', 'selector': 'body > header.g > a.gs-ring > img', 'boundingRect': {'top': 71, 'bottom': 109, 'left': 358, 'right': 396, 'width': 38, 'height': 38}, 'snippet': '<img src=\"/logo-r"
    }
   ],
-  "errors-in-console": [
-   {
-    "source": "javascript",
-    "description": "Access to fetch at 'https://api.frankfurter.app/latest?from=USD' from origin 'https://goldsouk.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "sourceLocation": "{'type': 'source-location', 'url': 'https://goldsouk.com/', 'urlProvider': 'network', 'line': 0, 'column': 0}"
-   },
-   {
-    "source": "network",
-    "description": "Failed to load resource: net::ERR_FAILED",
-    "sourceLocation": "{'type': 'source-location', 'url': 'https://api.frankfurter.app/latest?from=USD', 'urlProvider': 'network', 'line': 0, 'column': 0}"
-   }
-  ],
+  "errors-in-console": [],
   "largest-contentful-paint-element": [
    {
     "type": "table",
     "headings": "[{'key': 'node', 'valueType': 'node', 'label': 'Element'}]",
-    "items": "[{'node': {'type': 'node', 'lhId': 'page-0-IMG', 'path': '1,HTML,1,BODY,8,SECTION,0,DIV,0,DIV,0,IMG', 'selector': 'section#top > div#slides > div.slide > img.photo', 'boundingRect': {'top': 178, 'bottom': 770, 'left': 0, 'right': 412, 'width': 412, 'height': 593}, 'snippet': '<img class=\"photo\" src="
+    "items": "[{'node': {'type': 'node', 'lhId': 'page-0-IMG', 'path': '1,HTML,1,BODY,9,SECTION,0,DIV,0,DIV,0,IMG', 'selector': 'section#top > div#slides > div.slide > img.photo', 'boundingRect': {'top': 178, 'bottom': 770, 'left': 0, 'right': 412, 'width': 412, 'height': 593}, 'snippet': '<img class=\"photo\" src="
    },
    {
     "type": "table",
     "headings": "[{'key': 'phase', 'valueType': 'text', 'label': 'Phase'}, {'key': 'percent', 'valueType': 'text', 'label': '% of LCP'}, {'key': 'timing', 'valueType': 'ms', 'label': 'Timing'}]",
-    "items": "[{'phase': 'TTFB', 'timing': 461.349, 'percent': '17%'}, {'phase': 'Load Delay', 'timing': 984.0333467510304, 'percent': '37%'}, {'phase': 'Load Time', 'timing': 659.094912036712, 'percent': '25%'}, {'phase': 'Render Delay', 'timing': 579.8527412122576, 'percent': '22%'}]"
+    "items": "[{'phase': 'TTFB', 'timing': 468.1115, 'percent': '13%'}, {'phase': 'Load Delay', 'timing': 1352.1561775928874, 'percent': '38%'}, {'phase': 'Load Time', 'timing': 392.47865721815765, 'percent': '11%'}, {'phase': 'Render Delay', 'timing': 1361.7591651889547, 'percent': '38%'}]"
    }
   ],
   "render-blocking-insight": [],
@@ -259,13 +248,13 @@
   "network-dependency-tree-insight": [
    {
     "type": "list-section",
-    "value": "{'type': 'network-tree', 'chains': {'C27730E5FA70989A6D44E11F122132DF': {'url': 'https://goldsouk.com/', 'navStartToEndTime': 143, 'transferSize': 41240, 'isLongest': True, 'children': {'2731.82': {'url': 'https://api.frankfurter.app/latest?from=USD', 'navStartToEndTime': 272, 'transferSize': 0, 'is"
+    "value": "{'type': 'network-tree', 'chains': {'A84677115F6F2577C1DF2AA3098F9F58': {'url': 'https://goldsouk.com/', 'navStartToEndTime': 188, 'transferSize': 44213, 'isLongest': True, 'children': {'2718.174': {'url': 'https://goldsouk.com/api/fx?from=USD', 'navStartToEndTime': 269, 'transferSize': 831, 'isLong"
    },
    {
     "type": "list-section",
     "title": "Preconnected origins",
     "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
-    "value": "{'type': 'table', 'headings': [{'key': 'origin', 'valueType': 'text', 'subItemsHeading': {'key': 'warning'}, 'label': 'Origin'}, {'key': 'source', 'valueType': 'node', 'label': 'Source'}], 'items': [{'origin': 'https://fonts.gstatic.com/', 'source': {'type': 'node', 'lhId': 'page-9-LINK', 'path': '1"
+    "value": "{'type': 'text', 'value': 'no origins were preconnected'}"
    },
    {
     "type": "list-section",
