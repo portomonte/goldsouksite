@@ -160,3 +160,9 @@ if __name__ == '__main__':
         jb = json.load(open(j))
         if jb.get('style') == 'stock' and not KEY: print('skip (no PIXABAY_API_KEY)', j); continue
         build(jb)
+    # Cloudflare serves files up to 25 MiB: re-encode anything larger so deploys never fail
+    for f in glob.glob(os.path.join(ROOT, 'public', 'social', '**', '*.mp4'), recursive=True):
+        if os.path.getsize(f) > 20 * 1024 * 1024:
+            t = f + '.tmp.mp4'
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28', '-maxrate', '4M', '-bufsize', '8M', '-c:a', 'copy', '-movflags', '+faststart', t], check=True)
+            os.replace(t, f); print('shrunk', f, os.path.getsize(f))
