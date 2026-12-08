@@ -1,0 +1,20 @@
+{
+"date": "2026-12-08",
+"headline": "Gold steady near $3,786 on the eve of Wednesday's Fed decision",
+"summary": "Spot gold was $3,785.96 an ounce early on Tuesday, 0.5% above Monday's recorded price, after touching a two-week high on Monday and then giving the gains back.",
+"figures": [["Spot gold", "$3,786 an ounce"], ["24 karat", "$121.60 a gram"], ["22 karat", "$111.50 a gram"], ["21 karat", "$106.51 a gram"], ["18 karat", "$91.29 a gram"], ["Change since yesterday", "+0.5%"]],
+"figures_note": "Spot price from gold-api.com, taken 03:21 UTC on 8 December 2026. Karat values are spot value by purity (999, 916, 875, 750), before any making charge. Yesterday's figure is our recorded price of $3,766.54, taken 07:07 UTC on 7 December.",
+"paragraphs": [
+"Monday was a round trip for gold. Spot gold rose to $3,822.83 an ounce during the day, its highest level since 18 November, according to Reuters, but could not hold above $3,800. By the end of US trading it was near $3,777 an ounce, down 0.4% on the day, according to Kitco.",
+"Kitco linked the late fall to a sell-off in technology shares that pulled down a wide range of markets, even though US government bond yields and the dollar both eased. Silver fell further than gold, by about 2.2%.",
+"The main event is the US Federal Reserve, which ends its two-day meeting with a decision on Wednesday 9 December. Markets widely expect a rise of a quarter of a percentage point in interest rates. Higher rates tend to weigh on gold, which pays no interest, so what the Fed says about further rises may matter more than the rise itself. US inflation figures for November follow on Thursday.",
+"Underneath the day-to-day moves, central bank demand continues. China's central bank added gold to its reserves in November, its 25th month of purchases in a row, according to Reuters and The Rio Times."
+],
+"for_buyers": "At today's rate, the gold in a 10 gram 22 karat chain is worth about $1,115 before any making charge. If you are buying this week, expect the rate to move around Wednesday's Fed decision, and ask for the gold value and the making charge separately.",
+"sources": [
+{"name": "gold-api.com (spot price)", "url": "https://api.gold-api.com/price/XAU"},
+{"name": "Reuters via Kitco, 7 December 2026", "url": "https://www.kitco.com/news/off-the-wire/2026-12-07/gold-eases-after-touching-two-week-high-fed-meeting-spotlight"},
+{"name": "Kitco PM Report, 7 December 2026", "url": "https://www.kitco.com/news/article/2026-12-07/gold-retreats-below-3800-silver-slides-wall-street-selloff-deepens-kitco-pm"},
+{"name": "The Rio Times, 7 December 2026", "url": "https://riotimesonline.com/gold-silver-precious-metals-monday-december-7-2026"}
+]
+}
