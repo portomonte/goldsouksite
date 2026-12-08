@@ -231,7 +231,7 @@ def build_reports(urls):
         ld = [{"@context": "https://schema.org", "@type": "NewsArticle", "headline": r['headline'], "description": r['summary'], "datePublished": r['date'], "inLanguage": "en-GB",
                "publisher": {"@type": "Organization", "name": "Gold Souk", "url": SITE}, "mainEntityOfPage": SITE + path},
               crumbs(('Gold Souk', '/'), ('Gold Report', '/report/'), (nice, path))]
-        open(os.path.join(PUB, 'report', r['date'] + '.html'), 'w').write(page(path, f'{r["headline"]} · The Gold Report, {nice}', r['summary'], body, current='/report/', ld=ld))
+        open(os.path.join(PUB, 'report', r['date'] + '.html'), 'w').write(page(path, (r['headline'] + ' · Gold Report') if len(r['headline']) > 52 else f'{r["headline"]} · The Gold Report, {nice}', r['summary'], body, current='/report/', ld=ld))
         urls.append(path)
     items = ''.join(f'<tr><td><a href="/report/{r["date"]}" style="text-decoration:none">{html.escape(r["headline"])}</a></td><td class="num" style="font-family:Jost;font-size:15px">{datetime.date.fromisoformat(r["date"]).strftime("%-d %b %Y")}</td></tr>' for r in reversed(reps))
     body = ('<div class="hero g"><span class="k cap">Daily</span><h1>The Gold Report</h1><p class="lead">What moved the gold price, in a few paragraphs, with the figures and the sources. Published each morning, Dubai time.</p></div>'

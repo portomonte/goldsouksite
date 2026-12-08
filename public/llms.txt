@@ -1,0 +1,45 @@
+# Gold Souk
+
+> An independent guide to buying gold in the world's gold souks, starting in Dubai: live gold prices per gram, how to read hallmarks and karats, what making charges are, and where to buy. Gold Souk does not buy or sell gold, takes no payment to rate dealers, and states the source and time of every price.
+
+Prices come from the international spot price (gold-api.com), converted with European Central Bank rates (via Frankfurter); the UAE dirham uses its fixed peg of 3.6725 to the US dollar. All prices and values are indicative, not offers. British English. Contact: info@goldsouk.com
+
+## Prices
+- [Gold rate in Dubai today: 24K, 22K, 21K and 18K per gram](https://goldsouk.com/gold-rate-dubai): Today’s gold rate in Dubai per gram for 24, 22, 21 and 18 karat in dirhams, with tola prices and conversions to rupees, pesos, pounds and euros. Live, independent, sourced.
+- [Gold price history, day by day](https://goldsouk.com/gold-price-history): The daily gold spot price with 24, 22 and 21 karat per gram, in US dollars or your own currency, recorded every morning from 6 December 2026.
+- [Gold price by year since 1970, and in the year you were born](https://goldsouk.com/gold-price-by-year): The average gold price every year since 1970, an interactive chart, and what an ounce from the year you were born is worth today.
+- [The Gold Report: the gold price explained, daily](https://goldsouk.com/report/): A short daily report on what moved the gold price, with the figures and sources. Independent, published each morning Dubai time.
+
+## Buying guides
+- [Reading a hallmark](https://goldsouk.com/guides/hallmarks): Every gold piece should carry a purity stamp. 999 means 99.9% gold, 916 means 22 karat, 875 means 21 karat and 750 means 18 karat. No stamp, no sale.
+- [Karats explained](https://goldsouk.com/guides/karats): Karat is purity in 24ths. 22 karat is 22 parts gold in 24, about 91.6%. The lower the karat, the less gold you pay for in each gram, and the harder and paler the metal.
+- [Making charges](https://goldsouk.com/guides/making-charges): The gold rate is fixed each day; the making charge is the jeweller’s fee on top. It is where prices differ between shops, and where there is room to bargain.
+- [Gold bars and coins](https://goldsouk.com/guides/bars-and-coins): Bars and coins are bought to keep, not to wear. You pay a premium over the spot price, lowest on larger bars, and in the UAE investment gold of 99% purity or more carries 0% VAT.
+- [Buying as a visitor](https://goldsouk.com/guides/visitors): Visitors to the UAE can reclaim most of the 5% VAT on jewellery when they leave. You receive 85% of the VAT paid, less a fee of AED 4.80 per tax-free tag.
+- [Silver and sterling](https://goldsouk.com/guides/silver): Fine silver is stamped 999, sterling silver 925. Because silver costs far less per gram than gold, the making charge is most of what you pay for a silver piece.
+- [Platinum and palladium](https://goldsouk.com/guides/platinum): Platinum jewellery is usually 95% pure and stamped 950 or Pt950. Platinum is denser than gold, so a platinum ring weighs more than the same ring in gold.
+- [Diamonds](https://goldsouk.com/guides/diamonds): Judge a diamond by the 4Cs: cut, colour, clarity and carat weight. Buy any significant stone with a certificate from an independent laboratory.
+- [Luxury watches](https://goldsouk.com/guides/watches): A fine watch is identified by its reference number, which names the model, and its serial number, which names the individual watch. Box and papers that match both protect its value.
+
+## Tools
+- [Gold fair-price check: what is the making charge in my quote?](https://goldsouk.com/fair-price-check): Enter the weight, karat and price of a gold piece. The free Gold Souk check takes out the live value of the gold and shows the making charge per gram and as a percentage.
+- [Gold unit converter: tola, gram, tael and ounce](https://goldsouk.com/gold-unit-converter): Convert gold between tolas, grams, taels and troy ounces, with the live value per karat in dirhams, rupees, dollars and more.
+- [Gold resale value calculator: what is my gold worth?](https://goldsouk.com/gold-resale-value): Work out what a gold piece is worth if you sell it today: the live value of the metal by weight and karat, the buyer’s deduction and the making charge you will not get back.
+- [Is gold cheaper in Dubai than India, the UK or Hong Kong?](https://goldsouk.com/is-gold-cheaper-in-dubai): Today’s 22 karat gold price per gram in Dubai, India, the UK and Hong Kong, with each country’s tax on the metal. Live, sourced and independent.
+- [Wedding gold budget calculator](https://goldsouk.com/wedding-gold-budget): Plan the cost of a bridal gold set: necklace, bangles, earrings and more, priced live by weight and karat with making charge.
+- [Dubai Gold Souk map: where it is and how to get there](https://goldsouk.com/dubai-gold-souk-map): Map of the Dubai Gold Souk in Deira, how to get there by abra, taxi or metro, and what to take with you.
+
+## Reference
+- [Gold souk glossary in Arabic, Hindi, Urdu and Turkish](https://goldsouk.com/gold-glossary): Gold, karat, weight, making charge, hallmark and more in Arabic, Hindi, Urdu and Turkish, with pronunciation, for buying gold in the souks.
+- [Gold souk etiquette: dress, timing, bargaining and photographs](https://goldsouk.com/souk-etiquette): How to visit a gold souk well: what to wear, when to go, how to bargain on the making charge, and when to ask before taking photographs.
+- [Gold-buying festivals 2027: Dhanteras, Akshaya Tritiya, Diwali](https://goldsouk.com/gold-buying-festivals): The 2027 dates of Dhanteras, Akshaya Tritiya, Diwali and Chinese New Year, the biggest gold-buying days of the year, with tips for buying on the day.
+- [Gold buying questions, answered](https://goldsouk.com/faq): Gold rates, karats, hallmarks, making charges, VAT and the Dubai Gold Souk: short answers to the questions buyers ask most.
+- [About Gold Souk: independent, sourced, no gold for sale](https://goldsouk.com/about): How Gold Souk sources its prices, what Gold Souk Verified means, how we will make money and how we handle your data.
+- [Sources and credits](https://goldsouk.com/credits): The published sources behind Gold Souk prices, guides and records, and credits for the photographs.
+
+## Arabic
+- [Gold Souk in Arabic](https://goldsouk.com/ar/): العربية
+
+## Optional
+- [Sitemap](https://goldsouk.com/sitemap.xml)
+- [Daily price data (JSON)](https://goldsouk.com/data/prices.json)

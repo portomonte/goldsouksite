@@ -158,6 +158,17 @@ def rules(path, s):
               '@font-face{font-family:Jost;src:url(/fonts/jost-400.woff2) format("woff2");font-weight:400;font-display:swap}'
               '@font-face{font-family:Jost;src:url(/fonts/jost-500.woff2) format("woff2");font-weight:500;font-display:swap}</style>')
         s = s.replace('</title>', '</title>' + ff, 1)
+    # 12. every indexable page carries structured data naming Gold Souk as publisher (search and AI answers)
+    if 'application/ld+json' not in s and 'noindex' not in s and '<link rel="canonical"' in s:
+        import re as _r, json as _j
+        cu = _r.search(r'<link rel="canonical" href="([^"]+)"', s).group(1)
+        ti = _r.search(r'<title>(.*?)</title>', s, _r.S).group(1).split(' · ')[0]
+        de = (_r.search(r'<meta name="description" content="([^"]*)"', s) or [None, ''])[1]
+        typ = {'about': 'AboutPage', 'ar/about': 'AboutPage', 'privacy': 'WebPage', 'terms': 'WebPage', 'credits': 'WebPage'}.get(rel[:-5], 'WebPage')
+        ld = {'@context': 'https://schema.org', '@type': typ, 'url': cu, 'name': ti, 'description': de, 'inLanguage': 'ar' if rel.startswith('ar/') else 'en-GB',
+              'isPartOf': {'@type': 'WebSite', 'name': 'Gold Souk', 'url': 'https://goldsouk.com/'},
+              'publisher': {'@type': 'Organization', 'name': 'Gold Souk', 'url': 'https://goldsouk.com/', 'logo': 'https://goldsouk.com/logo-ring.svg', 'email': 'info@goldsouk.com'}}
+        s = s.replace('</head>', '<script type="application/ld+json">' + _j.dumps(ld, ensure_ascii=False) + '</script></head>', 1)
     return s
 
 
