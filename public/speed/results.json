@@ -1,5 +1,5 @@
 {
- "taken_utc": "2026-12-07T13:44",
+ "taken_utc": "2026-12-08T18:06",
  "tool": "Lighthouse (mobile emulation, simulated slow 4G), GitHub Actions runner, median of 3",
  "sites": {
   "https://goldsouk.com/": {
@@ -7,132 +7,132 @@
    "seo": 100,
    "a11y": 99,
    "bp": 100,
-   "fcp": 1.872,
-   "lcp": 3.052,
-   "tbt": 1.5,
-   "cls": 0.1,
-   "si": 1.872,
-   "bytes": 849874
+   "fcp": 1.946,
+   "lcp": 2.771,
+   "tbt": 19,
+   "cls": 0.08,
+   "si": 1.946,
+   "bytes": 850395
   },
   "https://www.kitco.com/": {
-   "perf": 20,
+   "perf": 21,
    "seo": 92,
    "a11y": 85,
-   "bp": 71,
-   "fcp": 3.439,
-   "lcp": 18.82,
-   "tbt": 7765.0,
+   "bp": 57,
+   "fcp": 3.275,
+   "lcp": 19.482,
+   "tbt": 9007.5,
    "cls": 0.185,
-   "si": 18.438,
-   "bytes": 7557219
+   "si": 18.417,
+   "bytes": 7256107
   },
   "https://www.gold.org/": {
-   "perf": 42,
+   "perf": 28,
    "seo": 100,
    "a11y": 98,
    "bp": 61,
-   "fcp": 1.394,
-   "lcp": 5.101,
-   "tbt": 973,
-   "cls": 0.236,
-   "si": 3.534,
-   "bytes": 2622482
+   "fcp": 1.384,
+   "lcp": 5.287,
+   "tbt": 1378.5,
+   "cls": 0.922,
+   "si": 4.341,
+   "bytes": 2448339
   },
   "https://goldprice.org/": {
-   "perf": 12,
+   "perf": 13,
    "seo": 92,
    "a11y": 81,
    "bp": 54,
-   "fcp": 2.662,
-   "lcp": 9.985,
-   "tbt": 9625.0,
-   "cls": 0.46,
-   "si": 18.563,
-   "bytes": 7753640
+   "fcp": 2.748,
+   "lcp": 8.249,
+   "tbt": 16745.0,
+   "cls": 0.406,
+   "si": 19.254,
+   "bytes": 8054720
   },
   "https://www.bullionvault.com/": {
-   "perf": 98,
+   "perf": 99,
    "seo": 100,
    "a11y": 92,
    "bp": 96,
-   "fcp": 1.752,
-   "lcp": 1.965,
-   "tbt": 14.5,
+   "fcp": 1.584,
+   "lcp": 1.741,
+   "tbt": 67.5,
    "cls": 0,
-   "si": 1.761,
-   "bytes": 499235
+   "si": 1.584,
+   "bytes": 500288
   },
   "https://www.apmex.com/": {
-   "perf": 37,
+   "perf": 35,
    "seo": 83,
    "a11y": 87,
    "bp": 50,
-   "fcp": 5.435,
-   "lcp": 9.544,
-   "tbt": 1047,
+   "fcp": 5.534,
+   "lcp": 9.64,
+   "tbt": 1445.0,
    "cls": 0,
-   "si": 6.364,
-   "bytes": 11441862
+   "si": 5.921,
+   "bytes": 11582777
   },
   "https://www.jmbullion.com/": {
-   "perf": 33,
+   "perf": 26,
    "seo": 100,
-   "a11y": 89,
+   "a11y": 88,
    "bp": 57,
-   "fcp": 3.664,
-   "lcp": 14.703,
-   "tbt": 1411.011,
-   "cls": 0.008,
-   "si": 13.188,
-   "bytes": 6793655
+   "fcp": 4.281,
+   "lcp": 14.801,
+   "tbt": 2473.5,
+   "cls": 0.13,
+   "si": 13.891,
+   "bytes": 7349152
   },
   "https://goldsilver.com/": {
-   "perf": 32,
+   "perf": 31,
    "seo": 92,
    "a11y": 86,
    "bp": 54,
-   "fcp": 3.583,
-   "lcp": 6.891,
-   "tbt": 2573.943,
-   "cls": 0.01,
-   "si": 11.526,
-   "bytes": 8021711
+   "fcp": 3.059,
+   "lcp": 11.377,
+   "tbt": 3111.0,
+   "cls": 0.0,
+   "si": 12.681,
+   "bytes": 6407187
   },
   "https://www.khaleejtimes.com/gold-forex": {
-   "perf": 37,
+   "perf": 22,
    "seo": 100,
-   "a11y": 85,
+   "a11y": 93,
    "bp": 50,
-   "fcp": 1.228,
-   "lcp": 5.167,
-   "tbt": 9115.5,
-   "cls": 0.055,
-   "si": 14.593,
-   "bytes": 6725357
+   "fcp": 1.255,
+   "lcp": 4.06,
+   "tbt": 11087.5,
+   "cls": 1.439,
+   "si": 15.687,
+   "bytes": 7446539
   },
   "https://www.dubaicityofgold.com/": {
-   "perf": 56,
+   "perf": 51,
    "seo": 92,
    "a11y": 95,
    "bp": 79,
-   "fcp": 4.129,
-   "lcp": 6.038,
-   "tbt": 325,
+   "fcp": 4.908,
+   "lcp": 6.891,
+   "tbt": 516,
    "cls": 0,
-   "si": 7.451,
-   "bytes": 18207868
+   "si": 5.224,
+   "bytes": 17761352
   },
   "https://rapaport.com/": {
-   "perf": 71,
-   "seo": 45,
-   "a11y": 93,
-   "bp": 96,
-   "fcp": 0.775,
-   "lcp": 3.348,
-   "tbt": 953,
-   "cls": 0.004,
-   "si": 0.848,
-   "bytes": 2211563
+   "perf": 68,
+   "seo": 100,
+   "a11y": 87,
+   "bp": 79,
+   "fcp": 1.777,
+   "lcp": 5.665,
+   "tbt": 401,
+   "cls": 0,
+   "si": 3.292,
+   "bytes": 1708471
   }
  },
  "goldsouk_audits": [
@@ -144,32 +144,17 @@
   [
    "largest-contentful-paint",
    "Largest Contentful Paint",
-   "3.6\u00a0s"
-  ],
-  [
-   "cumulative-layout-shift",
-   "Cumulative Layout Shift",
-   "0.207"
+   "3.1\u00a0s"
   ],
   [
    "mainthread-work-breakdown",
    "Minimize main-thread work",
-   "2.6\u00a0s"
-  ],
-  [
-   "uses-rel-preconnect",
-   "Preconnect to required origins",
-   "Est savings of 70\u00a0ms"
+   "3.7\u00a0s"
   ],
   [
    "largest-contentful-paint-element",
    "Largest Contentful Paint element",
-   "3,570\u00a0ms"
-  ],
-  [
-   "layout-shifts",
-   "Avoid large layout shifts",
-   "2 layout shifts found"
+   "3,130\u00a0ms"
   ],
   [
    "heading-order",
@@ -202,11 +187,6 @@
    "Est savings of 4\u00a0KiB"
   ],
   [
-   "cls-culprits-insight",
-   "Layout shift culprits",
-   null
-  ],
-  [
    "image-delivery-insight",
    "Improve image delivery",
    "Est savings of 199\u00a0KiB"
@@ -220,13 +200,13 @@
  "goldsouk_details": {
   "layout-shifts": [
    {
-    "node": "{'type': 'node', 'lhId': 'page-5-DIV', 'path': '1,HTML,1,BODY,9,SECTION,0,DIV,0,DIV,2,DIV', 'selector': 'section#top > div#slides > div.slide > div.stext', 'boundingRect': {'top': 426, 'bottom': 770, 'left': 0, 'right': 412, 'width': 412, 'height': 344}, 'snippet': '<div class=\"stext g\">', 'nodeLabe",
-    "score": "0.1825414279499944",
+    "node": "{'type': 'node', 'lhId': 'page-1-CANVAS', 'path': '1,HTML,1,BODY,9,SECTION,1,CANVAS', 'selector': 'body > section#top > canvas#sparkle', 'boundingRect': {'top': 178, 'bottom': 834, 'left': 0, 'right': 412, 'width': 412, 'height': 657}, 'snippet': '<canvas class=\"sparkle\" id=\"sparkle\" aria-hidden=\"tr",
+    "score": "0.05949924261326475",
     "subItems": "{'type': 'subitems', 'items': [{'extra': {'type': 'node', 'lhId': 'page-8-IMG', 'path': '1,HTML,1,BODY,8,HEADER,0,A,0,IMG', 'selector': 'body > header.g > a.gs-ring > img', 'boundingRect': {'top': 71, 'bottom': 109, 'left': 358, 'right': 396, 'width': 38, 'height': 38}, 'snippet': '<img src=\"/logo-r"
    },
    {
-    "node": "{'type': 'node', 'lhId': 'page-1-CANVAS', 'path': '1,HTML,1,BODY,9,SECTION,1,CANVAS', 'selector': 'body > section#top > canvas#sparkle', 'boundingRect': {'top': 178, 'bottom': 834, 'left': 0, 'right': 412, 'width': 412, 'height': 657}, 'snippet': '<canvas class=\"sparkle\" id=\"sparkle\" aria-hidden=\"tr",
-    "score": "0.02413683472138355",
+    "node": "{'type': 'node', 'lhId': 'page-3-DIV', 'path': '1,HTML,1,BODY,7,DIV', 'selector': 'body > div.promo', 'boundingRect': {'top': 0, 'bottom': 61, 'left': 0, 'right': 412, 'width': 412, 'height': 61}, 'snippet': '<div class=\"promo g\">', 'nodeLabel': 'Today, per gram \u00b7 Gold 24K $117.58 \u00b7 22K $107.82 \u00b7 Si",
+    "score": "0.04033994565202979",
     "subItems": "{'type': 'subitems', 'items': [{'extra': {'type': 'node', 'lhId': 'page-8-IMG', 'path': '1,HTML,1,BODY,8,HEADER,0,A,0,IMG', 'selector': 'body > header.g > a.gs-ring > img', 'boundingRect': {'top': 71, 'bottom': 109, 'left': 358, 'right': 396, 'width': 38, 'height': 38}, 'snippet': '<img src=\"/logo-r"
    }
   ],
@@ -235,12 +215,12 @@
    {
     "type": "table",
     "headings": "[{'key': 'node', 'valueType': 'node', 'label': 'Element'}]",
-    "items": "[{'node': {'type': 'node', 'lhId': 'page-0-IMG', 'path': '1,HTML,1,BODY,9,SECTION,0,DIV,0,DIV,0,IMG', 'selector': 'section#top > div#slides > div.slide > img.photo', 'boundingRect': {'top': 178, 'bottom': 770, 'left': 0, 'right': 412, 'width': 412, 'height': 593}, 'snippet': '<img class=\"photo\" src="
+    "items": "[{'node': {'type': 'node', 'lhId': 'page-0-IMG', 'path': '1,HTML,1,BODY,9,SECTION,0,DIV,0,DIV,0,IMG', 'selector': 'section#top > div#slides > div.slide > img.photo', 'boundingRect': {'top': 178, 'bottom': 770, 'left': -412, 'right': 0, 'width': 412, 'height': 593}, 'snippet': '<img class=\"photo\" src"
    },
    {
     "type": "table",
     "headings": "[{'key': 'phase', 'valueType': 'text', 'label': 'Phase'}, {'key': 'percent', 'valueType': 'text', 'label': '% of LCP'}, {'key': 'timing', 'valueType': 'ms', 'label': 'Timing'}]",
-    "items": "[{'phase': 'TTFB', 'timing': 468.1115, 'percent': '13%'}, {'phase': 'Load Delay', 'timing': 1352.1561775928874, 'percent': '38%'}, {'phase': 'Load Time', 'timing': 392.47865721815765, 'percent': '11%'}, {'phase': 'Render Delay', 'timing': 1361.7591651889547, 'percent': '38%'}]"
+    "items": "[{'phase': 'TTFB', 'timing': 479.665, 'percent': '15%'}, {'phase': 'Load Delay', 'timing': 594.6612265377216, 'percent': '19%'}, {'phase': 'Load Time', 'timing': 558.5587536635887, 'percent': '18%'}, {'phase': 'Render Delay', 'timing': 1501.4450197986896, 'percent': '48%'}]"
    }
   ],
   "render-blocking-insight": [],
@@ -248,7 +228,7 @@
   "network-dependency-tree-insight": [
    {
     "type": "list-section",
-    "value": "{'type': 'network-tree', 'chains': {'A84677115F6F2577C1DF2AA3098F9F58': {'url': 'https://goldsouk.com/', 'navStartToEndTime': 188, 'transferSize': 44213, 'isLongest': True, 'children': {'2718.174': {'url': 'https://goldsouk.com/api/fx?from=USD', 'navStartToEndTime': 269, 'transferSize': 831, 'isLong"
+    "value": "{'type': 'network-tree', 'chains': {'4E84006CB70CDE2F27FC059561BA846A': {'url': 'https://goldsouk.com/', 'navStartToEndTime': 114, 'transferSize': 44743, 'isLongest': True, 'children': {'2935.176': {'url': 'https://goldsouk.com/api/fx?from=USD', 'navStartToEndTime': 383, 'transferSize': 830, 'isLong"
    },
    {
     "type": "list-section",
