@@ -1,0 +1,20 @@
+{
+"date": "2026-12-09",
+"headline": "Gold at $3,772 as the Fed's last rate decision of 2026 arrives",
+"summary": "Spot gold was $3,772.31 an ounce early on Wednesday, 0.3% below Tuesday's recorded price, with markets expecting the US Federal Reserve to raise interest rates later today.",
+"figures": [["Spot gold", "$3,772 an ounce"], ["24 karat", "$121.16 a gram"], ["22 karat", "$111.09 a gram"], ["21 karat", "$106.12 a gram"], ["18 karat", "$90.96 a gram"], ["Change since yesterday", "-0.3%"]],
+"figures_note": "Spot price from gold-api.com, taken 03:26 UTC on 9 December 2026. Karat values are spot value by purity (999, 916, 875, 750), before any making charge. Yesterday's figure is our recorded price of $3,785.20, taken 06:55 UTC on 8 December.",
+"paragraphs": [
+"Gold drifted lower on Tuesday. It was up 0.2% at $3,783.56 an ounce in the US morning, according to Reuters, but could not get back above $3,800 and was near $3,756 in late US trading, down about 0.6% on the day, according to Kitco.",
+"The US Federal Reserve ends its final meeting of the year today. Futures markets put the chance of a rise of a quarter of a percentage point at about 95%, and the chance of a larger half-point rise at about 5%, according to Reuters and Kitco. Higher interest rates make savings and bonds more rewarding, which tends to weigh on gold because it pays no interest.",
+"With a rise largely expected, the price may react more to what the Fed signals about further rises in 2027. US inflation figures for November follow on Thursday.",
+"Other metals were mixed. Silver was little changed near $45 an ounce, while platinum and palladium each fell by more than 1% on Tuesday, according to Reuters. Kitco also noted that buying by China's central bank continues."
+],
+"for_buyers": "At today's rate, the gold in a 10 gram 22 karat chain is worth about $1,111 before any making charge. The price can move sharply around a Fed decision, so if you are buying in the next day or two, check the rate on the day and ask for the gold value and the making charge separately.",
+"sources": [
+{"name": "gold-api.com (spot price)", "url": "https://api.gold-api.com/price/XAU"},
+{"name": "Reuters via Business Recorder, 8 December 2026", "url": "https://www.brecorder.com/news/40452645/gold-edges-up-as-traders-brace-for-feds-final-rate-decision-of-the-year"},
+{"name": "Kitco PM Report, 8 December 2026", "url": "https://www.kitco.com/news/article/2026-12-08/gold-silver-retreat-ahead-fed-decision-wall-street-rebounds-kitco-pm-report"},
+{"name": "USAGold daily report, 8 December 2026", "url": "https://www.usagold.com/daily-precious-metals-market-report-december-8-2026/"}
+]
+}
