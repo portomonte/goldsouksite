@@ -1,0 +1,21 @@
+{
+"date": "2026-12-10",
+"headline": "Gold at $3,784 after the Fed raises rates, with US inflation figures due today",
+"summary": "Spot gold was $3,784.17 an ounce early on Thursday, 0.7% above Wednesday's recorded price, after the US Federal Reserve raised interest rates by a quarter of a percentage point.",
+"figures": [["Spot gold", "$3,784 an ounce"], ["24 karat", "$121.54 a gram"], ["22 karat", "$111.44 a gram"], ["21 karat", "$106.46 a gram"], ["18 karat", "$91.25 a gram"], ["Change since yesterday", "+0.7%"]],
+"figures_note": "Spot price from gold-api.com, taken 03:26 UTC on 10 December 2026. Karat values are spot value by purity (999, 916, 875, 750), before any making charge. Yesterday's figure is our recorded price of $3,758.54, taken 07:25 UTC on 9 December.",
+"paragraphs": [
+"The US Federal Reserve raised its main interest rate by a quarter of a percentage point on Wednesday, to a range of 4.00% to 4.25%. The vote was unanimous, according to Kitco and FXStreet. The rise was widely expected: futures markets had put its chance at about 95% beforehand, according to Reuters.",
+"Gold rose after the decision rather than falling. Kitco reported spot gold at about $3,832 an ounce in late US trading, up nearly 2% on the day, as US government bond yields eased. Higher interest rates usually weigh on gold, which pays no interest, but much of this rise had already been priced in. By early Thursday the price had given back part of that gain: our recorded figure at 03:26 UTC was $3,784.",
+"The Fed's own projections point to further rises. Its median forecast for the end of 2027 is 4.6%, up from 4.1% in September, which implies about two more quarter-point rises, according to Kitco.",
+"Silver moved more sharply, rising more than 4% to about $46.85 an ounce late on Wednesday, according to Kitco. Reuters also reported that funds holding physical gold saw $1.6 billion of outflows in November, ending four months of inflows.",
+"US consumer price figures for November are due on Thursday. One analyst quoted by Reuters said softer inflation could lift gold towards $4,000, while hotter figures could push it towards $3,600."
+],
+"for_buyers": "At today's rate, the gold in a 10 gram 18 karat ring is worth about $913 before any making charge. With US inflation figures due later today, the price could move sharply, so check the rate on the day you buy and ask for the gold value and the making charge separately.",
+"sources": [
+{"name": "gold-api.com (spot price)", "url": "https://api.gold-api.com/price/XAU"},
+{"name": "Kitco PM Report, 9 December 2026", "url": "https://www.kitco.com/news/article/2026-12-09/gold-jumps-nearly-2-silver-surges-over-4-after-fed-rate-hike-kitco-pm"},
+{"name": "Reuters via Business Recorder, 10 December 2026", "url": "https://www.brecorder.com/news/40452908/gold-rises-as-dollar-pauses-ahead-of-fed-rate-decision"},
+{"name": "FinScans, citing FXStreet, 10 December 2026", "url": "https://finscans.com/news/2026/12/10/gold-rebounds-to-3825-as-fed-hikes-rates-to-400-425-range"}
+]
+}
