@@ -84,7 +84,7 @@ def rules(path, s):
             main = s.find('<main')
             head, body = s[:main], s[main:]
             body = body.replace('AED 250', 'AED 250<span data-aed="250"></span>').replace('AED 60,000', 'AED 60,000<span data-aed="60000"></span>')
-            s = head.replace('less a fee of AED 4.80 per tax-free tag.</p>', 'less a fee of AED 4.80<span data-aed="4.80"></span> per tax-free tag.</p>') + body
+            s = head.replace('less a fee of AED 3.60 per tax-free tag.</p>', 'less a fee of AED 3.60<span data-aed="3.60"></span> per tax-free tag.</p>') + body
         if ('data-cur' in s or 'data-aed' in s) and '/cur.js' not in s:
             s = s.replace('<script src="/season.js" defer></script>', '<script src="/cur.js" defer></script><script src="/season.js" defer></script>')
     # one currency: no separate dirham line on the Dubai rate page
@@ -131,7 +131,7 @@ def rules(path, s):
         s = s.replace("'<tr><td colspan=\"3\">Live prices", "'<tr><td colspan=\"2\">Live prices")
     if rel == 'ar/guides/visitors.html' and 'data-aed' not in s:
         b = s.find('<body')
-        body = s[b:].replace('4.80 درهم', '4.80 درهم<span data-aed="4.80"></span>').replace('250 درهمًا', '250 درهمًا<span data-aed="250"></span>').replace('60,000 درهم', '60,000 درهم<span data-aed="60000"></span>')
+        body = s[b:].replace('3.60 درهم', '3.60 درهم<span data-aed="3.60"></span>').replace('250 درهمًا', '250 درهمًا<span data-aed="250"></span>').replace('60,000 درهم', '60,000 درهم<span data-aed="60000"></span>')
         s = s[:b] + body
         if '/cur.js' not in s:
             s = s.replace('<script src="/season.js" defer></script>', '<script src="/cur.js" defer></script><script src="/season.js" defer></script>')
@@ -169,7 +169,44 @@ def rules(path, s):
               'isPartOf': {'@type': 'WebSite', 'name': 'Gold Souk', 'url': 'https://goldsouk.com/'},
               'publisher': {'@type': 'Organization', 'name': 'Gold Souk', 'url': 'https://goldsouk.com/', 'logo': 'https://goldsouk.com/logo-ring.svg', 'email': 'info@goldsouk.com'}}
         s = s.replace('</head>', '<script type="application/ld+json">' + _j.dumps(ld, ensure_ascii=False) + '</script></head>', 1)
+    # 13. search snippets (review of 11 December 2026): titles aim under 65 characters, descriptions 70 to 165.
+    #     Only the <head> changes; the words on the page stay as written.
+    h = s.find('</head>')
+    if h > 0:
+        head, body = s[:h], s[h:]
+        dm = re.search(r'<meta name="description" content="([^"]*)"', head)
+        if dm:
+            d = dm.group(1)
+            new = DESC.get(rel)
+            if not new and len(d) > 165:
+                cut = d[:165]
+                i = max(cut.rfind('. '), cut.rfind('? '))
+                if i >= 90:
+                    new = d[:i + 1]
+                elif cut.rfind(', ') >= 70:
+                    new = d[:cut.rfind(', ')] + '.'
+            if new and new != d:
+                head = head.replace(d, new)
+        tm = re.search(r'<title>(.*?)</title>', head, re.S)
+        if tm and len(tm.group(1)) > 65:
+            for suf in (' · Gold Souk', ' · Gold Report'):
+                if tm.group(1).endswith(suf):
+                    head = head.replace(tm.group(0), '<title>' + tm.group(1)[:-len(suf)] + '</title>', 1)
+                    break
+        s = head + body
     return s
+
+
+DESC = {
+    'gold-rate-dubai.html': 'Today’s gold rate in Dubai per gram for 24, 22, 21 and 18 karat, in dirhams, dollars or your own currency, with tola prices. Live, independent and sourced.',
+    'gold-resale-value.html': 'What a gold piece is worth if you sell it today: the live value of the metal by weight and karat, the buyer’s deduction, and the making charge you will not get back.',
+    'fair-price-check.html': 'Enter a gold piece’s weight, karat and price. The free check takes out the live value of the gold and shows the making charge per gram and as a percentage.',
+    'guides/bars-and-coins.html': 'Bars and coins are bought to keep, not to wear. You pay a premium over spot, lowest on larger bars; in the UAE, investment gold of 99% or more carries 0% VAT.',
+    'guides/watches.html': 'A fine watch is identified by its reference number, which names the model, and its serial number, which names the watch. Matching box and papers protect value.',
+    'guides/karats.html': 'Karat is purity in 24ths: 22 karat is 22 parts gold in 24, about 91.6%. The lower the karat, the less gold in each gram, and the harder and paler the metal.',
+    'ar/guides/karats.html': 'العيار هو النقاء بأجزاء من 24. عيار 22 يعني 22 جزءًا من الذهب من أصل 24، أي نحو 91.6%. كلما انخفض العيار قلّ الذهب الذي تدفع ثمنه في كل غرام.',
+    'ar/guides/visitors.html': 'يمكن لزوار الإمارات استرداد معظم ضريبة القيمة المضافة على المجوهرات عند المغادرة: 87% من الضريبة المدفوعة، ناقص رسم قدره 3.60 درهم لكل بطاقة استرداد.',
+}
 
 
 def apply():

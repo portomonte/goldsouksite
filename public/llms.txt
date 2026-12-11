@@ -6,7 +6,7 @@ Prices come from the international spot price (gold-api.com), converted with Eur
 
 ## Prices
 - [Gold rates today by country: UAE, Saudi Arabia, India, UK and more](https://goldsouk.com/gold-rates): Live gold rates per gram for the UAE, Saudi Arabia, Qatar, Oman, Bahrain, India, the UK, Singapore, Hong Kong and Turkey, in local currency.
-- [Gold rate in Dubai today: 24K, 22K, 21K and 18K per gram](https://goldsouk.com/gold-rate-dubai): Today’s gold rate in Dubai per gram for 24, 22, 21 and 18 karat in dirhams, with tola prices and conversions to rupees, pesos, pounds and euros. Live, independent, sourced.
+- [Gold rate in Dubai today: 24K, 22K, 21K and 18K per gram](https://goldsouk.com/gold-rate-dubai): Today’s gold rate in Dubai per gram for 24, 22, 21 and 18 karat, in dirhams, dollars or your own currency, with tola prices. Live, independent and sourced.
 - [Gold rate in Abu Dhabi today: 24K, 22K, 21K and 18K](https://goldsouk.com/gold-rate-abu-dhabi): Today’s gold rate in Abu Dhabi per gram for 24, 22, 21 and 18 karat in AED, live from the international spot price, with local tax rules and buying tips.
 - [Gold rate in Saudi Arabia today: 24K, 22K, 21K and 18K](https://goldsouk.com/gold-rate-saudi-arabia): Today’s gold rate in Saudi Arabia per gram for 24, 22, 21 and 18 karat in SAR, live from the international spot price, with local tax rules and buying tips.
 - [Gold rate in Qatar today: 24K, 22K, 21K and 18K](https://goldsouk.com/gold-rate-qatar): Today’s gold rate in Qatar per gram for 24, 22, 21 and 18 karat in QAR, live from the international spot price, with local tax rules and buying tips.
@@ -23,36 +23,42 @@ Prices come from the international spot price (gold-api.com), converted with Eur
 - [18 karat gold price today per gram, tola and ounce](https://goldsouk.com/18k-gold-price): Live 18 karat (750) gold price per gram, per tola and per ounce in your currency, what 18 karat means and how to check it before you buy.
 - [Gold price history, day by day](https://goldsouk.com/gold-price-history): The daily gold spot price with 24, 22 and 21 karat per gram, in US dollars or your own currency, recorded every morning from 6 December 2026.
 - [Gold price by year since 1970, and in the year you were born](https://goldsouk.com/gold-price-by-year): The average gold price every year since 1970, an interactive chart, and what an ounce from the year you were born is worth today.
-- [The Gold Report: the gold price explained, daily](https://goldsouk.com/report/): A short daily report on what moved the gold price, with the figures and sources. Independent, published each morning Dubai time.
+- [The Gold Report: the gold price explained, daily](https://goldsouk.com/report/): A short daily report on what moved the gold price, with the figures and sources. Independent, published each morning.
 
 ## Buying guides
 - [Reading a hallmark](https://goldsouk.com/guides/hallmarks): Every gold piece should carry a purity stamp. 999 means 99.9% gold, 916 means 22 karat, 875 means 21 karat and 750 means 18 karat. No stamp, no sale.
-- [Karats explained](https://goldsouk.com/guides/karats): Karat is purity in 24ths. 22 karat is 22 parts gold in 24, about 91.6%. The lower the karat, the less gold you pay for in each gram, and the harder and paler the metal.
+- [Karats explained](https://goldsouk.com/guides/karats): Karat is purity in 24ths: 22 karat is 22 parts gold in 24, about 91.6%. The lower the karat, the less gold in each gram, and the harder and paler the metal.
 - [Making charges](https://goldsouk.com/guides/making-charges): The gold rate is fixed each day; the making charge is the jeweller’s fee on top. It is where prices differ between shops, and where there is room to bargain.
-- [Gold bars and coins](https://goldsouk.com/guides/bars-and-coins): Bars and coins are bought to keep, not to wear. You pay a premium over the spot price, lowest on larger bars, and in the UAE investment gold of 99% purity or more carries 0% VAT.
-- [Buying as a visitor](https://goldsouk.com/guides/visitors): Visitors to the UAE can reclaim most of the 5% VAT on jewellery when they leave. You receive 85% of the VAT paid, less a fee of AED 4.80 per tax-free tag.
-- [How much gold can I take home? Customs allowances for India, the UK and UAE](https://goldsouk.com/gold-customs-allowance): Duty-free gold jewellery allowances when flying home from Dubai: India’s 40 g and 20 g limits under the Baggage Rules 2026, the UK £390 allowance and the UAE AED 60,000 declaration.
+- [Gold bars and coins](https://goldsouk.com/guides/bars-and-coins): Bars and coins are bought to keep, not to wear. You pay a premium over spot, lowest on larger bars; in the UAE, investment gold of 99% or more carries 0% VAT.
+- [Buying as a visitor](https://goldsouk.com/guides/visitors): Visitors to the UAE can reclaim most of the 5% VAT on jewellery when they leave. You receive 87% of the VAT paid, less a fee of AED 3.60 per tax-free tag.
+- [How much gold can I take home? Customs allowances for India, the UK and UAE](https://goldsouk.com/gold-customs-allowance): Duty-free gold allowances when flying home from Dubai: India’s 40 g and 20 g limits, the UK £390 allowance and the UAE AED 60,000 declaration rule.
 - [UAE VAT refund on gold for tourists: how to claim](https://goldsouk.com/uae-vat-refund-gold): How visitors reclaim UAE VAT on gold jewellery: the AED 250 minimum, 87% refund less a fixed fee, airport validation within 90 days, and why gold bars carry no VAT.
 - [Silver and sterling](https://goldsouk.com/guides/silver): Fine silver is stamped 999, sterling silver 925. Because silver costs far less per gram than gold, the making charge is most of what you pay for a silver piece.
 - [Platinum and palladium](https://goldsouk.com/guides/platinum): Platinum jewellery is usually 95% pure and stamped 950 or Pt950. Platinum is denser than gold, so a platinum ring weighs more than the same ring in gold.
+- [Diamonds](https://goldsouk.com/guides/diamonds): Judge a diamond by the 4Cs: cut, colour, clarity and carat weight. Buy any significant stone with a certificate from an independent laboratory.
+- [Luxury watches](https://goldsouk.com/guides/watches): A fine watch is identified by its reference number, which names the model, and its serial number, which names the watch. Matching box and papers protect value.
+- [Gold souk etiquette: dress, timing, bargaining and photographs](https://goldsouk.com/souk-etiquette): How to visit a gold souk well: what to wear, when to go, how to bargain on the making charge, and when to ask before taking photographs.
+- [Gold-buying festivals 2027: Dhanteras, Akshaya Tritiya, Diwali](https://goldsouk.com/gold-buying-festivals): The 2027 dates of Dhanteras, Akshaya Tritiya, Diwali and Chinese New Year, the biggest gold-buying days of the year, with tips for buying on the day.
 
 ## The souks
 - [The great gold souks: Dubai, Istanbul, Mumbai, London and more](https://goldsouk.com/souks/): Guides to the world’s great gold markets: Deira Gold Souk, the Grand Bazaar, Zaveri Bazaar, Hatton Garden, Antwerp, Hong Kong and Singapore.
-- [Dubai gold souk guide: Deira Gold Souk and Gold Souk Extension](https://goldsouk.com/souks/dubai): Traders on Dubai Creek built Deira’s gold souk into one of the world’s great gold markets. The Gold Souk Extension opened alongside it in 2022, and.
-- [Istanbul gold souk guide: The Grand Bazaar (Kapalıçarşı)](https://goldsouk.com/souks/istanbul): Work on the Grand Bazaar began in 1455–56 under Sultan Mehmed II, as a hall for textiles and jewels. In 1591, 30,000 gold coins were stolen from its.
-- [Mumbai gold souk guide: Zaveri Bazaar, Bhuleshwar](https://goldsouk.com/souks/mumbai): A maze of lanes just north of Crawford Market in South Mumbai, home to jewellers such as Tribhovandas Bhimji Zaveri, founded in 1864. An estimated.
-- [London gold souk guide: Hatton Garden](https://goldsouk.com/souks/london): London’s jewellery quarter grew here in the early 19th century and became the centre of the UK diamond trade. In 2015 a safe deposit vault beneath it.
-- [Antwerp gold souk guide: The diamond district](https://goldsouk.com/souks/antwerp): Antwerp has been a centre of the diamond trade since the 15th century. In 2012 about 84% of the world’s rough diamonds passed through the.
-- [Hong Kong gold souk guide: Kowloon and Central](https://goldsouk.com/souks/hong-kong): Hong Kong’s jewellers are known for pure gold: 999.9, or “four nines”, is the local standard for traditional pieces given at weddings and.
-- [Singapore gold souk guide: Little India](https://goldsouk.com/souks/singapore): The goldsmiths of Serangoon Road serve Singapore’s Indian community with 22 karat jewellery in South Indian and North Indian.
+- [Dubai gold souk guide: Deira Gold Souk and Gold Souk Extension](https://goldsouk.com/souks/dubai): Traders on Dubai Creek built Deira’s gold souk into one of the world’s great gold markets.
+- [Istanbul gold souk guide: The Grand Bazaar (Kapalıçarşı)](https://goldsouk.com/souks/istanbul): Work on the Grand Bazaar began in 1455–56 under Sultan Mehmed II, as a hall for textiles and jewels.
+- [Mumbai gold souk guide: Zaveri Bazaar, Bhuleshwar](https://goldsouk.com/souks/mumbai): A maze of lanes just north of Crawford Market in South Mumbai, home to jewellers such as Tribhovandas Bhimji Zaveri, founded in 1864.
+- [London gold souk guide: Hatton Garden](https://goldsouk.com/souks/london): London’s jewellery quarter grew here in the early 19th century and became the centre of the UK diamond trade.
+- [Antwerp gold souk guide: The diamond district](https://goldsouk.com/souks/antwerp): Antwerp has been a centre of the diamond trade since the 15th century. In 2012 about 84% of the world’s rough diamonds passed through the district.
+- [Hong Kong gold souk guide: Kowloon and Central](https://goldsouk.com/souks/hong-kong): Hong Kong’s jewellers are known for pure gold: 999.9, or “four nines”, is the local standard for traditional pieces given at weddings and births.
+- [Singapore gold souk guide: Little India](https://goldsouk.com/souks/singapore): The goldsmiths of Serangoon Road serve Singapore’s Indian community with 22 karat jewellery in South Indian and North Indian styles.
 
 ## Tools
-- [Gold fair-price check: what is the making charge in my quote?](https://goldsouk.com/fair-price-check): Enter the weight, karat and price of a gold piece. The free Gold Souk check takes out the live value of the gold and shows the making charge per gram and as a percentage.
+- [Gold fair-price check: what is the making charge in my quote?](https://goldsouk.com/fair-price-check): Enter a gold piece’s weight, karat and price. The free check takes out the live value of the gold and shows the making charge per gram and as a percentage.
 - [Gold unit converter: tola, gram, tael and ounce](https://goldsouk.com/gold-unit-converter): Convert gold between tolas, grams, taels and troy ounces, with the live value per karat in dirhams, rupees, dollars and more.
-- [Gold resale value calculator: what is my gold worth?](https://goldsouk.com/gold-resale-value): Work out what a gold piece is worth if you sell it today: the live value of the metal by weight and karat, the buyer’s deduction and the making charge you will not get back.
+- [Gold resale value calculator: what is my gold worth?](https://goldsouk.com/gold-resale-value): What a gold piece is worth if you sell it today: the live value of the metal by weight and karat, the buyer’s deduction, and the making charge you will not get back.
 - [Is gold cheaper in Dubai than India, the UK or Hong Kong?](https://goldsouk.com/is-gold-cheaper-in-dubai): Today’s 22 karat gold price per gram in Dubai, India, the UK and Hong Kong, with each country’s tax on the metal. Live, sourced and independent.
 - [Wedding gold budget calculator](https://goldsouk.com/wedding-gold-budget): Plan the cost of a bridal gold set: necklace, bangles, earrings and more, priced live by weight and karat with making charge.
 - [Dubai Gold Souk map: where it is and how to get there](https://goldsouk.com/dubai-gold-souk-map): Map of the Dubai Gold Souk in Deira, how to get there by abra, taxi or metro, and what to take with you.
+- [Gold buying quiz: karats, hallmarks and the souk](https://goldsouk.com/gold-quiz): Five quick questions on karats, hallmarks, tolas and bargaining. How well could you buy gold in a souk?
+- [Free live gold rate widget for your website](https://goldsouk.com/embed): Add a free, live Dubai gold rate box to your website with one line of code.
 
 ## About and method
 - [How we check gold prices: sources and method](https://goldsouk.com/how-we-check-prices): Where Gold Souk’s gold prices come from, how we convert ounces to grams and karats, which exchange rates we use and what a spot value is not.
@@ -61,11 +67,21 @@ Prices come from the international spot price (gold-api.com), converted with Eur
 - [Gold buying questions, answered](https://goldsouk.com/faq): Gold rates, karats, hallmarks, making charges, VAT and the Dubai Gold Souk: short answers to the questions buyers ask most.
 - [Gold souk glossary in Arabic, Hindi, Urdu and Turkish](https://goldsouk.com/gold-glossary): Gold, karat, weight, making charge, hallmark and more in Arabic, Hindi, Urdu and Turkish, with pronunciation, for buying gold in the souks.
 - [Sources and credits](https://goldsouk.com/credits): The published sources behind Gold Souk prices, guides and records, and credits for the photographs.
+- [Ask Gold Souk a question about buying gold](https://goldsouk.com/ask): Send Gold Souk your question about buying gold, hallmarks, prices or the souks.
+- [The Gold Souk letter: the gold price every Sunday](https://goldsouk.com/letter): A free weekly email: the gold price per gram by karat, the week’s gold news with sources, and one practical tip for buying in the souks.
+- [Apply for Gold Souk Verified](https://goldsouk.com/dealers/apply): Gold dealers can apply, free of charge, for the Gold Souk Verified checks: licence, scales, purity and price. No dealer can pay to be verified.
 
 ## Other languages
 - [Gold Souk in Arabic](https://goldsouk.com/ar/)
+- [سعر الذهب في دبي اليوم: عيار 24 و22 و21 و18 للغرام](https://goldsouk.com/ar/gold-rate-dubai)
+- [قراءة دمغة الذهب](https://goldsouk.com/ar/guides/hallmarks)
+- [شرح العيارات](https://goldsouk.com/ar/guides/karats)
+- [أجرة المصنعية](https://goldsouk.com/ar/guides/making-charges)
+- [سبائك الذهب والعملات](https://goldsouk.com/ar/guides/bars-and-coins)
+- [الشراء بصفتك زائرًا](https://goldsouk.com/ar/guides/visitors)
 - [Gold rate in India, in Hindi](https://goldsouk.com/hi/gold-rate-india)
 
 ## Optional
+- [Latest Gold Report](https://goldsouk.com/report/)
 - [Sitemap](https://goldsouk.com/sitemap.xml)
 - [Daily price data (JSON)](https://goldsouk.com/data/prices.json)

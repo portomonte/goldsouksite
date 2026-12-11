@@ -4,7 +4,7 @@ Every figure is either live (gold-api.com spot, ECB rates via /api/fx, Gulf pegs
 import os, json, html, re
 from build_pages import page, crumbs, PUB, SITE
 
-CHECKED = '8 December 2026'
+CHECKED = '11 December 2026'  # India Baggage Rules 2026 and 15% import duty (PIB, Notification 14/2026), UK £390 (GOV.UK), UAE AED 60,000 (ICP), VAT refund 87% less AED 3.60 (tax.gov.ae), all re-checked 11 Dec 2026
 FAQ_LD = lambda qa: {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in qa]}
 faqh = lambda qa: ''.join(f'<details><summary>{q}</summary><p style="margin-top:10px">{a}</p></details>' for q, a in qa)
 
@@ -199,7 +199,15 @@ def build_souks(urls):
                 + (f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:28px">{imgs}</div>' if imgs else '')
                 + secs + f'<p><a class="btn" href="{SOUK_RATE[city]}">Today’s gold rate</a> &nbsp; <a href="/guides/visitors">Visitors’ guide</a> · <a href="/souk-etiquette">Souk etiquette</a></p>'
                 + '<p class="fine src">Photographs from Wikimedia Commons, credited on <a href="/credits">sources and credits</a>.</p></main>')
-        desc = re.sub('<[^>]+>', '', c[2][1])[:150].rsplit(' ', 1)[0] + '.'
+        # whole sentences only, 70 to 160 characters (review of 11 December 2026: no cut-off words in search snippets)
+        sents = re.split(r'(?<=[.!?])\s+', re.sub('<[^>]+>', '', ' '.join(p[1] for p in c[2:6])))
+        desc = ''
+        for sn in sents:
+            if len((desc + ' ' + sn).strip()) > 160:
+                break
+            desc = (desc + ' ' + sn).strip()
+        if len(desc) < 70:
+            desc = f'{place}, {city}: how to find it, how to buy, and what to check before you pay for gold. An independent Gold Souk guide.'
         open(os.path.join(PUB, 'souks', slug + '.html'), 'w').write(page(path, f'{city} gold souk guide: {place} · Gold Souk', desc, body,
             ld=[{"@context": "https://schema.org", "@type": "TouristAttraction", "name": place, "address": {"@type": "PostalAddress", "addressLocality": city}, "description": desc}, crumbs(('Gold Souk', '/'), ('The souks', '/souks/'), (city, path))]))
         urls.append(path); cards.append((path, city, place))
