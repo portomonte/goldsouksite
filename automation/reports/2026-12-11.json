@@ -1,0 +1,23 @@
+{
+"date": "2026-12-11",
+"headline": "Gold falls 3.6% to $3,649 after US inflation figures and a Fed rate rise",
+"summary": "Spot gold was $3,648.57 an ounce early on Friday, 3.6% below Thursday's recorded price, after US inflation figures did little to ease expectations of further interest rate rises.",
+"figures": [["Spot gold", "$3,649 an ounce"], ["24 karat", "$117.19 a gram"], ["22 karat", "$107.45 a gram"], ["21 karat", "$102.64 a gram"], ["18 karat", "$87.98 a gram"], ["Spot silver", "$42.56 an ounce"], ["Change since yesterday", "-3.6%"]],
+"figures_note": "Spot prices from gold-api.com, taken 03:20 UTC on 11 December 2026. Karat values are spot value by purity (999, 916, 875, 750), before any making charge. Yesterday's figure is our recorded price of $3,784.17, taken 03:26 UTC on 10 December.",
+"paragraphs": [
+"Spot gold was $3,648.57 an ounce at 03:20 UTC on Friday, 3.6% below our recorded price on Thursday morning. It is the largest one-day fall in our daily record, which began on 6 December.",
+"The fall came on the day the US published consumer price figures for November. Prices fell 0.1% over the month and were 3.7% higher than a year earlier. Prices excluding food and energy rose 0.2% over the month and 2.9% over the year. The monthly figure matched economists' forecasts, according to Reuters.",
+"Gold first rose after the release, to about $3,840 an ounce, then fell to a low of $3,681.65 in late New York trading, down 3.91% on the day, according to Wallstreetcn reporting republished by Longbridge. US gold futures for December delivery settled at $3,722.20, down 1.43%, ending a run of six daily gains.",
+"The figures came a day after the US Federal Reserve raised its main interest rate by a quarter of a percentage point, to a range of 4.00% to 4.25%. Fed chair Kevin Warsh called inflation \"too high\", according to Reuters, and FXStreet reported that markets moved towards expecting high rates well into 2027. Higher interest rates tend to weigh on gold, which pays no interest.",
+"Silver fell further. Spot silver was $42.56 an ounce at 03:20 UTC, 6.8% below Thursday's recorded price."
+],
+"for_buyers": "At today's rate the gold in a 10 gram 22 karat bangle is worth about $1,075 before any making charge, around $40 less than yesterday. After a fall this sharp the price can swing either way, so check the rate on the day you buy and ask for the gold value and the making charge separately.",
+"sources": [
+{"name": "gold-api.com (spot prices)", "url": "https://api.gold-api.com/price/XAU"},
+{"name": "Reuters via Yahoo Finance, 10 December 2026", "url": "https://finance.yahoo.com/economy/policy/articles/us-monthly-consumer-prices-fall-134056828.html"},
+{"name": "Wallstreetcn via Longbridge, 10 December 2026", "url": "https://longbridge.com/en/news/308395180"},
+{"name": "Time News, 11 December 2026", "url": "https://time.news/gold-plunges-nearly-4-as-dollar-strengthens-after-fed-rate-hike/"},
+{"name": "FXStreet, 10 December 2026", "url": "https://www.fxstreet.com/analysis/us-cpi-today-sticky-inflation-and-a-hawkish-fed-hit-stocks-gold-and-bitcoin-202612101706"},
+{"name": "Upstox News, 10 December 2026", "url": "https://upstox.com/news/market-news/commodities/gold-price-tracker-dec-10-mcx-gold-mcx-silver-in-focus-after-us-fed-rate-hike-comex-gold-silver-drops-check-jewellery-stocks-today/liveblog-204781/"}
+]
+}
