@@ -20,6 +20,13 @@ async function notifySignup(env, r) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    // Site offline (owner's decision, 11 December 2026). Set OFFLINE to "false" in wrangler.jsonc to bring it back.
+    // 503 with Retry-After tells search engines the outage is temporary, so rankings are kept. The owner's subscriber export still works.
+    if (String(env.OFFLINE) === 'true' && url.pathname !== '/api/subscribers.csv') {
+      const page = '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Gold Souk</title><style>@font-face{font-family:Marcellus;src:url(/fonts/marcellus-400.woff2) format("woff2")}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff;color:#0B0A0A;font:300 17px/1.6 Jost,Helvetica,Arial,sans-serif;text-align:center}h1{font:400 clamp(34px,6vw,56px) Marcellus,Georgia,serif;letter-spacing:.32em;margin:0 0 28px;padding-left:.32em}i{display:block;width:90px;height:1px;background:#B89A62;margin:0 auto 28px}p{color:#67625C;margin:0 24px}</style></head><body><main><h1>GOLD SOUK</h1><i></i><p>We are away for a short while.</p><p>For anything urgent, write to <a href="mailto:info@goldsouk.com" style="color:#86693A">info@goldsouk.com</a>.</p></main></body></html>';
+      if (url.pathname.startsWith('/fonts/')) return env.ASSETS.fetch(req);
+      return new Response(page, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'retry-after': '86400', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+    }
     if (url.pathname === '/api/subscribe') {
       if (req.method !== 'POST') return json({ ok: false, error: 'Use POST.' }, 405);
       let b = {};
